@@ -14,6 +14,27 @@ export type Assumption = {
 export type RedTeamTest = {
   assumption_id: string; input: string; expected: string; got: string;
   verdict: "OK" | "WA" | "TLE" | "RE"; broke: boolean; source?: "llm" | "edge" | "stress"; input_truncated?: boolean;
+  targets?: string; // the wrong belief this input is aimed at
+};
+
+// PS4 setter mode: POST /redteam/setter
+export type SetterTest = {
+  id: string; source: "llm" | "edge" | "stress"; targets: string; category?: string | null; found_on?: string | null;
+  input: string; input_size: number; expected: string;
+  results: Record<string, { verdict: string; killed: boolean }>;
+  kills: number; unique_kills: string[]; suspect: boolean;
+};
+export type SetterCandidate = {
+  name: string; is_ref: boolean; killed: boolean; killed_by: number;
+  first_kill?: { test_id: string; source: string; targets: string };
+  counterexample?: { test_id: string; input: string; expected: string; got: string; verdict: string };
+};
+export type SetterResult = {
+  problem_id: string; title: string; candidates: { name: string; is_ref: boolean }[];
+  tests: SetterTest[]; per_candidate: SetterCandidate[];
+  kill_rate: number | null; killed: number; wrong_total: number; coverage_gap: string[];
+  summary: { tests: number; by_source: Record<string, number>; useless_tests: number; suspect_tests: number; invalid_dropped: number };
+  warnings: string[]; cached: boolean;
 };
 export type RedTeamResult = {
   assumptions: Assumption[]; tests: RedTeamTest[];

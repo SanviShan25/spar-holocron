@@ -1,8 +1,8 @@
 """Fill backend/.cache/llm before the demo so DEMO_MODE=1 never has to touch the network.
 
 For every demo problem and each of its buggy_*/wrong_* files this runs Red Team and Divergence
-(with and without the failing input, since the frontend may send either), and the Mutator once
-per micro-skill of the problem.
+(with and without the failing input, since the frontend may send either), the Setter mode kill
+matrix (PS4), and the Mutator once per micro-skill of the problem.
 
     backend/.venv/bin/python scripts/warm_cache.py                 # everything, reuse cache
     backend/.venv/bin/python scripts/warm_cache.py --only twosum   # one problem
@@ -27,7 +27,7 @@ from app.paths import BACKEND  # noqa: E402
 
 load_dotenv(BACKEND / ".env")
 
-from app import divergence, mutate, problems, redteam, usercode  # noqa: E402
+from app import divergence, mutate, problems, redteam, setter, usercode  # noqa: E402
 from app.growth import genome, notes, quiz, store  # noqa: E402
 from app.twin import cf_client  # noqa: E402
 
@@ -71,6 +71,14 @@ def main():
                 ok = step(f"divergence {f.stem} {label}", lambda: divergence.run(p.id, code, inp),
                           lambda r: f"line {r['divergence_line']}: {r['question'][:60]}")
                 failures += ok is None
+
+        # PS4 setter mode reuses the red team answers above, so this is mostly local compute
+        if attempts:
+            r = step("setter     kill matrix", lambda: setter.run(p.id, refresh=args.refresh),
+                     lambda r: f"kill {r['killed']}/{r['wrong_total']}, {r['summary']['tests']} tests, "
+                               f"gap {r['coverage_gap'] or 'none'}" + (" (NOT cached: AI down)" if r["warnings"] and
+                               any("unavailable" in w for w in r["warnings"]) else ""))
+            failures += r is None
 
         ref = p.file("ref.cpp").read_text()
         for f in attempts:

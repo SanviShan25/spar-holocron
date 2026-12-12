@@ -6,13 +6,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import CodeEditor, { type Mark } from "@/components/CodeEditor";
 import Markdown from "@/components/Markdown";
 import { CoachPanel, LintPanel, RedTeamPanel, RunPanel } from "@/components/arena-panels";
+import { SetterPanel } from "@/components/setter-panel";
 import { ErrorBox, Loading, pct } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useHandle } from "@/lib/handle";
 import { useSkillNames } from "@/lib/skills";
-import type { Attempt, DivergenceResult, LintWarning, Problem, RedTeamResult, RunResult } from "@/lib/types";
+import type { Attempt, DivergenceResult, LintWarning, Problem, RedTeamResult, RunResult, SetterResult } from "@/lib/types";
 
-type Tab = "redteam" | "coach" | "run" | "lint";
+type Tab = "redteam" | "coach" | "run" | "lint" | "setter";
 
 const STARTER = `#include <bits/stdc++.h>
 using namespace std;
@@ -45,6 +46,7 @@ export default function ArenaPage() {
   const [run, setRun] = useState<RunResult | null>(null);
   const [stdin, setStdin] = useState("");
   const [lint, setLint] = useState<LintWarning[] | null>(null);
+  const [setter, setSetter] = useState<SetterResult | null>(null);
   const [reveal, setReveal] = useState<{ line: number; n: number } | null>(null);
 
   // the last version of the code that the Red Team broke; once a later version survives we can
@@ -112,7 +114,7 @@ export default function ArenaPage() {
           setCoach(await api.divergence(id, code, failing));
         } else if (which === "run") {
           setRun(await api.run(code, stdin));
-        } else {
+        } else if (which === "lint") {
           setLint((await api.precheck(handle, code)).warnings);
         }
       } catch (e) {
@@ -123,6 +125,20 @@ export default function ArenaPage() {
     },
     [id, code, stdin, handle, redteam],
   );
+
+  // setter mode grades the problem's test set, so it doesn't depend on the code in the editor
+  const runSetter = async (refresh: boolean) => {
+    setTab("setter");
+    setBusy("setter");
+    setPanelError(null);
+    try {
+      setSetter(await api.setter(id, refresh));
+    } catch (e) {
+      setPanelError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
 
   const logFix = async () => {
     if (!brokenCode) return;
@@ -211,6 +227,7 @@ export default function ArenaPage() {
                 ["coach", "Coach"],
                 ["run", "Run"],
                 ["lint", `Check${lint ? ` · ${lint.length}` : ""}`],
+                ["setter", `Setter mode${setter && setter.kill_rate !== null ? ` · ${Math.round(setter.kill_rate * 100)}%` : ""}`],
               ] as [Tab, string][]
             ).map(([t, label]) => (
               <button
@@ -248,6 +265,7 @@ export default function ArenaPage() {
               <RunPanel stdin={stdin} setStdin={setStdin} result={run} busy={busy === "run"} onRun={() => go("run")} />
             )}
             {tab === "lint" && <LintPanel warnings={lint} busy={busy === "lint"} onJump={jump} />}
+            {tab === "setter" && <SetterPanel result={setter} busy={busy === "setter"} onRun={runSetter} />}
           </div>
         </section>
       </div>

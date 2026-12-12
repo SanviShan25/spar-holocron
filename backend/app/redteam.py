@@ -20,6 +20,11 @@ CATEGORIES = {"boundary", "overflow", "ordering", "reset", "complexity", "other"
 MAX_LLM_TESTS = 16
 MAX_SHOWN_INPUT = 20_000  # chars; a 2e5-element overflow test is still sent, just clipped for display
 
+# What wrong belief each non-LLM test is aimed at, so every row in the UI says why it exists
+EDGE_TARGET = "Assumes the input is never at its smallest (n = 1 or n = 2)"
+EDGE_FILE_TARGET = "Hand-picked extreme case ({name})"
+STRESS_TARGET = "Assumes the answer matches the brute force on every small random input (shrunk to the smallest failure)"
+
 
 def run(problem_id: str, code: str) -> dict:
     p = problems.load(problem_id)
@@ -47,17 +52,19 @@ def run(problem_id: str, code: str) -> dict:
     with ThreadPoolExecutor(WORKERS) as pool:
         cases = list(pool.map(lambda t: judge.check(user_bin, t["input"]), candidates))
 
+    described = {a["id"]: a["description"] for a in assumptions}
     tests = []
     for t, case in zip(candidates, cases):
         if case is None:
             continue
-        tests.append(_test_row(t["assumption_id"], t["source"], case.to_dict()))
+        targets = described.get(t["assumption_id"]) or t.get("targets") or "Other suspicious input from the code review"
+        tests.append(_test_row(t["assumption_id"], t["source"], case.to_dict(), targets))
 
     st = stress(p.dir, code, n_tests=200, max_n=8, time_limit_ms=p.time_limit_ms)
     if st["failure"]:
         f = st["failure"]
         if not any(_same(f["input"], t["input"]) for t in tests):
-            tests.append(_test_row("stress", "stress", f))
+            tests.append(_test_row("stress", "stress", f, STRESS_TARGET))
 
     broken_ids = {t["assumption_id"] for t in tests if t["broke"]}
     for a in assumptions:
@@ -120,19 +127,22 @@ def _edge_inputs(judge: Judge, p: problems.Problem) -> list[dict]:
     for max_n in (1, 2):
         for seed in (1, 2, 3):
             try:
-                out.append({"assumption_id": "edge", "input": judge.generate(seed, max_n), "source": "edge"})
+                out.append({"assumption_id": "edge", "input": judge.generate(seed, max_n), "source": "edge",
+                            "targets": EDGE_TARGET})
             except Exception as e:  # a bad generator shouldn't sink the whole report
                 log.warning("edge gen failed: %s", e)
                 break
     for f in sorted(p.dir.glob("edge_*.txt")):
-        out.append({"assumption_id": "edge", "input": _normalise_input(f.read_text()), "source": "edge"})
+        out.append({"assumption_id": "edge", "input": _normalise_input(f.read_text()), "source": "edge",
+                    "targets": EDGE_FILE_TARGET.format(name=f.stem.removeprefix("edge_").replace("_", " "))})
     return out
 
 
-def _test_row(assumption_id: str, source: str, case: dict) -> dict:
+def _test_row(assumption_id: str, source: str, case: dict, targets: str = "") -> dict:
     inp = case["input"]
     row = {
         "assumption_id": assumption_id,
+        "targets": targets,
         "input": inp if len(inp) <= MAX_SHOWN_INPUT else inp[:MAX_SHOWN_INPUT] + "\n...",
         "expected": case["expected"][:2000],
         "got": case["got"][:2000],

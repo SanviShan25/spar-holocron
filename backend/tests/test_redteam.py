@@ -69,3 +69,41 @@ def test_redteam_compile_error():
 def test_attempts_are_clean():
     a = client.get("/problems/sum2/attempts").json()
     assert a[0]["name"] == "buggy_overflow" and "BUG" not in a[0]["code"]
+
+
+def test_every_redteam_test_says_what_it_targets(monkeypatch):
+    _fake_llm(monkeypatch, [])
+    body = client.post("/redteam", json={"problem_id": "sum2", "code": BUGGY}).json()
+    assert body["tests"] and all(t["targets"] for t in body["tests"])
+    a1 = [t for t in body["tests"] if t["assumption_id"] == "a1"][0]
+    assert a1["targets"] == "The running sum fits in a 32-bit int."
+
+
+def test_setter_matrix(monkeypatch, tmp_path):
+    from app import setter
+    monkeypatch.setattr(setter, "SETTER_CACHE", tmp_path)
+    _fake_llm(monkeypatch, [])
+    r = client.post("/redteam/setter", json={"problem_id": "sum2", "refresh": True})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    names = [c["name"] for c in body["candidates"]]
+    assert names == ["buggy_overflow", "ref"]
+    assert body["kill_rate"] == 1.0 and body["coverage_gap"] == []
+    by = {c["name"]: c for c in body["per_candidate"]}
+    assert by["buggy_overflow"]["killed"] and by["buggy_overflow"]["counterexample"]["verdict"] == "WA"
+    assert not by["ref"]["killed"]
+    assert all(t["targets"] and set(t["results"]) == set(names) for t in body["tests"])
+    assert any(t["source"] == "llm" for t in body["tests"])
+    assert list(tmp_path.glob("sum2-*.json"))  # cached for DEMO_MODE
+
+
+def test_setter_without_llm_is_not_cached(monkeypatch, tmp_path):
+    from app import setter
+    monkeypatch.setattr(setter, "SETTER_CACHE", tmp_path)
+
+    def boom(*a, **k):
+        raise llm.LLMError("offline")
+    monkeypatch.setattr(llm, "call_json", boom)
+    body = client.post("/redteam/setter", json={"problem_id": "sum2"}).json()
+    assert body["warnings"] and body["kill_rate"] == 1.0
+    assert not list(tmp_path.glob("*.json"))

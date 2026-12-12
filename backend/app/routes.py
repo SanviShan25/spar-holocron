@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from . import divergence, llm, mutate, problems, redteam, runner, usercode
+from . import divergence, llm, mutate, problems, redteam, runner, setter, usercode
 from .stress import CompileError, SetupError
 
 router = APIRouter()
@@ -38,6 +38,18 @@ def run(req: RunReq):
 def run_redteam(req: RedTeamReq):
     with _engine_errors():
         return redteam.run(req.problem_id, req.code)
+
+
+class SetterReq(BaseModel):
+    problem_id: str
+    refresh: bool = False
+
+
+@router.post("/redteam/setter")
+def run_setter(req: SetterReq):
+    """PS4 test effectiveness: Red Team + stress tests against every candidate in the problem folder."""
+    with _engine_errors():
+        return setter.run(req.problem_id, req.refresh)
 
 
 class MutateReq(BaseModel):

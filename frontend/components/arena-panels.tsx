@@ -95,7 +95,7 @@ export function RedTeamPanel({ result, busy, onJump }: { result: RedTeamResult |
         <div className="mb-4">
           <div className="label mb-2">Inputs that break it</div>
           {broken.map((t, i) => (
-            <TestCard key={i} t={t} why={byId[t.assumption_id]?.description} />
+            <TestCard key={i} t={t} why={byId[t.assumption_id]?.description ?? t.targets} />
           ))}
         </div>
       )}
@@ -108,7 +108,7 @@ export function RedTeamPanel({ result, busy, onJump }: { result: RedTeamResult |
       {showPassing && (
         <div className="mt-2">
           {passing.map((t, i) => (
-            <TestCard key={i} t={t} why={byId[t.assumption_id]?.description} />
+            <TestCard key={i} t={t} why={byId[t.assumption_id]?.description ?? t.targets} />
           ))}
         </div>
       )}

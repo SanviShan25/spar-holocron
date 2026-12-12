@@ -1,7 +1,7 @@
 import * as mock from "./mocks";
 import type {
   Attempt, CompanyInsights, DivergenceResult, ForensicsResponse, Genome, LintWarning, MutateResult, Note, Problem,
-  ProblemSummary, QuizQuestion, RedTeamResult, RunResult, Skill, Today, Twin, Weekly,
+  ProblemSummary, QuizQuestion, RedTeamResult, RunResult, SetterResult, Skill, Today, Twin, Weekly,
 } from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -45,6 +45,10 @@ export const api = {
   run: (code: string, input: string) => (USE_MOCKS ? later(mock.run, 300) : post<RunResult>("/run", { code, input })),
   redteam: (problem_id: string, code: string) =>
     USE_MOCKS ? later(mock.redteam, 1800) : post<RedTeamResult>("/redteam", { problem_id, code }),
+  setter: (problem_id: string, refresh = false) =>
+    USE_MOCKS
+      ? Promise.reject(new ApiError("Setter mode needs the real backend (no mock data).", 0))
+      : post<SetterResult>("/redteam/setter", { problem_id, refresh }),
   mutate: (problem_id: string, weak_skill: string) =>
     USE_MOCKS ? later(mock.mutate, 3500) : post<MutateResult>("/mutate", { problem_id, weak_skill }),
   divergence: (problem_id: string, wrong_code: string, failing_input?: string | null) =>
