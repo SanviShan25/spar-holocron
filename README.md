@@ -1,169 +1,696 @@
-# SPAR
+<div align="center">
 
-**Live demo: https://spar-holocron.vercel.app**
+# SPAR.
 
-**Demo login:** username `demo`, password `spar-demo-2026` (or press **Use demo account** on the login page).
-The backend runs on a free tier: the first request after a quiet spell can take up to a minute while it wakes up.
+### AI that fights you, so you get better.
 
-### 3-minute tour
+An adversarial AI-powered training platform for competitive programmers.
 
-1. **Twin**: the skill model for the seeded `spar_demo` history.
-2. **Arena → ksum → buggy_overflow → Red Team It**: the hidden assumptions and the inputs that break the code.
-3. **Ask Coach**: the one line where the reasoning went wrong, and one question about it.
-4. **Setter mode on ksum**: which tests kill which wrong solutions.
-5. **Forensics for tourist**: success by rating, time pressure, last-10-contest trend.
-6. **Bug genome**: the mistakes `spar_demo` keeps making.
+**Don't just solve problems. Learn why your solutions fail.**
 
-### PS4: test effectiveness
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![C++](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-| Capability | What SPAR does |
-| --- | --- |
-| Red Team assumptions | Reads the code and lists what it silently assumes (n >= 2, the sum fits in `int`, reset between test cases...) |
-| Assumption-targeted tests | Writes inputs aimed at each assumption |
-| Validator | Drops any input that breaks the constraints, so it never reports a fake break |
-| Brute-force differential validation | Every expected answer comes from a brute force; a test the reference disagrees with is flagged, not counted |
-| Shrunk counterexamples | Failing random inputs are shrunk to the smallest case that still fails |
-| Setter kill matrix | Tests × candidate solutions: kill rate, first kill, unique kills and the coverage gap |
-| Stress testing | Random small tests from the problem's generator, per wrong candidate |
+[Live Demo](https://spar-holocron.vercel.app) •
+[Features](#-key-features) •
+[Screenshots](#-platform-preview) •
+[Installation](#-getting-started) •
+[Team](#-team)
 
-Also covers PS2 (contest forensics) and PS1.
+Built for **HOL0CRON Hackathon | KIIT University**
 
-**Team:** Sanvi Shan, Harshit Mishra, Shreya Bose
+</div>
 
 ---
 
-**AI that fights you, so you get better.** A sparring partner for competitive programmers, built
-for HOL0CRON at KIIT.
+## Overview
 
-Most AI coding tools hand you the answer. SPAR doesn't. It reads your solution, works out what you
-quietly assumed (`n >= 2`, the sum fits in an `int`, the array is reset between test cases...), and
-throws inputs at exactly those assumptions. You get the input that breaks your code and one good
-question about it. Fixing it is your job.
+Most AI coding assistants help programmers by giving them answers.
 
-## What's in it
+**SPAR takes the opposite approach.**
 
-- **Solver Twin.** One Elo rating per micro-skill (18 of them), rebuilt from your Codeforces
-  history. Predicts how likely you are to solve a problem and recommends ones in the 55-70% band.
-- **Red Team.** Finds hidden assumptions in your code, writes targeted inputs, drops any input
-  the validator rejects (so it never reports a fake break), checks each one against a brute force,
-  and adds 200 random stress tests shrunk to the smallest failing case.
-- **Divergence Coach.** Points at the one line where your reasoning went wrong and asks a single
-  question. Answers that look like code are rejected and retried.
-- **Mutator.** Writes a brand new problem aimed at your weakest skill, with ref, brute, generator
-  and validator. It is only shown if ref and brute agree on 1000 random inputs.
-- **Growth.** Auto-drafted notes, a Bug Genome of the mistakes you keep making, a personal lint
-  that checks new code for them, quizzes, spaced-repetition revision and a weekly report. Plus a
-  club view that aggregates the genome across a cohort.
+Instead of solving problems for users, SPAR acts as an adversarial
+training partner that deliberately challenges their solutions,
+identifies hidden assumptions, generates targeted counterexamples,
+and helps them understand their recurring mistakes.
 
-## Running it
+It combines personalized skill modeling, adversarial testing,
+contest analytics, verified problem generation, and spaced
+repetition into a single competitive programming ecosystem.
 
-You need Python 3.11, Node 20+, and `g++` (Xcode command line tools on a Mac).
+The goal is not to make programmers dependent on AI.
+
+**The goal is to make them better without it.**
+
+---
+
+## The Problem
+
+Competitive programmers often face challenges that existing
+coding platforms do not adequately address:
+
+- Passing sample test cases but failing hidden tests.
+- Repeating the same implementation mistakes across contests.
+- Practicing problems without understanding individual weaknesses.
+- Receiving AI-generated solutions instead of developing reasoning.
+- Forgetting previously learned problem-solving techniques.
+- Difficulty evaluating the effectiveness of test cases.
+
+SPAR addresses these challenges through personalized,
+adversarial and evidence-driven training.
+
+---
+
+## Live Demo
+
+**Website:** https://spar-holocron.vercel.app
+
+| Credential | Value |
+|---|---|
+| Username | `demo` |
+| Password | `spar-demo-2026` |
+| Demo Codeforces Handle | `spar_demo` |
+
+Alternatively, click **Use demo account** on the login page.
+
+> [!NOTE]
+> The backend is hosted on Render's free tier. The first request
+> after inactivity may take up to 60 seconds while the server
+> wakes up.
+
+---
+
+## 🚀 Key Features
+
+| Feature | Description |
+|---|---|
+| Solver Twin | Personalized Elo-based modeling across 18 programming micro-skills. |
+| Red Team | Discovers hidden assumptions and generates targeted counterexamples. |
+| Divergence Coach | Identifies reasoning errors through guided questions rather than solutions. |
+| Problem Mutator | Generates verified problems targeting individual weaknesses. |
+| Setter Mode | Evaluates test effectiveness against multiple incorrect solutions. |
+| Contest Forensics | Analyzes contest performance, rating trends and time pressure. |
+| Bug Genome | Tracks and categorizes recurring programming mistakes. |
+| Personal Lint | Checks new submissions for historically recurring mistakes. |
+| Intelligent Notes | Captures problem-solving insights and mistakes for future learning. |
+| Adaptive Quizzes | Reinforces concepts using previous mistakes and weak skills. |
+| Spaced Repetition | Schedules personalized revision sessions. |
+| Weekly Reports | Tracks improvement and recommends future training activities. |
+| Club View | Aggregates learning patterns and bug categories across a cohort. |
+
+---
+
+## What Makes SPAR Different?
+
+| Conventional Coding Assistants | SPAR |
+|---|---|
+| Generate complete solutions | Challenges existing solutions |
+| Provide direct fixes | Provides counterexamples and guided questions |
+| Focus on individual problems | Builds a continuous learning profile |
+| Recommend generic practice | Targets individual micro-skill weaknesses |
+| Generate tests without guaranteed validation | Validates inputs and checks expected outputs against brute force |
+| Limited awareness of recurring mistakes | Maintains a personalized Bug Genome |
+| Focus on immediate problem completion | Focuses on long-term independent problem-solving ability |
+
+SPAR transforms AI from a solution provider into an adversarial
+learning partner.
+
+---
+
+## Hackathon Problem Statements
+
+### Primary Track — PS4: Test Effectiveness
+
+SPAR evaluates whether test cases actually expose incorrect
+solutions rather than simply increasing the number of tests.
+
+| Capability | Implementation |
+|---|---|
+| Red Team Assumptions | Identifies implicit assumptions such as integer limits, minimum input sizes and state reset requirements. |
+| Assumption-Targeted Tests | Generates inputs specifically designed to challenge discovered assumptions. |
+| Input Validation | Rejects inputs that violate problem constraints. |
+| Differential Validation | Compares reference and brute-force outputs to detect inconsistent expected answers. |
+| Counterexample Shrinking | Reduces failing random inputs while preserving the failure. |
+| Setter Kill Matrix | Measures which tests expose which incorrect candidate solutions. |
+| Coverage Analysis | Identifies first kills, unique kills, kill rates and remaining coverage gaps. |
+| Stress Testing | Executes randomized small tests against incorrect candidate solutions. |
+
+### Additional Tracks
+
+- **PS1 — Training Infrastructure:** Personalized skill modeling,
+  targeted problem generation and adaptive learning.
+- **PS2 — Contest Forensics:** Contest performance analysis,
+  success rates, rating trends and time-pressure analysis.
+
+---
+
+## How SPAR Works
+
+```mermaid
+flowchart TD
+    A[Codeforces Submission History] --> B[Solver Twin]
+    B --> C[Micro-Skill Elo Ratings]
+    C --> D[Personalized Problem Selection]
+    D --> E[User Writes Solution]
+    E --> F[Red Team Engine]
+    F --> G[Hidden Assumption Analysis]
+    G --> H[Targeted and Random Test Generation]
+    H --> I[Input Validator]
+    I --> J[Differential Testing]
+    J --> K[Counterexample Shrinking]
+    K --> L[Divergence Coach]
+    L --> M[User Fixes Solution]
+    M --> N[Bug Genome]
+    N --> O[Notes and Quizzes]
+    O --> P[Spaced Repetition]
+    P --> D
+    C --> Q[Problem Mutator]
+    Q --> D
+```
+
+### 1. Solver Twin
+
+SPAR maintains an individual Elo rating for each of 18
+programming micro-skills using Codeforces submission history.
+
+The model estimates problem-solving probability and recommends
+problems within a challenging but achievable 55–70% success band.
+
+### 2. Adversarial Red Team
+
+The Red Team analyzes submitted code to discover assumptions
+that may not hold for every valid input.
+
+Examples include:
+
+- Assuming an array contains at least two elements.
+- Assuming an integer can store every possible sum.
+- Forgetting to reset global variables between test cases.
+- Applying a greedy strategy without proving its correctness.
+- Assuming that a two-pointer approach works for every input.
+
+The engine generates assumption-targeted inputs and 200 random
+stress tests, validates them and compares outputs against a
+brute-force implementation.
+
+Failing random inputs are then reduced to smaller counterexamples.
+
+### 3. Divergence Coach
+
+Rather than providing a corrected implementation, the coach
+points towards the reasoning error and asks a focused question.
+
+Responses resembling complete code solutions are rejected
+and retried.
+
+The programmer remains responsible for fixing the solution.
+
+### 4. Verified Problem Generation
+
+The Mutator generates problems targeting weak micro-skills,
+together with:
+
+- Problem statement
+- Reference solution
+- Brute-force solution
+- Test generator
+- Input validator
+
+By default, a generated problem is presented only after the
+reference and brute-force implementations agree on 1,000
+randomly generated inputs.
+
+This test count is configurable for resource-constrained
+deployments.
+
+### 5. Continuous Learning
+
+Every discovered mistake contributes to the user's Bug Genome.
+
+The platform uses these patterns to support personalized lint
+warnings, notes, quizzes, revision sessions and weekly reports.
+
+---
+
+## Technical Architecture
+
+```mermaid
+flowchart TB
+    U[User] --> FE[Next.js Frontend]
+    FE --> API[FastAPI Backend]
+
+    API --> TWIN[Solver Twin]
+    API --> ENGINE[Adversarial Testing Engine]
+    API --> GROWTH[Learning and Growth Engine]
+
+    TWIN --> CF[Codeforces API]
+    TWIN --> SKILLS[Skill Taxonomy]
+
+    ENGINE --> LLM[OpenAI-Compatible LLM]
+    ENGINE --> RUNNER[C++17 Execution Runner]
+    ENGINE --> VALIDATOR[Input Validator]
+    ENGINE --> BRUTE[Brute Force and Reference Solutions]
+
+    GROWTH --> BUGS[Bug Genome]
+    GROWTH --> NOTES[Notes and Quizzes]
+    GROWTH --> REVISION[Revision Scheduler]
+
+    API --> CACHE[Local and Seed Cache]
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js, React, Tailwind CSS |
+| Code Editor | Monaco Editor |
+| Backend | Python, FastAPI, Uvicorn |
+| AI Integration | OpenAI-compatible LLM API |
+| Code Execution | C++17, g++, Python subprocess |
+| Testing | Pytest, differential testing, stress testing |
+| Skill Modeling | Elo-based micro-skill ratings |
+| External Data | Codeforces API |
+| Storage | Local files and seed cache |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render, Docker |
+| Version Control | Git, GitHub |
+
+---
+
+## 📦 Getting Started
+
+### Prerequisites
+
+Ensure the following are installed:
+
+- Python 3.11
+- Node.js 20 or later
+- npm
+- g++
+- Git
+
+For macOS, install the Xcode command line tools if needed:
 
 ```bash
-# backend, on :8000
-cd backend
-python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env            # add OPENAI_API_KEY
-.venv/bin/uvicorn app.main:app --port 8000
+xcode-select --install
+```
 
-# frontend, on :3000
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/SanviShan25/spar-holocron.git
+
+cd spar-holocron
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+
+python3.11 -m venv .venv
+
+.venv/bin/pip install -r requirements.txt
+
+cp .env.example .env
+```
+
+Add your API key to the `.env` file:
+
+```env
+OPENAI_API_KEY=your_api_key
+```
+
+Start the backend:
+
+```bash
+.venv/bin/uvicorn app.main:app --port 8000
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+### 3. Frontend Setup
+
+Open a new terminal from the repository root:
+
+```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
-Open http://localhost:3000. The handle box at the bottom left starts as `spar_demo`, a seeded
-history that works offline. Type any real Codeforces handle to build a twin from live data.
+Open the application:
 
-Without an OpenAI key everything still runs: the Red Team falls back to edge and stress tests, the
-Coach to pattern rules, notes and quizzes to templates and a question bank.
+```text
+http://localhost:3000
+```
 
-### Before the demo
+### Running Without an API Key
+
+SPAR supports fallback functionality without an OpenAI API key.
+
+| Feature | Fallback |
+|---|---|
+| Red Team | Edge-case and randomized stress testing |
+| Divergence Coach | Pattern-based reasoning rules |
+| Notes | Predefined learning templates |
+| Quizzes | Built-in question bank |
+| Solver Twin | Seeded or live Codeforces submission data |
+
+The seeded `spar_demo` handle works without fetching live
+Codeforces history.
+
+---
+
+## Demo Walkthrough
+
+### Three-Minute Tour
+
+1. Open **Solver Twin** using the seeded `spar_demo` handle.
+2. Navigate to **Arena → Ledger Stretches (`ksum`)**.
+3. Load the `buggy_overflow` solution.
+4. Click **Red Team It** to discover breaking inputs.
+5. Select **Ask Coach** to investigate the reasoning error.
+6. Open **Setter Mode** to inspect the test kill matrix.
+7. Explore **Contest Forensics** using the `tourist` handle.
+8. Open **Bug Genome** to view recurring mistakes.
+
+### Complete Learning Workflow
+
+```text
+Solver Twin
+    ↓
+Identify weakest skill
+    ↓
+Select a problem in Arena
+    ↓
+Submit a solution
+    ↓
+Red Team discovers a counterexample
+    ↓
+Divergence Coach asks a question
+    ↓
+User fixes the solution independently
+    ↓
+Red Team validates the revised attempt
+    ↓
+Log the fix in Bug Genome
+    ↓
+Generate targeted practice using Mutator
+    ↓
+Reinforce learning through spaced repetition
+```
+
+---
+
+## Demo Problems
+
+| Problem | Target Skill | Incorrect Solutions |
+|---|---|---|
+| Quiet Neighbours (`pairgap`) | Sorting, neighbouring elements, small input sizes | `buggy_n1`, `wrong_no_sort` |
+| Ledger Stretches (`ksum`) | Prefix sums, counting, integer overflow | `buggy_overflow`, `wrong_two_pointers` |
+| Lonely Stamps (`stamps`) | Multi-test reset, time complexity | `buggy_reset`, `buggy_quadratic` |
+| Exact Change at the Canteen (`coins`) | Greedy vs dynamic programming | `wrong_greedy` |
+| Sum of Two... Thousand (`sum2`) | Integer overflow | `buggy_overflow` |
+
+Each problem is stored under:
+
+```text
+demo/problems/<problem_id>/
+```
+
+Each includes a problem statement, reference solution,
+brute-force solution, test generator and validator.
+
+The included incorrect solutions have been checked to fail,
+and reference solutions have been tested against their
+brute-force implementations.
+
+---
+
+## Testing
+
+Run the backend test suite:
 
 ```bash
 cd backend
-.venv/bin/python ../scripts/warm_cache.py    # runs every AI call once and caches it
-# then set DEMO_MODE=1 in backend/.env
+
+.venv/bin/python -m pytest -q tests
 ```
 
-With `DEMO_MODE=1` every cached answer is served from disk, so venue wifi doesn't matter.
+The test suite takes approximately 30 seconds and does not
+require an API key.
 
-### Tests
+SPAR uses multiple validation mechanisms:
+
+- Input constraint validation
+- Brute-force differential testing
+- Reference solution comparison
+- Randomized stress testing
+- Counterexample shrinking
+- Candidate solution kill matrices
+- Execution time and output limits
+
+---
+
+## Offline Demo and Cache
+
+To prepare the application for a hackathon demonstration:
 
 ```bash
-cd backend && .venv/bin/python -m pytest -q tests     # ~30 s, no API key needed
+cd backend
+
+.venv/bin/python ../scripts/warm_cache.py
 ```
+
+Then update `backend/.env`:
+
+```env
+DEMO_MODE=1
+```
+
+Previously cached AI responses can be served directly from disk,
+reducing dependence on live API requests.
+
+For generating and seeding a verified Mutator variant:
+
+```bash
+.venv/bin/python ../scripts/warm_cache.py \
+  --mutate ksum:sk_two_pointers_monotonic \
+  --seed
+```
+
+The generated assets are stored in:
+
+```text
+backend/seed_cache/
+demo/generated/
+```
+
+On startup, the backend copies the seed cache into `.cache/`.
+
+Cached responses are served whenever available, regardless of
+the `DEMO_MODE` setting.
+
+Rebuild the cache after changing prompts, demo problems or
+the configured model.
+
+---
 
 ## Deployment
 
-Backend on Render (Docker), frontend on Vercel.
+### Backend — Render
 
-**Backend (Render)**
-1. Render → New → Blueprint → pick this repo. `render.yaml` creates one web service that builds the
-   `Dockerfile` at the repo root (Python 3.12 + g++) and checks `/health`.
-2. Set the env vars when Render asks:
+1. Open Render and select **New → Blueprint**.
+2. Connect this GitHub repository.
+3. Render uses `render.yaml` to create the backend service.
+4. The root `Dockerfile` builds the Python 3.12 and g++
+   execution environment.
+5. The service health endpoint is `/health`.
 
-   | Variable | Value |
-   | --- | --- |
-   | `OPENAI_API_KEY` | your key (optional: without it the AI features fall back to rules) |
-   | `OPENAI_MODEL` | the model name. Use the one the seed cache was warmed with (`gemini-4-hydrogen`), since it is part of the cache key |
-   | `OPENAI_BASE_URL` | optional, for an OpenAI-compatible API, e.g. `https://generativelanguage.googleapis.com/v1beta/openai/` for Gemini |
-   | `DEMO_MODE` | `1` (preset): the Setter matrix and Mutator only serve precomputed results, never compute on the free CPU |
-   | `ALLOWED_ORIGINS` | your frontend URL(s), comma-separated, no trailing slash. `*.vercel.app` is always allowed |
+Configure the following environment variables:
 
-3. Note the service URL, e.g. `https://spar-backend.onrender.com`.
+| Variable | Description |
+|---|---|
+| `OPENAI_API_KEY` | API key. Optional when using fallback functionality. |
+| `OPENAI_MODEL` | Model identifier. Use `gemini-4-hydrogen` to match the existing seed cache. |
+| `OPENAI_BASE_URL` | Optional OpenAI-compatible API endpoint. |
+| `DEMO_MODE` | Set to `1` for precomputed Setter and Mutator results. |
+| `ALLOWED_ORIGINS` | Comma-separated frontend URLs without trailing slashes. |
+| `MUTATE_TESTS` | Number of validation tests per generated variant. Default: 1000. Render configuration: 400. |
 
-   | `MUTATE_TESTS` | random tests per new Mutator variant (default 1000, `render.yaml` sets 400) |
+For a Gemini-compatible endpoint:
 
-**Seed cache.** Render wipes the disk on every deploy and the free CPU is slow, so the answers the
-tour needs are pre-computed and committed: `scripts/warm_cache.py --mutate ksum:sk_two_pointers_monotonic --seed`
-fills `backend/seed_cache/` (LLM answers, Setter matrices, the Codeforces files for the tour) and
-`demo/generated/` (verified Mutator variants). On startup the server copies `seed_cache/` into
-`.cache/`, a cached answer is always served whatever `DEMO_MODE` says, and the Mutator returns a stored
-verified variant for the same (problem, skill) at once. Re-run the script after changing a prompt,
-a demo problem or the model.
-
-User C++ runs with a 64 KB source limit and, on Linux, rlimits (512 MB memory, CPU time, 16 MB files,
-64 processes) as an unprivileged user. Render's disk is ephemeral, so `.cache/` and saved notes reset
-on every deploy.
-
-**Frontend (Vercel)**
-1. Vercel → Add New → Project → import this repo, set **Root Directory** to `frontend`
-   (framework: Next.js, default build settings).
-2. Env vars: `NEXT_PUBLIC_API_URL` = the Render URL (no trailing slash), `NEXT_PUBLIC_USE_MOCKS` = `0`.
-   They are baked in at build time, so redeploy after changing them.
-3. `npm install` runs `scripts/copy-monaco.mjs`, which copies the editor into `public/monaco`; nothing
-   else to set up.
-
-To test the image locally: `docker build -t spar . && docker run -p 8000:8000 -e PORT=8000 spar`.
-
-## Demo problems
-
-| Problem | Skill | Attempts that break |
-|---|---|---|
-| Quiet Neighbours (`pairgap`) | sort, then neighbours; n = 1 | `buggy_n1`, `wrong_no_sort` |
-| Ledger Stretches (`ksum`) | prefix sums + counting, overflow | `buggy_overflow`, `wrong_two_pointers` |
-| Lonely Stamps (`stamps`) | multi-test reset, complexity | `buggy_reset`, `buggy_quadratic` (TLE) |
-| Exact Change at the Canteen (`coins`) | greedy vs DP | `wrong_greedy` |
-| Sum of Two... Thousand (`sum2`) | overflow (warm-up) | `buggy_overflow` |
-
-Each lives in `demo/problems/<id>/` with a statement, ref, brute force, generator and validator.
-Every buggy file was checked to actually break, and every ref against its brute force.
-
-A good five-minute run: Twin (weakest skill is greedy) → Arena → Ledger Stretches → load
-`buggy_overflow` → Red team it → Ask coach → fix it yourself → Red team again → Log the fix →
-Bug Genome → Mutator on the weakest skill.
-
-## Layout
-
-```
-backend/   FastAPI: engine (runner, stress, redteam, mutate, divergence, llm), twin/, growth/
-frontend/  Next.js App Router, Tailwind, Monaco
-prompts/   the LLM prompts, one markdown file each
-data/      skill taxonomy, Codeforces snapshot, seeded users, quiz bank, club data
-demo/      hand-made problems, and Mutator output in demo/generated/
-scripts/   warm_cache.py
+```env
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 ```
 
-C++17 only (`g++ -std=c++17 -O2`). User code runs as a subprocess with a time limit and an output
-cap, never through a shell. No Docker, no local models.
+The configured CORS policy also allows `*.vercel.app`.
+
+### Frontend — Vercel
+
+1. Open Vercel and select **Add New → Project**.
+2. Import this GitHub repository.
+3. Set the root directory to `frontend`.
+4. Select Next.js as the framework.
+5. Configure the environment variables.
+
+```env
+NEXT_PUBLIC_API_URL=https://your-backend.onrender.com
+NEXT_PUBLIC_USE_MOCKS=0
+```
+
+Redeploy the frontend after modifying environment variables,
+as they are embedded during the build process.
+
+The installation process automatically copies Monaco Editor
+assets into `public/monaco` using `scripts/copy-monaco.mjs`.
+
+### Local Docker Deployment
+
+```bash
+docker build -t spar .
+
+docker run -p 8000:8000 -e PORT=8000 spar
+```
+
+---
+
+## Code Execution and Safety
+
+SPAR supports C++17 submissions compiled using:
+
+```bash
+g++ -std=c++17 -O2
+```
+
+User code executes through subprocesses rather than shell
+commands.
+
+Execution restrictions include:
+
+| Resource | Limit |
+|---|---|
+| Source code size | 64 KB |
+| Memory on Linux | 512 MB |
+| File size on Linux | 16 MB |
+| Process count on Linux | 64 |
+| CPU time | Restricted |
+| Output size | Restricted |
+
+The deployed execution environment runs user code under an
+unprivileged user with Linux resource limits.
+
+These restrictions reduce execution risks but should not be
+treated as complete isolation for arbitrary untrusted code.
+
+---
+
+## Current Limitations
+
+- User-submitted code currently supports C++17 only.
+- Render's free tier may introduce cold-start delays.
+- The free deployment serves precomputed Setter and Mutator
+  results in demo mode.
+- Render's ephemeral storage means saved notes and local cache
+  data may reset after deployment.
+- Randomized differential testing increases confidence but does
+  not constitute a formal proof of correctness.
+- Live AI functionality depends on the configured API provider.
+
+---
+
+## Project Structure
+
+```text
+spar-holocron/
+│
+├── backend/               # FastAPI backend
+│   ├── app/
+│   │   ├── engine/        # Runner, stress testing, Red Team,
+│   │   │                  # Mutator, divergence and LLM logic
+│   │   ├── twin/          # Personalized skill modeling
+│   │   └── growth/        # Bug Genome, notes and revision
+│   ├── tests/             # Backend test suite
+│   └── seed_cache/        # Precomputed demo responses
+│
+├── frontend/              # Next.js frontend
+├── prompts/               # LLM prompt templates
+├── data/                  # Skill taxonomy, seeded users,
+│                          # Codeforces snapshots and quiz data
+├── demo/
+│   ├── problems/          # Handcrafted programming problems
+│   └── generated/         # Verified Mutator variants
+│
+├── scripts/
+│   └── warm_cache.py      # Demo cache preparation
+│
+├── screenshots/           # Platform screenshots
+│   ├── dashboard.png
+│   ├── solver-twin.png
+│   ├── arena.png
+│   ├── mutator.png
+│   ├── bug-genome.png
+│   ├── notes.png
+│   └── revision.png
+│
+├── Dockerfile
+├── render.yaml
+└── README.md
+```
+
+---
+
+## Future Scope
+
+Potential extensions to SPAR include:
+
+- Support for Python, Java and additional programming languages.
+- Persistent database storage for long-term learning profiles.
+- Integration with additional competitive programming platforms.
+- Stronger isolation for untrusted code execution.
+- Advanced contest performance prediction.
+- Collaborative training environments for programming clubs.
+- More granular skill modeling and personalized learning paths.
+- Larger verified problem banks and test coverage analytics.
+
+---
+
+## 👥 Team
+
+Built collaboratively for **HOL0CRON Hackathon 2026**
+at KIIT University.
+
+| Team Member |
+|---|
+| Sanvi Shan |
+| Harshit Mishra |
+| Shreya Bose |
+
+---
+
+<div align="center">
+
+## SPAR.
+
+**Find the flaw. Break the assumption. Build the skill.**
+
+AI that fights you, so you get better.
+
+[Try SPAR](https://spar-holocron.vercel.app) •
+[GitHub Repository](https://github.com/SanviShan25/spar-holocron)
+
+⭐ Star this repository if you find SPAR interesting.
+
+</div>
