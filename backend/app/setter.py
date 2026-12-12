@@ -11,7 +11,9 @@ that kills each candidate with its smallest counterexample, the overall kill rat
 candidates nothing killed (the coverage gap). ref.cpp should survive everything; if it doesn't,
 that test disagrees with the brute force and is flagged rather than counted.
 
-Results are cached in .cache/setter/ keyed by the candidate files, and served from there in DEMO_MODE.
+Results are cached in .cache/setter/ keyed by the candidate files, and always served from there
+(unless refresh=True). With DEMO_MODE=1 a missing result is never computed (NotPrecomputed): the
+matrix is too heavy for a free-tier server, so the demo ships them in backend/seed_cache/setter/.
 """
 import hashlib
 import json
@@ -42,11 +44,16 @@ def run(problem_id: str, refresh: bool = False) -> dict:
     codes = {f.stem: usercode.clean(f.read_text()) for f in files}
 
     cache_path = SETTER_CACHE / f"{p.id}-{_fingerprint(p, codes)}.json"
-    if not refresh and llm.demo_mode() and cache_path.exists():
+    if not refresh and cache_path.exists():
         try:
             return {**json.loads(cache_path.read_text()), "cached": True}
         except ValueError:
             pass
+
+    if llm.demo_mode():
+        raise llm.NotPrecomputed(
+            "Precomputed results are available for the demo problems; run SPAR locally to build a new matrix."
+        )
 
     judge = Judge(p.dir, p.time_limit_ms)
     warnings = []

@@ -1,0 +1,52 @@
+{
+ "prompt_name": "redteam",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "assumptions": [
+   {
+    "id": "a1",
+    "description": "Assumes k fits in a 32-bit signed integer, whereas k can range from -10^14 to 10^14.",
+    "line": 7,
+    "category": "overflow"
+   },
+   {
+    "id": "a2",
+    "description": "Assumes the running prefix sum pre fits in a 32-bit signed integer, whereas partial sums of the daily changes can exceed [-2^31, 2^31 - 1].",
+    "line": 11,
+    "category": "overflow"
+   },
+   {
+    "id": "a3",
+    "description": "Assumes the difference pre - k fits in a 32-bit signed integer even when both pre and k individually fit in 32-bit signed integers.",
+    "line": 17,
+    "category": "overflow"
+   }
+  ],
+  "tests": [
+   {
+    "assumption_id": "a1",
+    "input": "2 3000000000\n1000000000 1000000000\n"
+   },
+   {
+    "assumption_id": "a1",
+    "input": "1 -3000000000\n-1000000000\n"
+   },
+   {
+    "assumption_id": "a2",
+    "input": "5 0\n1000000000 1000000000 1000000000 1000000000 294967296\n"
+   },
+   {
+    "assumption_id": "a2",
+    "input": "5 0\n-1000000000 -1000000000 -1000000000 -1000000000 -294967296\n"
+   },
+   {
+    "assumption_id": "a3",
+    "input": "5 -2000000000\n-1000000000 -1000000000 1000000000 1000000000 294967296\n"
+   },
+   {
+    "assumption_id": "a3",
+    "input": "5 2000000000\n1000000000 1000000000 -1000000000 -1000000000 -294967296\n"
+   }
+  ]
+ }
+}

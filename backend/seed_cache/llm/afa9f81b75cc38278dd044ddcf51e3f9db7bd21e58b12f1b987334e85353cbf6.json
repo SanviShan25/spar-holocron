@@ -1,0 +1,9 @@
+{
+ "prompt_name": "genome",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "category": "wrong_greedy",
+  "description": "greedily picked the largest coins first instead of using dynamic programming, which fails for non-canonical coin denominations",
+  "line": 11
+ }
+}

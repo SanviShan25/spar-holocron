@@ -55,7 +55,7 @@ def run_setter(req: SetterReq):
 class MutateReq(BaseModel):
     problem_id: str
     weak_skill: str = Field(min_length=1, max_length=100)
-    n_tests: int = Field(1000, ge=50, le=5000)
+    n_tests: int | None = Field(None, ge=50, le=5000)  # default: env MUTATE_TESTS (1000)
 
 
 @router.post("/mutate")
@@ -90,6 +90,8 @@ def _engine_errors():
     """Turns engine exceptions into short JSON errors instead of 500s with a traceback."""
     try:
         yield
+    except llm.NotPrecomputed as e:
+        raise HTTPException(409, str(e))
     except CompileError as e:
         raise HTTPException(422, f"Your code does not compile:\n{e}")
     except SetupError as e:

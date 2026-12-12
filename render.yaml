@@ -16,7 +16,11 @@ services:
         # optional: an OpenAI-compatible endpoint, e.g. Gemini's
         sync: false
       - key: DEMO_MODE
-        value: "0"
+        # 1 = cached answers only for the heavy features (Setter matrix, Mutator): never compute them here
+        value: "1"
+      - key: MUTATE_TESTS
+        # random ref-vs-brute tests per new Mutator variant; lower than the local 1000 for the free CPU
+        value: "400"
       - key: ALLOWED_ORIGINS
         # comma-separated, no trailing slash; *.vercel.app is already allowed
         sync: false

@@ -12,10 +12,13 @@ from .paths import BACKEND
 load_dotenv(BACKEND / ".env")
 
 from . import problems  # noqa: E402  (needs env loaded first for the routers below)
+from . import seed_cache  # noqa: E402
 from .routes import router as engine_router  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("spar")
+
+seed_cache.restore()  # warm LLM / Setter / Codeforces answers survive Render's disk wipe
 
 app = FastAPI(title="SPAR", version="0.1.0")
 

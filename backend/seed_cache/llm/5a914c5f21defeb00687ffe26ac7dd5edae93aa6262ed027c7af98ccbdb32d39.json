@@ -1,0 +1,38 @@
+{
+ "prompt_name": "redteam",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "assumptions": [
+   {
+    "id": "a1",
+    "description": "assumes greedily taking as many of the largest denomination as possible minimizes the total number of coins",
+    "line": 12,
+    "category": "other"
+   },
+   {
+    "id": "a2",
+    "description": "assumes reducing S modulo the largest denomination preserves feasibility whenever S can be formed",
+    "line": 13,
+    "category": "other"
+   }
+  ],
+  "tests": [
+   {
+    "assumption_id": "a1",
+    "input": "3 12\n1 6 10\n"
+   },
+   {
+    "assumption_id": "a1",
+    "input": "3 8\n1 4 5\n"
+   },
+   {
+    "assumption_id": "a2",
+    "input": "2 6\n3 4\n"
+   },
+   {
+    "assumption_id": "a2",
+    "input": "2 11\n3 5\n"
+   }
+  ]
+ }
+}

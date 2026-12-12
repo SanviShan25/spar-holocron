@@ -1,0 +1,9 @@
+{
+ "prompt_name": "divergence",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "divergence_line": 9,
+  "wrong_decision": "The student assumed that the prefix sums stored as keys in `cnt` will always fit within a 32-bit integer.",
+  "question": "In the failing test, every number is positive, yet your code finds a zero-sum stretch. Why does the running sum hit zero?"
+ }
+}

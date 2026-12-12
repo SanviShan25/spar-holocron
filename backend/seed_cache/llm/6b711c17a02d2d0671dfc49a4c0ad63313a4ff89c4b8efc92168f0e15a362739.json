@@ -1,0 +1,15 @@
+{
+ "prompt_name": "notes",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "title": "Unbounded Coin Change with Arbitrary Denominations",
+  "key_observation": "Arbitrary coin values break greedy (e.g. {1,3,4} for S=6 takes 3+3, not 4+1+1), so use 1D unbounded knapsack DP: best[s] = min(best[s - c] + 1) over all coins c <= s.",
+  "mistake_fixed": "",
+  "complexity": "O(m * S) time, O(S) memory",
+  "skills": [
+   "sk_dp_knapsack",
+   "sk_greedy_counterexample"
+  ],
+  "revise_question": "Why does picking the largest coin <= remaining sum fail here, and what DP recurrence replaces it?"
+ }
+}

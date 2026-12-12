@@ -1,0 +1,9 @@
+{
+ "prompt_name": "divergence",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "divergence_line": 7,
+  "wrong_decision": "You assumed that the target sum k will always fit within the range of a standard 32-bit integer.",
+  "question": "Look at the constraints for k and the running sums\u2014what happens when your variables try to store values around 10^14?"
+ }
+}

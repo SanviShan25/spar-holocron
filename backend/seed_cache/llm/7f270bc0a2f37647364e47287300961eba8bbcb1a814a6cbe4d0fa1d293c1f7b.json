@@ -1,0 +1,9 @@
+{
+ "prompt_name": "divergence",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "divergence_line": 14,
+  "wrong_decision": "You assumed that removing days from the left always lowers the total, so you only advance the left pointer when the current sum exceeds k.",
+  "question": "For [-1, 1] with k = 1, why doesn't your left pointer move past the refund to check the second day alone?"
+ }
+}

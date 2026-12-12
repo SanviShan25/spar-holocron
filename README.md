@@ -74,12 +74,22 @@ Backend on Render (Docker), frontend on Vercel.
    | Variable | Value |
    | --- | --- |
    | `OPENAI_API_KEY` | your key (optional: without it the AI features fall back to rules) |
-   | `OPENAI_MODEL` | the model name |
+   | `OPENAI_MODEL` | the model name. Use the one the seed cache was warmed with (`gemini-4-hydrogen`), since it is part of the cache key |
    | `OPENAI_BASE_URL` | optional, for an OpenAI-compatible API, e.g. `https://generativelanguage.googleapis.com/v1beta/openai/` for Gemini |
-   | `DEMO_MODE` | `0` (preset) |
+   | `DEMO_MODE` | `1` (preset): the Setter matrix and Mutator only serve precomputed results, never compute on the free CPU |
    | `ALLOWED_ORIGINS` | your frontend URL(s), comma-separated, no trailing slash. `*.vercel.app` is always allowed |
 
 3. Note the service URL, e.g. `https://spar-backend.onrender.com`.
+
+   | `MUTATE_TESTS` | random tests per new Mutator variant (default 1000, `render.yaml` sets 400) |
+
+**Seed cache.** Render wipes the disk on every deploy and the free CPU is slow, so the answers the
+tour needs are pre-computed and committed: `scripts/warm_cache.py --mutate ksum:sk_two_pointers_monotonic --seed`
+fills `backend/seed_cache/` (LLM answers, Setter matrices, the Codeforces files for the tour) and
+`demo/generated/` (verified Mutator variants). On startup the server copies `seed_cache/` into
+`.cache/`, a cached answer is always served whatever `DEMO_MODE` says, and the Mutator returns a stored
+verified variant for the same (problem, skill) at once. Re-run the script after changing a prompt,
+a demo problem or the model.
 
 User C++ runs with a 64 KB source limit and, on Linux, rlimits (512 MB memory, CPU time, 16 MB files,
 64 processes) as an unprivileged user. Render's disk is ephemeral, so `.cache/` and saved notes reset

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { USE_MOCKS } from "@/lib/api";
+import { useEffect, useState } from "react";
+import { USE_MOCKS, onWaking, wake } from "@/lib/api";
 import { useHandle } from "@/lib/handle";
 
 const NAV = [
@@ -85,7 +85,27 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <main className="flex-1 min-w-0">{children}</main>
+      <main className="flex-1 min-w-0">
+        <WakeNotice />
+        {children}
+      </main>
+    </div>
+  );
+}
+
+/** Shown while requests are being retried because the free server is asleep or booting. */
+function WakeNotice() {
+  const [waking, setWaking] = useState(false);
+  useEffect(() => {
+    const off = onWaking(setWaking);
+    wake(); // start the server booting as soon as someone opens the site
+    return off;
+  }, []);
+  if (!waking) return null;
+  return (
+    <div role="status" className="sticky top-0 z-20 border-b-[1.5px] border-ink bg-amber-soft px-8 py-2 text-[13px]">
+      <span className="label blink mr-2">waking</span>
+      Waking up the free server, this can take up to a minute&hellip;
     </div>
   );
 }

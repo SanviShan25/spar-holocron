@@ -15,19 +15,90 @@ export class ApiError extends Error {
   }
 }
 
-async function req<T>(path: string, init?: RequestInit): Promise<T> {
+// ---- waking the free server ------------------------------------------------------------------
+// Render's free tier sleeps when idle: the first requests fail (network error, a bare 502/503) or
+// hang until it boots. We retry those with backoff and tell the UI, which shows a "waking up" notice.
+
+const RETRIES = 4;
+const BACKOFF_MS = [2_000, 5_000, 10_000, 20_000];
+const GET_TIMEOUT_MS = 45_000;
+const POST_TIMEOUT_MS = 240_000; // the Mutator can legitimately take minutes
+
+type WakeListener = (waking: boolean) => void;
+const wakeListeners = new Set<WakeListener>();
+let wakingCount = 0;
+
+export function onWaking(fn: WakeListener) {
+  wakeListeners.add(fn);
+  fn(wakingCount > 0);
+  return () => {
+    wakeListeners.delete(fn);
+  };
+}
+
+function setWaking(delta: number) {
+  const before = wakingCount > 0;
+  wakingCount = Math.max(0, wakingCount + delta);
+  if (before !== wakingCount > 0) wakeListeners.forEach((fn) => fn(wakingCount > 0));
+}
+
+class Retryable extends Error {}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function once<T>(path: string, init: RequestInit | undefined, timeoutMs: number): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   let res: Response;
   try {
     res = await fetch(BASE + path, {
       ...init,
+      signal: ctrl.signal,
       headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
     });
   } catch {
-    throw new ApiError(`Can't reach the backend at ${BASE}. Is uvicorn running?`, 0);
+    throw new Retryable(ctrl.signal.aborted ? "timeout" : "network"); // asleep, booting, or offline
+  } finally {
+    clearTimeout(timer);
   }
-  const body = await res.json().catch(() => ({}));
+  const body = await res.json().catch(() => null);
+  // a bare 502/503 comes from Render's proxy while the server boots; ours always carry {"error"}
+  if ((res.status === 502 || res.status === 503) && !body?.error) throw new Retryable(`HTTP ${res.status}`);
   if (!res.ok) throw new ApiError(body?.error || `Request failed (${res.status})`, res.status);
-  return body as T;
+  return (body ?? {}) as T;
+}
+
+async function req<T>(path: string, init?: RequestInit): Promise<T> {
+  const timeoutMs = init?.method && init.method !== "GET" ? POST_TIMEOUT_MS : GET_TIMEOUT_MS;
+  let waking = false;
+  try {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await once<T>(path, init, timeoutMs);
+      } catch (e) {
+        if (!(e instanceof Retryable)) throw e;
+        if (attempt >= RETRIES) {
+          throw new ApiError(
+            `Can't reach the SPAR server at ${BASE} (${e.message}). The free server may still be starting; try again in a minute.`,
+            0,
+          );
+        }
+        if (!waking) {
+          waking = true;
+          setWaking(1);
+        }
+        await sleep(BACKOFF_MS[attempt]);
+      }
+    }
+  } finally {
+    if (waking) setWaking(-1);
+  }
+}
+
+/** Called once on app load so the server starts booting before the first real request. */
+export function wake(): Promise<unknown> {
+  if (USE_MOCKS) return Promise.resolve(null);
+  return req<{ ok: boolean }>("/health").catch(() => null);
 }
 
 const post = <T>(path: string, data: unknown) => req<T>(path, { method: "POST", body: JSON.stringify(data) });

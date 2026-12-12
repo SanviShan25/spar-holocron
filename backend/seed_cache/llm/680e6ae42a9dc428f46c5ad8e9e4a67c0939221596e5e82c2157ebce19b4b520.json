@@ -1,0 +1,15 @@
+{
+ "prompt_name": "notes",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "title": "Subarray Sum Equals K via Prefix Map",
+  "key_observation": "A stretch [l, r] sums to k iff pre[r] - pre[l-1] = k. Scanning left to right from i = 0 (with pre[0] = 0), add seen[pre[i] - k] to the answer before incrementing seen[pre[i]].",
+  "mistake_fixed": "",
+  "complexity": "O(n log n) time, O(n) memory",
+  "skills": [
+   "sk_prefix_hashmap",
+   "sk_overflow_int64"
+  ],
+  "revise_question": "Why can't you use two pointers here, and what must be in the map before processing a_1?"
+ }
+}

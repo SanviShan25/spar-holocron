@@ -1,0 +1,9 @@
+{
+ "prompt_name": "divergence",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "divergence_line": 12,
+  "wrong_decision": "The student assumed that taking as many of the largest available coin as possible will always lead to a valid or minimum solution.",
+  "question": "If you have coins 5 and 2 and need to make 8, what happens if you take a 5 first?"
+ }
+}

@@ -1,7 +1,9 @@
 """OpenAI JSON calls with a disk cache.
 
-Every response is written to .cache/llm/<sha256>.json. With DEMO_MODE=1 we answer from that cache
-whenever we can, so the live demo doesn't depend on venue wifi.
+Every response is written to .cache/llm/<sha256>.json, and a cached answer is always served
+(whatever DEMO_MODE says), so the demo and the free-tier server never wait on the model twice.
+LLM_REFRESH=1 skips the cache (scripts/warm_cache.py --refresh). LLM_RATE_LIMIT_RETRIES=n makes a
+429 wait and retry up to n times (the warm script sets it; the live server fails fast instead).
 
 Prompts live in /prompts/<name>.md (owned by C) and use {{variable}} placeholders. Until a prompt
 file exists we fall back to the short built-in versions at the bottom of this file.
@@ -11,6 +13,7 @@ import json
 import logging
 import os
 import re
+import time
 
 from .paths import LLM_CACHE, PROMPTS
 
@@ -24,6 +27,15 @@ SYSTEM = (
 
 class LLMError(Exception):
     pass
+
+
+class NotPrecomputed(Exception):
+    """DEMO_MODE=1 and the heavy result (Setter matrix, Mutator variant) isn't precomputed: refuse
+    instead of running it, so a small free-tier server never falls over mid-demo."""
+
+
+# counters for scripts/warm_cache.py (cache hits, model calls, failed calls)
+stats = {"hits": 0, "calls": 0, "errors": 0}
 
 
 def demo_mode() -> bool:
@@ -86,13 +98,20 @@ def call_json(prompt_name: str, variables: dict, required: tuple = (), extra: st
         prompt += "\n\n" + extra
     path = _cache_path(prompt)
 
-    if demo_mode() and path.exists():
+    if path.exists() and os.environ.get("LLM_REFRESH", "0") != "1":
         try:
-            return json.loads(path.read_text())["response"]
+            data = json.loads(path.read_text())["response"]
+            stats["hits"] += 1
+            return data
         except (ValueError, KeyError):
             pass  # corrupt cache entry, just call the model again
 
-    data = _ask(prompt, required)
+    stats["calls"] += 1
+    try:
+        data = _ask(prompt, required)
+    except LLMError:
+        stats["errors"] += 1
+        raise
 
     LLM_CACHE.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
@@ -105,17 +124,7 @@ def _ask(prompt: str, required: tuple) -> dict:
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
     last_err = ""
     for attempt in range(2):
-        try:
-            resp = _get_client().chat.completions.create(
-                model=model_name(),
-                messages=messages,
-                response_format={"type": "json_object"},
-                temperature=0.2,
-            )
-        except LLMError:
-            raise
-        except Exception as e:  # network, auth, rate limit... the caller only needs to know it failed
-            raise LLMError(f"OpenAI request failed: {type(e).__name__}: {str(e)[:200]}") from e
+        resp = _create(messages)
 
         text = resp.choices[0].message.content or ""
         try:
@@ -135,6 +144,28 @@ def _ask(prompt: str, required: tuple) -> dict:
                                             "Return the corrected JSON object only."},
             ]
     raise LLMError(f"model returned invalid JSON twice ({last_err})")
+
+
+def _create(messages):
+    retries = int(os.environ.get("LLM_RATE_LIMIT_RETRIES", "0") or 0)
+    for i in range(retries + 1):
+        try:
+            return _get_client().chat.completions.create(
+                model=model_name(),
+                messages=messages,
+                response_format={"type": "json_object"},
+                temperature=0.2,
+            )
+        except LLMError:
+            raise
+        except Exception as e:  # network, auth, rate limit... the caller only needs to know it failed
+            limited = getattr(e, "status_code", None) == 429 or "429" in str(e)[:300]
+            if limited and i < retries:
+                wait = min(90, 15 * 2 ** i)
+                log.warning("rate limited (429), waiting %ds before retry %d/%d", wait, i + 1, retries)
+                time.sleep(wait)
+                continue
+            raise LLMError(f"OpenAI request failed: {type(e).__name__}: {str(e)[:200]}") from e
 
 
 def number_lines(code: str) -> str:

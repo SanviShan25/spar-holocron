@@ -1,0 +1,9 @@
+{
+ "prompt_name": "divergence",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "divergence_line": 12,
+  "wrong_decision": "You assumed that greedily taking as many of the largest fitting coin as possible always uses the fewest total coins.",
+  "question": "If the coins are 1, 6, and 10 and the target is 12, does taking 10 first give the fewest coins?"
+ }
+}

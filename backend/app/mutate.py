@@ -7,8 +7,10 @@ so a variant earns "verified" only by surviving the checks below. One repair rou
 import hashlib
 import json
 import logging
+import os
 import re
 import shutil
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -21,6 +23,7 @@ log = logging.getLogger("spar.mutate")
 REQUIRED = ("title", "statement", "skill_targeted", "ref_cpp", "brute_cpp", "gen_py", "validator_py")
 VERIFY_MAX_N = 6
 BIG_N = 200_000
+SPEED_BUDGET_S = 4.0  # total wall time for the max-size timing step (free-tier CPUs are slow)
 REJECTED = CACHE / "rejected"
 
 
@@ -28,8 +31,27 @@ class VerifyFailed(Exception):
     pass
 
 
-def run(problem_id: str, weak_skill: str, n_tests: int = 1000, on_progress=None) -> dict:
+def default_tests() -> int:
+    try:
+        return max(50, int(os.environ.get("MUTATE_TESTS", "1000")))
+    except ValueError:
+        return 1000
+
+
+def run(problem_id: str, weak_skill: str, n_tests: int | None = None, on_progress=None) -> dict:
     base = problems.load(problem_id)
+    n_tests = n_tests or default_tests()
+
+    # a variant for this (base problem, skill) that already passed verification is the answer
+    existing = _existing_variant(problem_id, weak_skill)
+    if existing:
+        return existing
+    if llm.demo_mode():
+        raise llm.NotPrecomputed(
+            "Precomputed variants are available for the demo tour's problem and skill; "
+            "run SPAR locally to generate a new one."
+        )
+
     variables = {
         "base_statement": base.statement,
         "base_skills": ", ".join(base.micro_skills) or "unknown",
@@ -118,8 +140,14 @@ def verify(problem_dir: Path, n_tests: int = 1000, on_progress=None) -> dict:
 
 
 def _check_speed(judge: Judge):
-    """ref must handle max-size input within the time limit, otherwise it's not a real solution."""
+    """ref must handle max-size input within the time limit, otherwise it's not a real solution.
+
+    Up to 3 max-size seeds, but stop once SPEED_BUDGET_S is spent (always at least one).
+    """
+    start = time.monotonic()
     for seed in (1, 2, 3):
+        if seed > 1 and time.monotonic() - start > SPEED_BUDGET_S:
+            break
         inp = judge.generate(seed, BIG_N)
         if not judge.is_valid(inp):
             raise VerifyFailed(f"gen.py with max_n={BIG_N} breaks the constraints; it must clamp to them")
@@ -199,6 +227,27 @@ def _code(s) -> str:
     s = str(s).strip()
     m = re.match(r"^```[\w+]*\n(.*?)\n?```$", s, re.S)
     return (m.group(1) if m else s) + "\n"
+
+
+def _existing_variant(problem_id: str, skill: str) -> dict | None:
+    """Newest verified variant in demo/generated/ for this (base problem, skill), if any."""
+    if not GENERATED.is_dir():
+        return None
+    found = []
+    for meta_path in GENERATED.glob("*/meta.json"):
+        try:
+            meta = json.loads(meta_path.read_text())
+        except (OSError, ValueError):
+            continue
+        if (meta.get("status") == "verified" and meta.get("base_problem") == problem_id
+                and skill in (meta.get("micro_skills") or [])):
+            found.append((meta_path.stat().st_mtime, meta_path.parent.name))
+    for _, variant_id in sorted(found, reverse=True):
+        try:
+            return _already_verified(variant_id)
+        except Exception as e:  # a broken folder shouldn't block generating a fresh one
+            log.warning("skipping stored variant %s: %s", variant_id, e)
+    return None
 
 
 def _already_verified(variant_id: str) -> dict | None:

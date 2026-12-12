@@ -1,0 +1,9 @@
+{
+ "prompt_name": "divergence",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "divergence_line": 14,
+  "wrong_decision": "You assumed that a stretch with sum less than k can never be fixed by dropping elements from the left.",
+  "question": "When a stretch starts with a negative number and sums to less than k, does your loop ever try dropping that start?"
+ }
+}

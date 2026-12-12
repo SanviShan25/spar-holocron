@@ -62,7 +62,12 @@ export default function ArenaPage() {
       .then(([p, a]) => {
         setProblem(p);
         setAttempts(a);
-        setCode(window.localStorage.getItem(storageKey) || STARTER);
+        // deep links from the home page tour: ?load=<attempt name> and ?tab=setter
+        const q = new URLSearchParams(window.location.search);
+        const preset = a.find((x) => x.name === q.get("load"));
+        if (preset) window.localStorage.setItem(storageKey, preset.code);
+        setCode(preset?.code || window.localStorage.getItem(storageKey) || STARTER);
+        if (q.get("tab") === "setter") setTab("setter");
         const ex = p.statement.match(/Input\s*\n```\n([\s\S]*?)```/);
         if (ex) setStdin(ex[1]);
       })

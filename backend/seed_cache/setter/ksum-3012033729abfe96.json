@@ -1,0 +1,432 @@
+{
+ "problem_id": "ksum",
+ "title": "Ledger Stretches",
+ "candidates": [
+  {
+   "name": "buggy_overflow",
+   "is_ref": false
+  },
+  {
+   "name": "wrong_two_pointers",
+   "is_ref": false
+  },
+  {
+   "name": "ref",
+   "is_ref": true
+  }
+ ],
+ "tests": [
+  {
+   "id": "t1",
+   "source": "llm",
+   "targets": "Assumes k fits in a 32-bit signed integer, whereas k can range from -10^14 to 10^14.",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "2 3000000000\n1000000000 1000000000\n",
+   "input_size": 4,
+   "expected": "0",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t2",
+   "source": "llm",
+   "targets": "Assumes k fits in a 32-bit signed integer, whereas k can range from -10^14 to 10^14.",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "1 -3000000000\n-1000000000\n",
+   "input_size": 3,
+   "expected": "0",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t3",
+   "source": "llm",
+   "targets": "Assumes the running prefix sum pre fits in a 32-bit signed integer, whereas partial sums of the daily changes can exceed [-2^31, 2^31 - 1].",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "5 0\n1000000000 1000000000 1000000000 1000000000 294967296\n",
+   "input_size": 7,
+   "expected": "0",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t4",
+   "source": "llm",
+   "targets": "Assumes the running prefix sum pre fits in a 32-bit signed integer, whereas partial sums of the daily changes can exceed [-2^31, 2^31 - 1].",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "5 0\n-1000000000 -1000000000 -1000000000 -1000000000 -294967296\n",
+   "input_size": 7,
+   "expected": "0",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t5",
+   "source": "llm",
+   "targets": "Assumes the difference pre - k fits in a 32-bit signed integer even when both pre and k individually fit in 32-bit signed integers.",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "5 -2000000000\n-1000000000 -1000000000 1000000000 1000000000 294967296\n",
+   "input_size": 7,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t6",
+   "source": "llm",
+   "targets": "Assumes the difference pre - k fits in a 32-bit signed integer even when both pre and k individually fit in 32-bit signed integers.",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "5 2000000000\n1000000000 1000000000 -1000000000 -1000000000 -294967296\n",
+   "input_size": 7,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t7",
+   "source": "llm",
+   "targets": "assumes elements are non-negative so advancing l when sum < k can never increase sum up to k",
+   "category": "other",
+   "found_on": "wrong_two_pointers",
+   "input": "2 1\n-1 1\n",
+   "input_size": 4,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t8",
+   "source": "llm",
+   "targets": "assumes extending r never decreases sum, so advancing l whenever sum > k never discards a prefix needed to cancel later negative elements",
+   "category": "other",
+   "found_on": "wrong_two_pointers",
+   "input": "3 1\n2 2 -3\n",
+   "input_size": 5,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t9",
+   "source": "llm",
+   "targets": "assumes shorter stretches ending at r with sum k can only be obtained by dropping consecutive zero elements starting at l, stopping at the first non-zero a[j]",
+   "category": "other",
+   "found_on": "wrong_two_pointers",
+   "input": "3 1\n1 -1 1\n",
+   "input_size": 5,
+   "expected": "3",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t10",
+   "source": "edge",
+   "targets": "Assumes the input is never at its smallest (n = 1 or n = 2)",
+   "category": "boundary",
+   "found_on": null,
+   "input": "1 2\n2\n",
+   "input_size": 3,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t11",
+   "source": "edge",
+   "targets": "Assumes the input is never at its smallest (n = 1 or n = 2)",
+   "category": "boundary",
+   "found_on": null,
+   "input": "1 0\n0\n",
+   "input_size": 3,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t12",
+   "source": "stress",
+   "targets": "Assumes the answer matches the brute force on every small random input (shrunk to the smallest failure)",
+   "category": "other",
+   "found_on": "buggy_overflow",
+   "input": "8 -2254800551\n-237559458 136936118 -797709844 -303136720 -431738734 -979018117 -540906980 -478877268\n",
+   "input_size": 10,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "wrong_two_pointers": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 2,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t13",
+   "source": "stress",
+   "targets": "Assumes the answer matches the brute force on every small random input (shrunk to the smallest failure)",
+   "category": "other",
+   "found_on": "wrong_two_pointers",
+   "input": "2 309979826\n-456864052 309979826\n",
+   "input_size": 4,
+   "expected": "1",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "wrong_two_pointers": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  }
+ ],
+ "per_candidate": [
+  {
+   "name": "buggy_overflow",
+   "is_ref": false,
+   "killed": true,
+   "killed_by": 5,
+   "first_kill": {
+    "test_id": "t3",
+    "source": "llm",
+    "targets": "Assumes the running prefix sum pre fits in a 32-bit signed integer, whereas partial sums of the daily changes can exceed [-2^31, 2^31 - 1]."
+   },
+   "counterexample": {
+    "test_id": "t3",
+    "input": "5 0\n1000000000 1000000000 1000000000 1000000000 294967296\n",
+    "expected": "0",
+    "got": "1",
+    "verdict": "WA"
+   }
+  },
+  {
+   "name": "wrong_two_pointers",
+   "is_ref": false,
+   "killed": true,
+   "killed_by": 5,
+   "first_kill": {
+    "test_id": "t7",
+    "source": "llm",
+    "targets": "assumes elements are non-negative so advancing l when sum < k can never increase sum up to k"
+   },
+   "counterexample": {
+    "test_id": "t7",
+    "input": "2 1\n-1 1\n",
+    "expected": "1",
+    "got": "0",
+    "verdict": "WA"
+   }
+  },
+  {
+   "name": "ref",
+   "is_ref": true,
+   "killed": false,
+   "killed_by": 0
+  }
+ ],
+ "kill_rate": 1.0,
+ "killed": 2,
+ "wrong_total": 2,
+ "coverage_gap": [],
+ "summary": {
+  "tests": 13,
+  "by_source": {
+   "llm": 9,
+   "edge": 2,
+   "stress": 2
+  },
+  "useless_tests": 4,
+  "suspect_tests": 0,
+  "invalid_dropped": 0
+ },
+ "warnings": [],
+ "cached": false
+}

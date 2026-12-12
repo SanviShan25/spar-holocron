@@ -5,10 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Markdown from "@/components/Markdown";
 import { ErrorBox, PageHead } from "@/components/ui";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 import { useHandle } from "@/lib/handle";
 import { useSkillNames } from "@/lib/skills";
 import type { MutateResult, ProblemSummary } from "@/lib/types";
+
+// shown when the hosted backend (DEMO_MODE=1) has no precomputed variant and answers 409
+const PRECOMPUTED_NOTE =
+  "Mutator: generating a verified new problem runs 1000 differential tests, so on the free hosting tier it is precomputed; see the demo video / run locally.";
 
 const STEPS = [
   "writing a new statement aimed at the skill",
@@ -39,6 +43,7 @@ function Mutator() {
   const [elapsed, setElapsed] = useState(0);
   const [result, setResult] = useState<MutateResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -70,13 +75,15 @@ function Mutator() {
     setBusy(true);
     setResult(null);
     setError(null);
+    setNotice(null);
     setElapsed(0);
     const t0 = Date.now();
     timer.current = setInterval(() => setElapsed((Date.now() - t0) / 1000), 200);
     try {
       setResult(await api.mutate(base, skill));
     } catch (e) {
-      setError((e as Error).message);
+      if (e instanceof ApiError && e.status === 409) setNotice(PRECOMPUTED_NOTE);
+      else setError((e as Error).message);
     } finally {
       if (timer.current) clearInterval(timer.current);
       setBusy(false);
@@ -132,7 +139,13 @@ function Mutator() {
 
         <section className="min-w-0">
           <ErrorBox error={error} />
-          {!result && !busy && !error && (
+          {notice && (
+            <div className="box-soft px-5 py-4 text-[13px] text-ink-2">
+              <div className="label mb-1">precomputed on the hosted demo</div>
+              {notice}
+            </div>
+          )}
+          {!result && !busy && !error && !notice && (
             <div className="text-ink-3 border-[1.5px] border-dashed border-paper-3 p-10 text-center">
               Nothing generated yet. Usually takes 20 to 60 seconds with a live model, instant from the demo cache.
             </div>

@@ -1,0 +1,9 @@
+{
+ "prompt_name": "genome",
+ "model": "gemini-4-hydrogen",
+ "response": {
+  "category": "other",
+  "description": "used a sliding window that shrinks when sum > k, which fails with negative numbers instead of using prefix sums with a map",
+  "line": 14
+ }
+}
