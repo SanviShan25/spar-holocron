@@ -1,303 +1,247 @@
-"""Feature 2: Bug Genome + personal precheck.
+"""Bug Genome: what kind of mistakes does this person keep making?
 
-POST /genome/record     {handle, problem_id, statement, wrong_code, ac_code}  -> classify the WA->AC fix
-GET  /genome/{handle}   -> counts, 5 most recent, top_warning
-POST /genome/precheck   {handle, code, constraints?}  -> deterministic lint using the user's own history (NO LLM)
+record()   wrong attempt + accepted code -> one category from the fixed list in CLAUDE.md
+precheck() a personal lint: looks at new code for the patterns this user has been bitten by
+           before, and asks about them. It never says what to change.
+
+The LLM does the classification when it's available. The regex fallback below is crude but it
+gets the common demo cases right (int -> long long, a memset added inside the test loop, ...).
 """
-import difflib, re, time, uuid
+import difflib
+import re
+import time
 from collections import Counter
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
 
-from . import store
-from .llm_compat import call_json
-
-router = APIRouter()
+from .. import llm, usercode
+from .notes import loop_depth
 
 CATEGORIES = ["boundary", "overflow", "reset_multitest", "off_by_one", "wrong_greedy",
               "complexity", "uninitialized", "io_format", "other"]
-PHRASES = {
-    "reset_multitest": "forgot to reset state between testcases",
-    "overflow": "overflowed an int",
-    "off_by_one": "made an off-by-one error",
-    "boundary": "missed an edge case (like n = 1)",
-    "wrong_greedy": "used a greedy that was not always optimal",
-    "complexity": "wrote a solution that was too slow",
-    "uninitialized": "used a variable before initialising it",
-    "io_format": "got the input/output format wrong",
-    "other": "made a different kind of mistake",
+
+LABELS = {
+    "boundary": "Boundary cases",
+    "overflow": "Integer overflow",
+    "reset_multitest": "State leaking between tests",
+    "off_by_one": "Off by one",
+    "wrong_greedy": "Unproven greedy",
+    "complexity": "Too slow",
+    "uninitialized": "Uninitialised values",
+    "io_format": "I/O and format",
+    "other": "Other",
 }
 
 
-# ---------------- classification ----------------
-def make_diff(wrong: str, ac: str) -> str:
-    d = difflib.unified_diff(wrong.splitlines(), ac.splitlines(), "wrong", "accepted", lineterm="", n=1)
-    return "\n".join(d)[:4000]
+# ---- classification ------------------------------------------------------------------------
+
+def classify(wrong_code: str, ac_code: str) -> dict:
+    wrong, ac = usercode.clean(wrong_code), usercode.clean(ac_code)
+    diff = "\n".join(difflib.unified_diff(wrong.splitlines(), ac.splitlines(), "wrong", "accepted", lineterm="", n=1))
+    try:
+        data = llm.call_json("genome", {"wrong_code": llm.number_lines(wrong), "ac_code": ac, "diff": diff},
+                             required=("category", "description"))
+        cat = str(data.get("category", "")).strip().lower()
+        if cat in CATEGORIES:
+            line = data.get("line")
+            return {"category": cat, "description": str(data["description"]).strip(),
+                    "line": line if isinstance(line, int) else _first_changed_line(wrong, ac)}
+    except llm.LLMError:
+        pass
+    return _classify_offline(wrong, ac)
 
 
-def first_changed_line(wrong: str, ac: str) -> int:
-    a, b = wrong.splitlines(), ac.splitlines()
-    for tag, i1, _, _, _ in difflib.SequenceMatcher(None, a, b).get_opcodes():
+def _first_changed_line(wrong: str, ac: str) -> int | None:
+    sm = difflib.SequenceMatcher(a=wrong.splitlines(), b=ac.splitlines())
+    for tag, i1, _, _, _ in sm.get_opcodes():
         if tag != "equal":
             return i1 + 1
-    return 1
+    return None
 
 
-def heuristic_category(diff: str) -> str:
-    added = "\n".join(l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++"))
-    removed = "\n".join(l[1:] for l in diff.splitlines() if l.startswith("-") and not l.startswith("---"))
-    if "long long" in added and "long long" not in removed:
-        return "overflow"
-    if re.search(r"\.clear\(\)|\.assign\(|memset|\bfill\(", added):
-        return "reset_multitest"
-    if ("<=" in removed and "<=" not in added) or ("<=" in added and "<=" not in removed) \
-            or re.search(r"\bn\s*-\s*1\b", added + removed):
-        return "off_by_one"
-    if re.search(r"\bn\s*==\s*1\b|\bn\s*<\s*2\b|\bempty\(\)", added):
-        return "boundary"
-    if re.search(r"=\s*0\s*;|\{\s*\}|\(\s*\w+\s*,\s*0\s*\)", added):
-        return "uninitialized"
-    return "other"
-
-
-def classify(statement: str, diff: str, wrong: str, ac: str) -> dict:
-    line = first_changed_line(wrong, ac)
-    try:
-        res = call_json("genome", {"statement": statement, "diff": diff})
-        cat = res.get("category")
-        if cat not in CATEGORIES:
-            raise ValueError("bad category")
-        return {"category": cat, "description": str(res.get("description", ""))[:300],
-                "line": int(res.get("line") or line)}
-    except Exception:
-        cat = heuristic_category(diff)
-        return {"category": cat, "description": f"Auto-classified from the diff: {PHRASES[cat]}.", "line": line}
-
-
-class RecordIn(BaseModel):
-    handle: str
-    problem_id: str = ""
-    statement: str = ""
-    wrong_code: str
-    ac_code: str
-
-
-@router.post("/genome/record")
-def record(body: RecordIn):
-    diff = make_diff(body.wrong_code, body.ac_code)
-    if not diff:
-        raise HTTPException(400, "wrong_code and ac_code are identical")
-    c = classify(body.statement, diff, body.wrong_code, body.ac_code)
-    rec = {"id": uuid.uuid4().hex[:8], "problem_id": body.problem_id, "category": c["category"],
-           "description": c["description"], "line": c["line"], "wrong_code": body.wrong_code,
-           "ts": time.time()}
-    try:
-        store.update(body.handle, lambda d: d["genome"].append(rec))
-    except ValueError:
-        raise HTTPException(400, "invalid handle")
-    return rec
-
-
-# ---------------- summary ----------------
-def summarize(records: list) -> dict:
-    counts = Counter(r["category"] for r in records)
-    last = records[-10:]
-    top_warning = None
-    if last:
-        cat, k = Counter(r["category"] for r in last).most_common(1)[0]
-        if k >= 2:
-            top_warning = f"You {PHRASES.get(cat, PHRASES['other'])} in {k} of your last {len(last)} fixes."
-    recent = [{k: v for k, v in r.items() if k != "wrong_code"} for r in reversed(records[-5:])]
-    return {"counts": {c: counts.get(c, 0) for c in CATEGORIES}, "total": len(records),
-            "recent": recent, "top_warning": top_warning}
-
-
-@router.get("/genome/{handle}")
-def get_genome(handle: str):
-    try:
-        data = store.load(handle)
-    except ValueError:
-        raise HTTPException(400, "invalid handle")
-    return {"handle": handle, **summarize(data["genome"])}
-
-
-# ---------------- personal precheck (no LLM) ----------------
-GROUPS = {"reset_multitest": "reset_multitest", "overflow": "overflow", "off_by_one": "off_by_one",
-          "boundary": "off_by_one", "uninitialized": "uninitialized"}
-CONTAINER_T = r"(?:vector<[^;()]*>|set<[^;()]*>|multiset<[^;()]*>|map<[^;()]*>|unordered_map<[^;()]*>|deque<[^;()]*>|string)"
-SCALAR_T = r"(?:unsigned\s+)?(?:long\s+long|int|bool|char|double)"
-
-
-def _find_main(lines):
-    for i, l in enumerate(lines):
-        if re.search(r"\bint\s+main\s*\(", l):
-            return i
-    return len(lines)
-
-
-def _globals(lines, main_idx):
-    names = []
-    for l in lines[:main_idx]:
-        m = re.match(rf"^({CONTAINER_T}|{SCALAR_T})\s+([^;]+);\s*(//.*)?$", l)
-        if not m or "(" in m.group(2):
+def _classify_offline(wrong: str, ac: str) -> dict:
+    wl, al = wrong.splitlines(), ac.splitlines()
+    sm = difflib.SequenceMatcher(a=wl, b=al)
+    removed, added, first = [], [], None
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
             continue
-        is_container = bool(re.match(CONTAINER_T, m.group(1)))
-        for item in m.group(2).split(","):
-            nm = re.match(r"\s*(\w+)\s*(\[|=|$)", item)
-            if nm and (is_container or "[" in item):
-                names.append(nm.group(1))
-    return names
+        first = first or i1 + 1
+        removed += wl[i1:i2]
+        added += al[j1:j2]
+    rem, add = "\n".join(removed), "\n".join(added)
+
+    def has(pat, text):
+        return re.search(pat, text) is not None
+
+    multitest = has(r"while\s*\(\s*\w+\s*--\s*\)|for\s*\(.*\btc\b", wrong)
+    rules = [
+        ("complexity", has(r"\b(count|find)\s*\(", rem) and not has(r"\b(count|find)\s*\(", add)
+         or loop_depth(wrong) > loop_depth(ac),
+         "The approach did too much work for the largest n."),
+        ("overflow", has(r"long\s+long|int64_t|__int128|\bll\b", add) and not has(r"long\s+long|\bll\b", rem),
+         "A value outgrew a 32-bit int; the accepted version uses a wider type."),
+        ("reset_multitest", multitest and has(r"memset|fill\s*\(|\.clear\(\)|=\s*0\s*;|assign\(", add),
+         "State from one test case leaked into the next."),
+        ("boundary", has(r"n\s*(==|<=)\s*[01]\b|n\s*<\s*2\b|\.empty\(\)|size\(\)\s*(==|<)\s*[12]", add),
+         "A tiny input (n = 1 or an empty range) wasn't handled."),
+        ("wrong_greedy", has(r"sort|rbegin|greater", rem) and has(r"dp|best\[|memo", add),
+         "A greedy choice that looked right had a counterexample."),
+        ("off_by_one", has(r"<=|<|\+\s*1|-\s*1", rem) and has(r"<=|<|\+\s*1|-\s*1", add) and len(removed) <= 2,
+         "A loop bound or index was off by one."),
+        ("io_format", has(r"setprecision|printf|endl|\"\\n\"|YES|NO|Yes|No", add + rem) and len(removed) <= 3,
+         "The answer was right but printed in the wrong format."),
+        ("uninitialized", has(r"\b(int|long long)\s+\w+\s*;", rem) and has(r"=\s*0", add),
+         "A variable was used before it was given a value."),
+    ]
+    for cat, hit, desc in rules:
+        if hit:
+            return {"category": cat, "description": desc, "line": first}
+    return {"category": "other", "description": "The accepted version changes the logic in a way that doesn't fit one bucket.",
+            "line": first}
 
 
-def check_reset(lines):
+def record(data: dict, problem_id: str, wrong_code: str, ac_code: str) -> dict:
+    result = classify(wrong_code, ac_code)
+    data["genome"].append({**result, "problem_id": problem_id, "created_at": time.time()})
+    return result
+
+
+def summary(data: dict) -> dict:
+    counts = Counter(g["category"] for g in data["genome"])
+    cats = {c: counts.get(c, 0) for c in CATEGORIES}
+    recent = sorted(data["genome"], key=lambda g: g.get("created_at", 0), reverse=True)[:8]
+    top = max(cats, key=cats.get) if any(cats.values()) else None
+    warning = None
+    if top:
+        warning = f"{LABELS[top]} is your most common bug ({cats[top]} of {sum(cats.values())}). " \
+                  f"SPAR will flag it in new code before you submit."
+    return {"categories": cats, "labels": LABELS, "recent": recent, "top_warning": warning}
+
+
+# ---- personal lint -------------------------------------------------------------------------
+# Every rule returns (line, message). Messages are questions on purpose: we point, we don't fix.
+
+def _lines(code):
+    return code.splitlines()
+
+
+def _rule_overflow(code):
     out = []
-    main_idx = _find_main(lines)
-    loop = None
-    for i in range(main_idx, len(lines)):
-        if re.search(r"while\s*\(\s*\w+\s*--\s*\)|for\s*\([^;]*;[^;]*\b(t|T|tc|tt|testcases|tests)\b[^;]*;", lines[i]):
-            loop = i
+    lines = _lines(code)
+    for i, ln in enumerate(lines, 1):
+        m = re.search(r"\bint\s+(\w+)\s*=\s*0\s*[;,]", ln)
+        if not m:
+            continue
+        var = m.group(1)
+        rest = "\n".join(lines[i:])
+        # += of a literal or a comparison is a counter bounded by n; += of a value or *= can blow up
+        grows = re.search(rf"\b{var}\s*\*=", rest) or any(
+            not re.fullmatch(r"\s*(\d+|\(?.*(==|!=|<|>).*\)?|.*/.*|alone|ok|found|good)\s*", rhs)
+            for rhs in re.findall(rf"\b{var}\s*\+=\s*([^;]+);", rest))
+        if grows:
+            out.append((i, f"`{var}` is an int that keeps growing. What is the largest value it can reach?"))
+    return out
+
+
+def _rule_reset(code):
+    if not re.search(r"while\s*\(\s*\w+\s*--\s*\)|for\s*\(\s*int\s+\w+\s*=\s*\d\s*;\s*\w+\s*<=?\s*t\b", code):
+        return []
+    main_at = code.find("main(")
+    globals_ = re.findall(r"^\s*(?:int|long long|bool|ll|vector<[^>]+>|map<[^>]+>|set<[^>]+>)\s+(\w+)(?:\[|\s*;|\s*\()",
+                          code[:main_at], re.M) if main_at > 0 else []
+    out = []
+    for g in globals_:
+        if not re.search(rf"memset\s*\(\s*{g}|fill\s*\(\s*{g}|{g}\s*\.\s*(clear|assign)|{g}\s*\[[^\]]*\]\s*=\s*0", code):
+            line = next((i for i, ln in enumerate(_lines(code), 1) if re.search(rf"\b{g}\b", ln)), None)
+            out.append((line, f"`{g}` lives outside the test loop. What is still inside it when the second test starts?"))
+    return out
+
+
+def _rule_boundary(code):
+    if re.search(r"n\s*(==|<=)\s*1|n\s*<\s*2|\.empty\(\)", code):
+        return []
+    for i, ln in enumerate(_lines(code), 1):
+        # a "best so far" that starts at infinity gets printed as-is when the loop never runs
+        if re.search(r"=\s*(INT_MAX|LLONG_MAX|1e18|2e18|1e9|INF)\b", ln) and "const" not in ln:
+            return [(i, "If the loop below never runs (say n = 1), what gets printed?")]
+        if re.search(r"\w\[\s*1\s*\]|\[\s*n\s*-\s*2\s*\]", ln):
+            return [(i, "What does your program print when n = 1?")]
+    return []
+
+
+def _rule_complexity(code):
+    lines = _lines(code)
+    out = []
+    for i, ln in enumerate(lines, 1):
+        if re.search(r"\b(count|find)\s*\(\s*\w+\.begin\(\)", ln) and any(
+                re.search(r"\bfor\s*\(", lines[j]) for j in range(max(0, i - 4), i)):
+            out.append((i, "This scans the whole array inside a loop. How many operations is that for the biggest n?"))
+    loops = [i for i, ln in enumerate(lines, 1) if re.search(r"for\s*\(.*<\s*n\b", ln)]
+    for a, b in zip(loops, loops[1:]):
+        if b - a <= 2:
+            out.append((a, "Two nested loops up to n. Is n squared fast enough for the constraints?"))
             break
-    if loop is None:
-        return out
-    body = lines[loop:]
-    for nm in _globals(lines, main_idx):
-        shadow = any(re.search(rf"\b(?:{CONTAINER_T}|{SCALAR_T})\s+{nm}\b", l) for l in body)
-        reset = re.compile(rf"\b{nm}\s*\.\s*(clear|assign)\s*\(|\bfill\s*\(\s*{nm}\b|memset\s*\(\s*{nm}\b"
-                           rf"|\b{nm}\s*=\s*(\{{\}}|vector|set|map|string)|\b{nm}\s*\.\s*swap\b"
-                           rf"|\bfill\s*\(\s*begin\(\s*{nm}\b|for\s*\([^)]*:\s*{nm}\s*\)"
-                           rf"|\b{nm}\s*\[[^\]]*\]\s*\.\s*(clear|assign)\s*\(")
-        text = "\n".join(body)
-        if shadow or reset.search(text) or not re.search(rf"\b{nm}\b", text):
-            continue
-        first = next(j for j in range(loop, len(lines)) if re.search(rf"\b{nm}\b", lines[j]))
-        out.append((first + 1, "reset_multitest",
-                    f"'{nm}' is declared outside the testcase loop and never cleared inside it. Its old values can leak into the next test."))
     return out
 
 
-def _constraints_allow_big(constraints: str) -> bool:
-    if not constraints:
-        return True
-    for a, b in re.findall(r"(\d+)\s*(?:\^|\*\*)\s*(\d+)", constraints):
-        if int(a) ** min(int(b), 30) >= 10**9:
-            return True
-    for m, e in re.findall(r"(\d+(?:\.\d+)?)\s*[eE]\s*(\d+)", constraints):
-        if float(m) * 10 ** int(e) >= 1e9:
-            return True
-    return any(int(x) >= 10**9 for x in re.findall(r"\d{9,}", constraints))
+def _rule_uninitialized(code):
+    out = []
+    lines = _lines(code)
+    for i, ln in enumerate(lines, 1):
+        for var in re.findall(r"^\s+(?:int|long long)\s+(\w+)\s*;", ln):
+            rest = "\n".join(lines[i:])
+            first_use = re.search(rf"\b{var}\b\s*(\+=|-=|\*=|=|>>|\))", rest)
+            if first_use and first_use.group(1) in ("+=", "-=", "*="):
+                out.append((i, f"`{var}` is declared without a value and then updated. What does it start at?"))
+    return out
 
 
-def check_overflow(lines, constraints):
-    if not _constraints_allow_big(constraints):
+def _rule_off_by_one(code):
+    if not re.search(r"vector<[^>]+>\s+\w+\s*\(\s*n\s*\)", code):
         return []
-    if any(re.search(r"#\s*define\s+int\s+(long\s+long|ll)\b", l) for l in lines):
-        return []
-    names = {}
-    for i, l in enumerate(lines):
-        if re.match(r"\s*for\s*\(", l):
-            continue
-        m = re.search(r"\bint\s+([^;(){}]+);", l)
-        if m and "main" not in l:
-            for item in m.group(1).split(","):
-                nm = re.match(r"\s*(\w+)\s*(=|$)", item)
-                if nm and "[" not in item:
-                    names.setdefault(nm.group(1), i)
-    out = []
-    for nm in names:
-        pat = re.compile(rf"\b{nm}\s*(\+=|\*=)|\b{nm}\s*=\s*[^;=]*\b{nm}\b\s*[+*]|\b{nm}\s*=\s*[^;=<>!]*\)?\s*\*\s*\w")
-        for j in range(names[nm] + 1, len(lines)):
-            if pat.search(lines[j]):
-                out.append((j + 1, "overflow",
-                            f"'{nm}' is an int that accumulates a sum/product. The constraints allow values above 10^9, so it can exceed 2^31-1."))
-                break
-    return out
+    for i, ln in enumerate(_lines(code), 1):
+        if re.search(r"for\s*\(\s*int\s+\w+\s*=\s*0\s*;\s*\w+\s*<=\s*n\s*;", ln):
+            return [(i, "The vector has n elements and this loop runs n + 1 times. Which index does the last pass touch?")]
+    return []
 
 
-def check_off_by_one(lines):
-    out = []
-    for i, l in enumerate(lines):
-        m = re.search(r"for\s*\(\s*(?:int|long long|size_t)\s+(\w+)\s*=\s*0\s*;\s*\1\s*<=\s*(\w+)", l)
-        if m:
-            out.append((i + 1, "off_by_one",
-                        f"Loop runs '{m.group(1)} <= {m.group(2)}' starting at 0. On a 0-indexed array of size {m.group(2)} the last index is {m.group(2)}-1."))
-    for i, l in enumerate(lines):
-        hdr = None
-        for k in range(i, max(-1, i - 6), -1):
-            hm = re.search(r"for\s*\(\s*(?:int|long long|size_t)\s+(\w+)\s*=\s*(\d+)\s*;\s*([^;]*);", lines[k])
-            if hm:
-                hdr = hm
-                break
-        if not hdr:
-            continue
-        v, start, cond = hdr.group(1), int(hdr.group(2)), hdr.group(3)
-        if re.search(rf"\w+\s*\[\s*{v}\s*\+\s*1\s*\]", l):
-            safe = re.search(rf"{v}\s*\+\s*1\s*<|{v}\s*<\s*\w+\s*-\s*1|{v}\s*\+\s*1\s*<=", cond + l) or "if" in l
-            if not safe:
-                out.append((i + 1, "off_by_one",
-                            f"'[{v}+1]' is read with no bound check. On the last iteration it goes past the end."))
-        if re.search(rf"\w+\s*\[\s*{v}\s*-\s*1\s*\]", l):
-            safe = start >= 1 or re.search(rf"{v}\s*>\s*0|{v}\s*>=\s*1", l) or "if" in l
-            if not safe:
-                out.append((i + 1, "off_by_one",
-                            f"'[{v}-1]' is read while '{v}' starts at 0. On the first iteration it reads index -1."))
-    return out
+def _rule_greedy(code):
+    for i, ln in enumerate(_lines(code), 1):
+        if re.search(r"sort\s*\(.*(rbegin|greater)", ln):
+            return [(i, "Biggest-first greedy. Can you find a tiny input where taking the biggest first is not optimal?")]
+    return []
 
 
-def check_uninitialized(lines):
-    out = []
-    main_idx = _find_main(lines)
-    for i in range(main_idx, len(lines)):
-        m = re.match(rf"^\s+({SCALAR_T})\s+(\w+)\s*;", lines[i])
-        arr = re.match(rf"^\s+({SCALAR_T})\s+(\w+)\s*\[[^\]]+\]\s*;", lines[i])
-        if arr:
-            nm = arr.group(2)
-            for j in range(i + 1, len(lines)):
-                if re.search(rf"memset\s*\(\s*{nm}\b|\bfill\s*\(\s*{nm}\b|cin\s*>>\s*{nm}\s*\[|scanf\([^)]*{nm}\s*\[|\b{nm}\s*\[[^\]]*\]\s*=[^=]", lines[j]):
-                    break
-                if re.search(rf"\b{nm}\s*\[[^\]]*\]\s*(\+\+|--|\+=|-=)|(\+\+|--)\s*{nm}\s*\[", lines[j]):
-                    out.append((j + 1, "uninitialized", f"Local array '{nm}' (declared on line {i+1}) is updated before any value is set. Its contents are garbage."))
-                    break
-        elif m:
-            nm = m.group(2)
-            rest = lines[i][m.end():]
-            if re.search(rf"cin\s*>>[^;]*\b{nm}\b|scanf\([^)]*&\s*{nm}\b|\b{nm}\s*=[^=]", rest):
-                continue  # read/assigned on the same line as the declaration
-            for j in range(i + 1, len(lines)):
-                if re.search(rf"\b{nm}\b", lines[j]):
-                    if not re.search(rf"\b{nm}\s*=[^=]|cin\s*>>[^;]*\b{nm}\b|scanf\([^)]*&\s*{nm}\b", lines[j]):
-                        out.append((j + 1, "uninitialized", f"'{nm}' (declared on line {i+1} without a value) is used here before being assigned."))
-                    break
-    return out
+def _rule_io(code):
+    lines = _lines(code)
+    in_loop = any(re.search(r"while\s*\(\s*\w+\s*--", ln) for ln in lines)
+    if in_loop and "endl" in code and "sync_with_stdio" not in code:
+        i = next(i for i, ln in enumerate(lines, 1) if "endl" in ln)
+        return [(i, "endl flushes every line. With 10^4 test cases, how much time does that cost?")]
+    return []
 
 
-class PrecheckIn(BaseModel):
-    handle: str
-    code: str
-    constraints: str = ""
+RULES = {
+    "overflow": _rule_overflow,
+    "reset_multitest": _rule_reset,
+    "boundary": _rule_boundary,
+    "complexity": _rule_complexity,
+    "uninitialized": _rule_uninitialized,
+    "off_by_one": _rule_off_by_one,
+    "wrong_greedy": _rule_greedy,
+    "io_format": _rule_io,
+}
 
 
-@router.post("/genome/precheck")
-def precheck(body: PrecheckIn):
-    try:
-        counts = Counter(r["category"] for r in store.load(body.handle)["genome"])
-    except ValueError:
-        raise HTTPException(400, "invalid handle")
-    group_counts = Counter()
-    for cat, k in counts.items():
-        if cat in GROUPS:
-            group_counts[GROUPS[cat]] += k
-    lines = body.code.splitlines()
-    runners = {"reset_multitest": lambda: check_reset(lines),
-               "overflow": lambda: check_overflow(lines, body.constraints),
-               "off_by_one": lambda: check_off_by_one(lines),
-               "uninitialized": lambda: check_uninitialized(lines)}
-    warnings, seen = [], set()
-    for grp, k in group_counts.most_common():
-        for line, cat, msg in runners[grp]():
-            if (grp, line) in seen:
-                continue
-            seen.add((grp, line))
-            warnings.append({"line": line, "category": cat, "times_before": k,
-                             "message": f"{msg} You made this kind of mistake {k} time{'s' if k != 1 else ''} before."})
-    warnings.sort(key=lambda w: w["line"])
-    return {"handle": body.handle, "warnings": warnings, "checked": [g for g, _ in group_counts.most_common()]}
+def precheck(data: dict, code: str) -> dict:
+    code = usercode.clean(code)
+    counts = Counter(g["category"] for g in data["genome"])
+    warnings = []
+    for cat, rule in RULES.items():
+        for line, msg in rule(code)[:3]:
+            n = counts.get(cat, 0)
+            if n:
+                msg += f" (You've been caught by {LABELS[cat].lower()} {n} time{'s' if n > 1 else ''}.)"
+            warnings.append({"category": cat, "message": msg, "line": line, "history": n})
+    # the bugs this person actually makes go first
+    warnings.sort(key=lambda w: (-w["history"], w["line"] or 0))
+    return {"warnings": warnings}

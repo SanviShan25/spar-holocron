@@ -1,54 +1,62 @@
-"""Solver Twin endpoints.
+import re
 
-GET /twin/{handle}                        -> {handle, skills, weakest, recommended, ...}
-GET /twin/{handle}/predict/{problem_id}   -> {p_solve}
-GET /twin/{handle}/genome                 -> Bug Genome: recurring mistake patterns
-"""
 from fastapi import APIRouter, HTTPException
 
-from . import cf_client, service
+from .. import problems
+from . import cf_client, model
 
-router = APIRouter(prefix="/twin", tags=["twin"])
+router = APIRouter(prefix="/twin")
 
-
-def _check_handle(handle: str) -> None:
-    if not cf_client.HANDLE_RE.match(handle):
-        raise HTTPException(status_code=400, detail="That doesn't look like a Codeforces handle.")
+_HANDLE = re.compile(r"^[A-Za-z0-9_.\-]{1,24}$")
 
 
-def _twin_errors(handle: str, e: Exception) -> HTTPException:
-    if isinstance(e, cf_client.HandleNotFound):
-        return HTTPException(status_code=404, detail=f"No Codeforces user named '{handle}'. Check the spelling.")
-    return HTTPException(
-        status_code=503,
-        detail="Codeforces can't be reached right now and this handle isn't cached yet. Try again in a minute.",
-    )
+def _load(handle: str):
+    if not _HANDLE.match(handle):
+        raise HTTPException(400, "that doesn't look like a Codeforces handle")
+    try:
+        attempts, source = cf_client.attempts(handle)
+    except cf_client.UnknownHandle:
+        raise HTTPException(404, f"Codeforces has no user '{handle}'")
+    except cf_client.CFUnavailable:
+        raise HTTPException(503, "Codeforces is unreachable and this handle isn't cached. "
+                                 "Try spar_demo or meera_k.")
+    catalog = cf_client.catalog()
+    return attempts, source, catalog, model.build(attempts, catalog)
+
+
+@router.get("/skills")
+def skill_list():
+    return [{k: s[k] for k in ("id", "name", "description", "group")} for s in model.taxonomy()]
 
 
 @router.get("/{handle}")
-def get_twin(handle: str) -> dict:
-    _check_handle(handle)
-    try:
-        return service.twin_payload(handle)
-    except cf_client.CFError as e:
-        raise _twin_errors(handle, e) from e
+def twin(handle: str):
+    attempts, source, catalog, t = _load(handle)
+    names = {s["id"]: s["name"] for s in model.taxonomy()}
+    return {
+        "handle": handle,
+        "skills": {s: round(r) for s, r in sorted(t.ratings.items(), key=lambda kv: kv[1])},
+        "weakest": t.weakest(3),
+        "recommended": model.recommend(t, attempts, catalog),
+        # extras for the dashboard
+        "skill_names": names,
+        "evidence": t.seen,
+        "attempted": len(attempts),
+        "solved": sum(a["solved"] for a in attempts),
+        "source": source,
+    }
 
 
 @router.get("/{handle}/predict/{problem_id}")
-def predict(handle: str, problem_id: str) -> dict:
-    _check_handle(handle)
-    try:
-        return {"p_solve": service.predict(handle, problem_id)}
-    except cf_client.CFError as e:
-        raise _twin_errors(handle, e) from e
-    except service.ProblemNotFound as e:
-        raise HTTPException(status_code=404, detail=str(e)) from e
-
-
-@router.get("/{handle}/genome")
-def get_genome(handle: str) -> dict:
-    _check_handle(handle)
-    try:
-        return service.genome_payload(handle)
-    except cf_client.CFError as e:
-        raise _twin_errors(handle, e) from e
+def predict(handle: str, problem_id: str):
+    _, _, catalog, t = _load(handle)
+    if problem_id in catalog:
+        p = catalog[problem_id]
+        rating, skills = p["rating"], model.skills_for(p)
+    else:
+        try:
+            dp = problems.load(problem_id)  # one of our own demo problems
+        except problems.ProblemNotFound:
+            raise HTTPException(404, f"unknown problem '{problem_id}'")
+        rating, skills = dp.rating or 1200, dp.micro_skills
+    return {"p_solve": round(t.p_solve(rating, skills), 3), "rating": rating, "micro_skills": skills}

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "bank_01",
+  "category": "overflow",
+  "type": "spot_bug",
+  "code": "int n; cin >> n;\nint total = 0;\nfor (int i = 0; i < n; i++) {\n    int x; cin >> x;\n    total += x;\n}\ncout << total;",
+  "question": "n <= 2*10^5, 0 <= x <= 10^9. Which input breaks this?",
+  "options": [
+   "3 numbers, each 10^9",
+   "n = 1, x = 0",
+   "n = 2*10^5, every x = 0",
+   "Any input where x is negative"
+  ],
+  "answer_index": 0,
+  "explanation": "Three values of 10^9 already sum to 3*10^9, past INT_MAX (about 2.147*10^9)."
+ },
+ {
+  "id": "bank_02",
+  "category": "overflow",
+  "type": "concept",
+  "code": "",
+  "question": "Which product can overflow a 64-bit signed integer?",
+  "options": [
+   "10^9 * 10^9",
+   "10^9 * 10^10",
+   "(2*10^5)^2",
+   "10^6 * 10^6"
+  ],
+  "answer_index": 1,
+  "explanation": "long long holds up to about 9.2*10^18. 10^19 does not fit."
+ },
+ {
+  "id": "bank_03",
+  "category": "overflow",
+  "type": "spot_bug",
+  "code": "long long ans = 0;\nint a = 100000, b = 100000;\nans = a * b;",
+  "question": "What does ans hold?",
+  "options": [
+   "10^10",
+   "Garbage from an int overflow",
+   "0",
+   "Compile error"
+  ],
+  "answer_index": 1,
+  "explanation": "a * b is computed in int before being stored, so it overflows first."
+ },
+ {
+  "id": "bank_04",
+  "category": "reset_multitest",
+  "type": "spot_bug",
+  "code": "int cnt[100001];\nint main() {\n  int t; cin >> t;\n  while (t--) {\n    int n; cin >> n;\n    for (int i = 0; i < n; i++) { int x; cin >> x; cnt[x]++; }\n    // ... use cnt ...\n  }\n}",
+  "question": "What goes wrong from the second test onwards?",
+  "options": [
+   "cnt still holds counts from earlier tests",
+   "cnt is too small",
+   "t is read wrongly",
+   "Nothing, globals start at 0"
+  ],
+  "answer_index": 0,
+  "explanation": "Globals are zero only once, at program start. Each test adds on top of the previous ones."
+ },
+ {
+  "id": "bank_05",
+  "category": "reset_multitest",
+  "type": "concept",
+  "code": "",
+  "question": "t <= 10^4, sum of n <= 2*10^5, values <= 10^6. Why is memset(cnt, 0, sizeof cnt) per test risky?",
+  "options": [
+   "It is O(10^6) per test, up to 10^10 total",
+   "memset can't clear ints",
+   "It's undefined behaviour",
+   "It only clears the first byte"
+  ],
+  "answer_index": 0,
+  "explanation": "Reset only the entries you touched, or clear by iterating over the test's own values."
+ },
+ {
+  "id": "bank_06",
+  "category": "boundary",
+  "type": "spot_bug",
+  "code": "sort(a.begin(), a.end());\nint best = a[1] - a[0];\nfor (int i = 2; i < n; i++)\n    best = min(best, a[i] - a[i-1]);",
+  "question": "Which n is not handled?",
+  "options": [
+   "n = 1",
+   "n = 2",
+   "n = 3",
+   "Even n"
+  ],
+  "answer_index": 0,
+  "explanation": "With one element a[1] is out of bounds."
+ },
+ {
+  "id": "bank_07",
+  "category": "boundary",
+  "type": "concept",
+  "code": "",
+  "question": "Your loop is `for (int i = 0; i < n - 1; i++)` with n stored in a size_t. What happens for n = 0?",
+  "options": [
+   "Loops 0 times",
+   "n - 1 wraps around to a huge number",
+   "Compile error",
+   "Loops once"
+  ],
+  "answer_index": 1,
+  "explanation": "Unsigned 0 - 1 wraps to 2^64 - 1."
+ },
+ {
+  "id": "bank_08",
+  "category": "off_by_one",
+  "type": "spot_bug",
+  "code": "vector<int> a(n);\nfor (int i = 0; i <= n; i++) cin >> a[i];",
+  "question": "What's wrong?",
+  "options": [
+   "Reads one element past the end",
+   "Reads one element too few",
+   "Nothing",
+   "Should start at 1"
+  ],
+  "answer_index": 0,
+  "explanation": "Indices 0..n-1 exist; i = n is out of bounds."
+ },
+ {
+  "id": "bank_09",
+  "category": "off_by_one",
+  "type": "concept",
+  "code": "",
+  "question": "Prefix sums pre[0] = 0, pre[i] = a[1] + ... + a[i]. The sum of a[l..r] (1-indexed, inclusive) is:",
+  "options": [
+   "pre[r] - pre[l]",
+   "pre[r] - pre[l-1]",
+   "pre[r+1] - pre[l]",
+   "pre[r-1] - pre[l-1]"
+  ],
+  "answer_index": 1,
+  "explanation": "pre[l-1] contains everything before l."
+ },
+ {
+  "id": "bank_10",
+  "category": "wrong_greedy",
+  "type": "concept",
+  "code": "",
+  "question": "Coins {1, 3, 4}, target 6. What does largest-coin-first give versus the optimum?",
+  "options": [
+   "3 coins vs 2 coins",
+   "2 coins vs 2 coins",
+   "4 coins vs 3 coins",
+   "It can't make 6"
+  ],
+  "answer_index": 0,
+  "explanation": "Greedy takes 4+1+1, but 3+3 uses two coins."
+ },
+ {
+  "id": "bank_11",
+  "category": "wrong_greedy",
+  "type": "concept",
+  "code": "",
+  "question": "What's the fastest way to check a greedy before submitting?",
+  "options": [
+   "Compare it against a brute force on many tiny random inputs",
+   "Test the samples",
+   "Prove it by example",
+   "Run it on the max test"
+  ],
+  "answer_index": 0,
+  "explanation": "Stress testing against brute force finds small counterexamples in seconds."
+ },
+ {
+  "id": "bank_12",
+  "category": "complexity",
+  "type": "concept",
+  "code": "",
+  "question": "n = 2*10^5 and your solution is O(n^2). Roughly how many operations?",
+  "options": [
+   "4*10^10, far too slow",
+   "4*10^5, fine",
+   "4*10^7, fine",
+   "2*10^5, fine"
+  ],
+  "answer_index": 0,
+  "explanation": "About 10^8 simple operations per second is a safe rule of thumb."
+ },
+ {
+  "id": "bank_13",
+  "category": "complexity",
+  "type": "spot_bug",
+  "code": "for (int i = 0; i < n; i++)\n    if (count(a.begin(), a.end(), a[i]) == 1) ans++;",
+  "question": "What is the complexity?",
+  "options": [
+   "O(n)",
+   "O(n log n)",
+   "O(n^2)",
+   "O(1)"
+  ],
+  "answer_index": 2,
+  "explanation": "count() is itself a full scan, so it's a hidden nested loop."
+ },
+ {
+  "id": "bank_14",
+  "category": "uninitialized",
+  "type": "spot_bug",
+  "code": "int main() {\n  int sum;\n  for (int x : v) sum += x;\n  cout << sum;\n}",
+  "question": "Why can this print a different answer on the judge?",
+  "options": [
+   "sum starts with whatever was in memory",
+   "v is empty",
+   "cout needs endl",
+   "x should be a reference"
+  ],
+  "answer_index": 0,
+  "explanation": "Local variables are not zero-initialised in C++."
+ },
+ {
+  "id": "bank_15",
+  "category": "io_format",
+  "type": "concept",
+  "code": "",
+  "question": "With 10^5 lines of output, which slows you down the most?",
+  "options": [
+   "endl after each line",
+   "\"\\n\" after each line",
+   "printf",
+   "ios::sync_with_stdio(false)"
+  ],
+  "answer_index": 0,
+  "explanation": "endl flushes the buffer every time."
+ },
+ {
+  "id": "bank_16",
+  "category": "io_format",
+  "type": "concept",
+  "code": "",
+  "question": "The problem says print YES or NO. You print Yes. On most CF problems this is:",
+  "options": [
+   "Usually accepted, the checker is case-insensitive unless stated",
+   "Always wrong",
+   "A runtime error",
+   "Presentation error"
+  ],
+  "answer_index": 0,
+  "explanation": "Many CF problems allow any case, but read the statement; some checkers are exact."
+ }
+]

@@ -1,17 +1,23 @@
-"""SPAR API.
+import logging
 
-    cd backend && uvicorn app.main:app --reload --port 8000
-
-Routers: twin + forensics (B), growth (C). Person A: add yours below.
-"""
-from fastapi import FastAPI
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
-from app.forensics.router import router as forensics_router
-from app.growth import router as growth_router
-from app.twin.router import router as twin_router
+from .paths import BACKEND
 
-app = FastAPI(title="SPAR")
+load_dotenv(BACKEND / ".env")
+
+from . import problems  # noqa: E402  (needs env loaded first for the routers below)
+from .routes import router as engine_router  # noqa: E402
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+log = logging.getLogger("spar")
+
+app = FastAPI(title="SPAR", version="0.1.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -19,11 +25,67 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(twin_router)
-app.include_router(forensics_router)
-app.include_router(growth_router)
+app.include_router(engine_router)
+
+# Twin + forensics (B) and growth (C) routers are mounted if they exist. Keeps main.py from breaking
+# whenever someone's branch hasn't been merged yet.
+try:
+    from .twin.router import router as twin_router
+
+    app.include_router(twin_router)
+except ImportError:
+    pass
+
+try:
+    from .forensics.router import router as forensics_router
+
+    app.include_router(forensics_router)
+except ImportError:
+    pass
+
+try:
+    from .growth.router import router as growth_router
+
+    app.include_router(growth_router)
+except ImportError:
+    pass
+
+
+@app.exception_handler(problems.ProblemNotFound)
+async def _problem_not_found(_: Request, exc: problems.ProblemNotFound):
+    return JSONResponse(status_code=404, content={"error": f"unknown problem '{exc}'"})
+
+
+@app.exception_handler(HTTPException)
+async def _http_error(_: Request, exc: HTTPException):
+    return JSONResponse(status_code=exc.status_code, content={"error": str(exc.detail)})
+
+
+@app.exception_handler(RequestValidationError)
+async def _bad_request(_: Request, exc: RequestValidationError):
+    first = exc.errors()[0] if exc.errors() else {}
+    where = ".".join(str(p) for p in first.get("loc", []) if p != "body")
+    msg = first.get("msg", "invalid request")
+    return JSONResponse(status_code=422, content={"error": f"{where}: {msg}" if where else msg})
+
+
+@app.exception_handler(Exception)
+async def _unexpected(_: Request, exc: Exception):
+    # full trace goes to the server log, the client just gets a short message
+    log.exception("unhandled error")
+    return JSONResponse(status_code=500, content={"error": f"internal error: {type(exc).__name__}"})
 
 
 @app.get("/health")
-def health() -> dict:
+def health():
     return {"ok": True}
+
+
+@app.get("/problems")
+def list_problems():
+    return [p.summary() for p in problems.list_all()]
+
+
+@app.get("/problems/{problem_id}")
+def get_problem(problem_id: str):
+    return problems.load(problem_id).full()

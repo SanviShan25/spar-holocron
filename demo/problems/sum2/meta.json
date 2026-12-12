@@ -1,0 +1,11 @@
+{
+ "id": "sum2",
+ "title": "Sum of Two... Thousand",
+ "rating": 800,
+ "micro_skills": [
+  "sk_overflow_int64"
+ ],
+ "time_limit_ms": 2000,
+ "key_idea": "n numbers up to 1e9 can sum to 2e14, far past what an int holds.",
+ "revise_question": "Roughly how large can the sum get, and which types can hold it?"
+}

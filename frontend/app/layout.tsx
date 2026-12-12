@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "katex/dist/katex.min.css";
 import "./globals.css";
-import NavBar from "@/components/NavBar";
-import DemoBar from "@/components/DemoBar";
-import FallbackNotice from "@/components/FallbackNotice";
-import { Suspense } from "react";
+import Shell from "@/components/Shell";
+import { HandleProvider } from "@/lib/handle";
 
 export const metadata: Metadata = {
-  title: "SPAR: AI that fights you, so you get better",
-  description: "An AI sparring partner for competitive programmers. It never writes the solution for you.",
+  title: "SPAR",
+  description: "A sparring partner for competitive programmers. It finds the input that breaks your code, never the fix.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased">
-        <NavBar />
-        <Suspense fallback={null}>
-          <DemoBar />
-        </Suspense>
-        <FallbackNotice />
-        <main className="mx-auto w-full max-w-7xl px-5 pb-16 pt-6">{children}</main>
+      <body className="antialiased">
+        <HandleProvider>
+          <Shell>{children}</Shell>
+        </HandleProvider>
       </body>
     </html>
   );

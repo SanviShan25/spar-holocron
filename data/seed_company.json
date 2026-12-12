@@ -1,130 +1,242 @@
 {
- "cohort": "Sample cohort (synthetic)",
- "students": 120,
+ "org": "KIIT Competitive Programming Club",
+ "cohort_size": 142,
+ "period": "Oct to Dec 2026",
+ "note": "Seeded, anonymised aggregate for the demo. No individual data.",
+ "categories": [
+  "boundary",
+  "overflow",
+  "reset_multitest",
+  "off_by_one",
+  "wrong_greedy",
+  "complexity",
+  "uninitialized",
+  "io_format",
+  "other"
+ ],
  "skills": [
+  "sk_overflow_int64",
+  "sk_edge_small_n",
+  "sk_multitest_reset",
+  "sk_prefix_sums",
+  "sk_two_pointers_monotonic",
+  "sk_greedy_counterexample",
+  "sk_binary_search_answer",
+  "sk_dp_1d",
+  "sk_dp_knapsack",
+  "sk_graph_bfs"
+ ],
+ "heatmap": {
+  "boundary": {
+   "sk_overflow_int64": 3,
+   "sk_edge_small_n": 38,
+   "sk_multitest_reset": 6,
+   "sk_prefix_sums": 2,
+   "sk_two_pointers_monotonic": 2,
+   "sk_greedy_counterexample": 2,
+   "sk_binary_search_answer": 5,
+   "sk_dp_1d": 2,
+   "sk_dp_knapsack": 7,
+   "sk_graph_bfs": 15
+  },
+  "overflow": {
+   "sk_overflow_int64": 25,
+   "sk_edge_small_n": 1,
+   "sk_multitest_reset": 6,
+   "sk_prefix_sums": 22,
+   "sk_two_pointers_monotonic": 6,
+   "sk_greedy_counterexample": 4,
+   "sk_binary_search_answer": 6,
+   "sk_dp_1d": 3,
+   "sk_dp_knapsack": 21,
+   "sk_graph_bfs": 9
+  },
+  "reset_multitest": {
+   "sk_overflow_int64": 4,
+   "sk_edge_small_n": 2,
+   "sk_multitest_reset": 40,
+   "sk_prefix_sums": 4,
+   "sk_two_pointers_monotonic": 2,
+   "sk_greedy_counterexample": 4,
+   "sk_binary_search_answer": 4,
+   "sk_dp_1d": 5,
+   "sk_dp_knapsack": 6,
+   "sk_graph_bfs": 2
+  },
+  "off_by_one": {
+   "sk_overflow_int64": 2,
+   "sk_edge_small_n": 2,
+   "sk_multitest_reset": 1,
+   "sk_prefix_sums": 28,
+   "sk_two_pointers_monotonic": 3,
+   "sk_greedy_counterexample": 1,
+   "sk_binary_search_answer": 39,
+   "sk_dp_1d": 2,
+   "sk_dp_knapsack": 6,
+   "sk_graph_bfs": 0
+  },
+  "wrong_greedy": {
+   "sk_overflow_int64": 3,
+   "sk_edge_small_n": 0,
+   "sk_multitest_reset": 3,
+   "sk_prefix_sums": 5,
+   "sk_two_pointers_monotonic": 2,
+   "sk_greedy_counterexample": 53,
+   "sk_binary_search_answer": 3,
+   "sk_dp_1d": 6,
+   "sk_dp_knapsack": 6,
+   "sk_graph_bfs": 0
+  },
+  "complexity": {
+   "sk_overflow_int64": 0,
+   "sk_edge_small_n": 0,
+   "sk_multitest_reset": 2,
+   "sk_prefix_sums": 0,
+   "sk_two_pointers_monotonic": 22,
+   "sk_greedy_counterexample": 4,
+   "sk_binary_search_answer": 0,
+   "sk_dp_1d": 8,
+   "sk_dp_knapsack": 4,
+   "sk_graph_bfs": 2
+  },
+  "uninitialized": {
+   "sk_overflow_int64": 2,
+   "sk_edge_small_n": 0,
+   "sk_multitest_reset": 3,
+   "sk_prefix_sums": 2,
+   "sk_two_pointers_monotonic": 1,
+   "sk_greedy_counterexample": 3,
+   "sk_binary_search_answer": 2,
+   "sk_dp_1d": 2,
+   "sk_dp_knapsack": 0,
+   "sk_graph_bfs": 2
+  },
+  "io_format": {
+   "sk_overflow_int64": 1,
+   "sk_edge_small_n": 0,
+   "sk_multitest_reset": 2,
+   "sk_prefix_sums": 2,
+   "sk_two_pointers_monotonic": 0,
+   "sk_greedy_counterexample": 2,
+   "sk_binary_search_answer": 0,
+   "sk_dp_1d": 2,
+   "sk_dp_knapsack": 2,
+   "sk_graph_bfs": 2
+  },
+  "other": {
+   "sk_overflow_int64": 0,
+   "sk_edge_small_n": 1,
+   "sk_multitest_reset": 1,
+   "sk_prefix_sums": 1,
+   "sk_two_pointers_monotonic": 1,
+   "sk_greedy_counterexample": 1,
+   "sk_binary_search_answer": 0,
+   "sk_dp_1d": 0,
+   "sk_dp_knapsack": 1,
+   "sk_graph_bfs": 1
+  }
+ },
+ "weekly": [
   {
-   "skill_id": "sk_impl_multitest_reset",
-   "fail_rate": 0.62,
-   "top_mistake": "Clears only part of the array or forgets to reset between testcases"
+   "week": "W1",
+   "boundary": 13,
+   "overflow": 18,
+   "reset_multitest": 13,
+   "off_by_one": 14,
+   "wrong_greedy": 13,
+   "complexity": 10,
+   "uninitialized": 1,
+   "io_format": 1,
+   "other": 1
   },
   {
-   "skill_id": "sk_math_overflow",
-   "fail_rate": 0.58,
-   "top_mistake": "Uses int for sums that exceed 2^31"
+   "week": "W2",
+   "boundary": 13,
+   "overflow": 16,
+   "reset_multitest": 12,
+   "off_by_one": 11,
+   "wrong_greedy": 8,
+   "complexity": 4,
+   "uninitialized": 5,
+   "io_format": 5,
+   "other": 3
   },
   {
-   "skill_id": "sk_impl_indexing",
-   "fail_rate": 0.55,
-   "top_mistake": "Loops with i<=n on 0-indexed arrays"
+   "week": "W3",
+   "boundary": 7,
+   "overflow": 13,
+   "reset_multitest": 11,
+   "off_by_one": 13,
+   "wrong_greedy": 13,
+   "complexity": 2,
+   "uninitialized": 5,
+   "io_format": 0,
+   "other": 0
   },
   {
-   "skill_id": "sk_greedy_vs_dp",
-   "fail_rate": 0.51,
-   "top_mistake": "Forces a greedy on a problem that needs DP"
+   "week": "W4",
+   "boundary": 15,
+   "overflow": 16,
+   "reset_multitest": 8,
+   "off_by_one": 14,
+   "wrong_greedy": 8,
+   "complexity": 7,
+   "uninitialized": 0,
+   "io_format": 0,
+   "other": 4
   },
   {
-   "skill_id": "sk_bs_boundaries",
-   "fail_rate": 0.48,
-   "top_mistake": "Infinite loop from lo=mid with floor division"
+   "week": "W5",
+   "boundary": 11,
+   "overflow": 16,
+   "reset_multitest": 7,
+   "off_by_one": 11,
+   "wrong_greedy": 10,
+   "complexity": 7,
+   "uninitialized": 6,
+   "io_format": 3,
+   "other": 3
   },
   {
-   "skill_id": "sk_dp_state_prev",
-   "fail_rate": 0.46,
-   "top_mistake": "DP state does not remember the previous choice"
+   "week": "W6",
+   "boundary": 6,
+   "overflow": 11,
+   "reset_multitest": 12,
+   "off_by_one": 10,
+   "wrong_greedy": 11,
+   "complexity": 1,
+   "uninitialized": 5,
+   "io_format": 0,
+   "other": 0
   },
   {
-   "skill_id": "sk_greedy_sort_key",
-   "fail_rate": 0.44,
-   "top_mistake": "Sorts by value when ratio or deadline matters"
+   "week": "W7",
+   "boundary": 10,
+   "overflow": 14,
+   "reset_multitest": 4,
+   "off_by_one": 7,
+   "wrong_greedy": 6,
+   "complexity": 0,
+   "uninitialized": 1,
+   "io_format": 2,
+   "other": 1
   },
   {
-   "skill_id": "sk_prefix_1d",
-   "fail_rate": 0.41,
-   "top_mistake": "Off-by-one between prefix[r] and prefix[l-1]"
-  },
-  {
-   "skill_id": "sk_graph_components",
-   "fail_rate": 0.38,
-   "top_mistake": "Forgets to reset visited per testcase"
-  },
-  {
-   "skill_id": "sk_nt_modular",
-   "fail_rate": 0.36,
-   "top_mistake": "Overflow in a*b before taking mod"
-  },
-  {
-   "skill_id": "sk_tp_window",
-   "fail_rate": 0.33,
-   "top_mistake": "Does not remove the left element's contribution"
-  },
-  {
-   "skill_id": "sk_graph_dijkstra",
-   "fail_rate": 0.31,
-   "top_mistake": "Uses int for distances"
-  },
-  {
-   "skill_id": "sk_cons_small_patterns",
-   "fail_rate": 0.29,
-   "top_mistake": "Pattern checked only on a few small cases"
-  },
-  {
-   "skill_id": "sk_ds_monotonic_stack",
-   "fail_rate": 0.27,
-   "top_mistake": "Wrong pop condition (< vs <=)"
-  },
-  {
-   "skill_id": "sk_str_counting",
-   "fail_rate": 0.22,
-   "top_mistake": "Wrong character offset or counters not reset"
+   "week": "W8",
+   "boundary": 13,
+   "overflow": 12,
+   "reset_multitest": 7,
+   "off_by_one": 9,
+   "wrong_greedy": 5,
+   "complexity": 1,
+   "uninitialized": 0,
+   "io_format": 1,
+   "other": 3
   }
  ],
- "patterns": [
-  {
-   "pattern": "Passes samples, fails on n=1",
-   "share": 0.34,
-   "example": "Code assumes at least two elements"
-  },
-  {
-   "pattern": "Integer overflow on large values",
-   "share": 0.29,
-   "example": "int sum of 2e5 values up to 1e9"
-  },
-  {
-   "pattern": "State leaks across testcases",
-   "share": 0.26,
-   "example": "Global vector not cleared between tests"
-  },
-  {
-   "pattern": "Greedy without a proof",
-   "share": 0.21,
-   "example": "Picks the largest element first, fails on a small counterexample"
-  },
-  {
-   "pattern": "Right idea, too slow on max input",
-   "share": 0.17,
-   "example": "O(n^2) loop where n = 2e5"
-  }
- ],
- "suggested_twists": [
-  {
-   "skill_id": "sk_impl_multitest_reset",
-   "twist": "Give many short testcases in one file so leftover state shows up."
-  },
-  {
-   "skill_id": "sk_math_overflow",
-   "twist": "Set every value to the maximum so a 32-bit sum silently wraps."
-  },
-  {
-   "skill_id": "sk_greedy_vs_dp",
-   "twist": "Ask for a 5-element input where the greedy answer is not optimal."
-  },
-  {
-   "skill_id": "sk_bs_boundaries",
-   "twist": "Ask for the first index satisfying a predicate in a range of size 1 or 2."
-  },
-  {
-   "skill_id": "sk_dp_state_prev",
-   "twist": "Add one rule about adjacent choices and see who updates the state."
-  }
+ "top_insights": [
+  "Overflow on prefix sums is the single most common wrong answer in the cohort, mostly in 1200-1500 problems.",
+  "Multi-test reset bugs spike in Div. 3 rounds, where t can reach 10^4.",
+  "Greedy-without-proof failures drop sharply after students do two Mutator variants on the skill."
  ]
 }

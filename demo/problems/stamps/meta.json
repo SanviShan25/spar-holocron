@@ -1,0 +1,12 @@
+{
+ "id": "stamps",
+ "title": "Lonely Stamps",
+ "rating": 1200,
+ "micro_skills": [
+  "sk_multitest_reset",
+  "sk_edge_small_n"
+ ],
+ "time_limit_ms": 2000,
+ "key_idea": "Count colours per box, then undo only the counts you touched so each box costs O(n), not O(10^6).",
+ "revise_question": "What is the cost of resetting your counting array per test, and how do you avoid paying it?"
+}

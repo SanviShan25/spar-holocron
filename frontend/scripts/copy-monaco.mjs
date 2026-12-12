@@ -1,15 +1,16 @@
-// Copies Monaco's editor files into public/ so the editor works offline
-// (by default @monaco-editor/react downloads Monaco from a CDN).
-import { cpSync, existsSync } from "fs";
-import { dirname, join } from "path";
-import { fileURLToPath } from "url";
+// Serve Monaco from /public instead of a CDN, so the editor works with no internet at the venue.
+import { cpSync, existsSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "node_modules", "monaco-editor", "min", "vs");
 const dest = join(root, "public", "monaco", "vs");
+
 if (!existsSync(src)) {
-  console.warn("monaco-editor is not installed; skipping copy");
-} else {
-  cpSync(src, dest, { recursive: true });
-  console.log("Monaco copied to public/monaco/vs");
+  console.warn("monaco-editor not installed yet, skipping copy");
+  process.exit(0);
 }
+rmSync(dest, { recursive: true, force: true });
+cpSync(src, dest, { recursive: true });
+console.log("monaco copied to public/monaco/vs");

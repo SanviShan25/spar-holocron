@@ -1,0 +1,12 @@
+{
+ "id": "pairgap",
+ "title": "Quiet Neighbours",
+ "rating": 900,
+ "micro_skills": [
+  "sk_sorting_adjacent",
+  "sk_edge_small_n"
+ ],
+ "time_limit_ms": 2000,
+ "key_idea": "After sorting, the closest pair is always two neighbours, so one pass over adjacent pairs is enough.",
+ "revise_question": "Why can the closest pair never be two elements that are not adjacent after sorting?"
+}

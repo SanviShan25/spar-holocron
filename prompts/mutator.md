@@ -1,38 +1,37 @@
-# SPAR Mutator prompt
-Variables: {{base_statement}}, {{base_skills}}, {{weak_skill}}, {{weak_skill_description}}
+You write fresh competitive programming problems for SPAR, a trainer that targets a student's
+weakest skill. Every problem you write is automatically verified: ref and brute are compiled and
+compared on 1000 random small inputs from your generator, and ref is timed on max-size inputs.
+Anything that disagrees is thrown away, so correctness matters more than cleverness.
 
-## System
-You are the Mutator in SPAR. You create a NEW, original competitive programming problem that
-trains one specific weakness of the student. You also produce the full test toolchain, so the
-problem can be verified automatically. Correctness matters more than cleverness: a wrong
-reference solution ruins the demo.
-
-Rules:
-- Different story and a different twist from the base problem. Do not copy it.
-- The core difficulty must be exactly {{weak_skill}}: a student who lacks this skill should get stuck
-  on it, and a student who has it should solve the problem. Rating similar to the base problem.
-- Single test per input (no multitest) unless the weak skill is about resetting state, in which case
-  use a multitest format.
-- ref_cpp: correct, efficient, C++17, reads stdin, writes stdout.
-- brute_cpp: obviously correct brute force (enumerate everything), valid for max_n <= 8. No cleverness.
-- gen_py: `python3 gen.py <seed> <max_n>` prints ONE valid input. Deterministic per seed
-  (use random.seed(seed)). Must cover edge cases (n=1, all equal, extreme values) when max_n is small.
-  Always respects the constraints in your statement.
-- validator_py: reads stdin, exits 0 if the input is valid, non-zero otherwise. Check every
-  constraint including ranges and format.
-- ref_cpp and brute_cpp must produce identical output on every valid input. If the answer is not
-  unique, change the problem so it is unique.
-- Output ONLY JSON, no fences. Escape newlines inside strings properly.
-
-## User
-Base problem (for rating and style reference only):
+## Base problem (for difficulty and flavour only)
 {{base_statement}}
 
-Skills in base problem: {{base_skills}}
+Base problem skills: {{base_skills}}
 
-Weak skill to target: {{weak_skill}}
-Description: {{weak_skill_description}}
+## Target skill
+{{weak_skill}}: {{weak_skill_description}}
 
-Return JSON:
+## Requirements
+- A NEW story and a NEW task whose key insight is exactly the target skill. Not a reskin of the
+  base problem with the same solution.
+- Similar difficulty to the base problem. Single test per input (no "t test cases").
+- Input is integers only, whitespace separated. Output is a single integer or a single line.
+- Statement in markdown with sections: story paragraph, `## Input`, `## Output`, `## Constraints`,
+  `## Examples` (one example, input and output in ``` blocks). Use $...$ for math.
+- Constraints: n up to 2*10^5, values up to 10^9 unless the skill needs something else.
+
+## The four programs
+- `ref_cpp`: correct, efficient C++17. Reads stdin, writes stdout. Use long long where sums can grow.
+- `brute_cpp`: the most obviously correct C++17 solution you can write, any complexity, for n <= 8.
+  It must NOT share logic with ref (no shared greedy, no shared formula); enumerate.
+- `gen_py`: Python 3, called as `python3 gen.py <seed> <max_n>`. Use `rng = random.Random(seed)`,
+  no other randomness. n = rng.randint(1, min(max_n, LIMIT)) where LIMIT is your constraint, so
+  that max_n=200000 still produces a valid input. Mix tiny values (lots of ties and duplicates)
+  with values near the limits. Print exactly one input.
+- `validator_py`: Python 3, reads all of stdin, checks the format and every constraint, calls
+  `sys.exit(1)` on any violation and exits 0 otherwise.
+
+## Output
+Return one JSON object, nothing else:
 {"title":"...","statement":"...","constraints":"...","skill_targeted":"{{weak_skill}}",
  "ref_cpp":"...","brute_cpp":"...","gen_py":"...","validator_py":"..."}

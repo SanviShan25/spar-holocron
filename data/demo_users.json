@@ -1,0 +1,3923 @@
+{
+ "spar_demo": {
+  "note": "seeded history (real CF problems, simulated outcomes) used for demo handles",
+  "attempts": [
+   {
+    "problem_id": "311A",
+    "name": "The Closest Pair",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755007332
+   },
+   {
+    "problem_id": "1084C",
+    "name": "The Fair Nut and String",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1755056020
+   },
+   {
+    "problem_id": "1354B",
+    "name": "Ternary String",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1755093268
+   },
+   {
+    "problem_id": "801A",
+    "name": "Vicious Keyboard",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755130014
+   },
+   {
+    "problem_id": "1462D",
+    "name": "Add to Neighbour and Remove",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1755184670
+   },
+   {
+    "problem_id": "1184C1",
+    "name": "Heidi and the Turing Test (Easy)",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755218143
+   },
+   {
+    "problem_id": "1374D",
+    "name": "Zero Remainder Array",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1755261242
+   },
+   {
+    "problem_id": "1342B",
+    "name": "Binary Period",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755312364
+   },
+   {
+    "problem_id": "690D2",
+    "name": "The Wall (medium)",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_combinatorics"
+    ],
+    "solved": false,
+    "time": 1755362338
+   },
+   {
+    "problem_id": "1129A2",
+    "name": "Toy Train",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755399581
+   },
+   {
+    "problem_id": "578A",
+    "name": "A Problem about Polyline",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1755437623
+   },
+   {
+    "problem_id": "1187B",
+    "name": "Letters Shop",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755491403
+   },
+   {
+    "problem_id": "877A",
+    "name": "Alex and broken contest",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755525283
+   },
+   {
+    "problem_id": "1272D",
+    "name": "Remove One Element",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1755567060
+   },
+   {
+    "problem_id": "158C",
+    "name": "Cd and pwd commands",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755624674
+   },
+   {
+    "problem_id": "2086D",
+    "name": "Even String",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1755660737
+   },
+   {
+    "problem_id": "231A",
+    "name": "Team",
+    "rating": 800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755710566
+   },
+   {
+    "problem_id": "1352G",
+    "name": "Special Permutation",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1755752241
+   },
+   {
+    "problem_id": "1847B",
+    "name": "Hamon Odyssey",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_bitmasks"
+    ],
+    "solved": true,
+    "time": 1755789096
+   },
+   {
+    "problem_id": "1088B",
+    "name": "Ehab and subtraction",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755840105
+   },
+   {
+    "problem_id": "1366A",
+    "name": "Shovels and Swords",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_greedy_counterexample"
+    ],
+    "solved": false,
+    "time": 1755875299
+   },
+   {
+    "problem_id": "579B",
+    "name": "Finding Team Member",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755919977
+   },
+   {
+    "problem_id": "1605C",
+    "name": "Dominant Character",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755952382
+   },
+   {
+    "problem_id": "239B",
+    "name": "Easy Tape Programming",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1756013562
+   },
+   {
+    "problem_id": "1551B2",
+    "name": "Wonderful Coloring - 2",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_multitest_reset",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1756056497
+   },
+   {
+    "problem_id": "71A",
+    "name": "Way Too Long Words",
+    "rating": 800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756091317
+   },
+   {
+    "problem_id": "1722F",
+    "name": "L-shapes",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1756130038
+   },
+   {
+    "problem_id": "1117A",
+    "name": "Best Subsegment",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1756185593
+   },
+   {
+    "problem_id": "915B",
+    "name": "Browser",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756222516
+   },
+   {
+    "problem_id": "677C",
+    "name": "Vanya and Label",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_combinatorics"
+    ],
+    "solved": false,
+    "time": 1756272263
+   },
+   {
+    "problem_id": "175C",
+    "name": "Geometry Horse",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1756315990
+   },
+   {
+    "problem_id": "1912K",
+    "name": "Kim's Quest",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_combinatorics"
+    ],
+    "solved": true,
+    "time": 1756344138
+   },
+   {
+    "problem_id": "369B",
+    "name": "Valera and Contest",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756394967
+   },
+   {
+    "problem_id": "416C",
+    "name": "Booking System",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1756433069
+   },
+   {
+    "problem_id": "1189B",
+    "name": "Number Circle",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1756483064
+   },
+   {
+    "problem_id": "817B",
+    "name": "Makes And The Product",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1756515914
+   },
+   {
+    "problem_id": "1167C",
+    "name": "News Distribution",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_dsu"
+    ],
+    "solved": true,
+    "time": 1756574368
+   },
+   {
+    "problem_id": "1399C",
+    "name": "Boats Competition",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1756611498
+   },
+   {
+    "problem_id": "1305C",
+    "name": "Kuroni and Impossible Calculation",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1756657251
+   },
+   {
+    "problem_id": "709B",
+    "name": "Checkpoints",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1756698132
+   },
+   {
+    "problem_id": "1983D",
+    "name": "Swap Dilemma",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1756747304
+   },
+   {
+    "problem_id": "455A",
+    "name": "Boredom",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1756790444
+   },
+   {
+    "problem_id": "1936A",
+    "name": "Bitwise Operation Wizard",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1756824787
+   },
+   {
+    "problem_id": "1672D",
+    "name": "Cyclic Rotation",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1756866480
+   },
+   {
+    "problem_id": "53A",
+    "name": "Autocomplete",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756920665
+   },
+   {
+    "problem_id": "58A",
+    "name": "Chat room",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756958680
+   },
+   {
+    "problem_id": "207A1",
+    "name": "Beaver's Calculator 1.0",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1756993645
+   },
+   {
+    "problem_id": "2057C",
+    "name": "Trip to the Olympiad",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1757039429
+   },
+   {
+    "problem_id": "1335C",
+    "name": "Two Teams Composing",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1757073853
+   },
+   {
+    "problem_id": "1870C",
+    "name": "Colorful Table",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1757126877
+   },
+   {
+    "problem_id": "1328C",
+    "name": "Ternary XOR",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1757172225
+   },
+   {
+    "problem_id": "1353D",
+    "name": "Constructing the Array",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1757205075
+   },
+   {
+    "problem_id": "1343C",
+    "name": "Alternating Subsequence",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1757248689
+   },
+   {
+    "problem_id": "217A",
+    "name": "Ice Skating",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_dsu"
+    ],
+    "solved": true,
+    "time": 1757301173
+   },
+   {
+    "problem_id": "1294C",
+    "name": "Product of Three Numbers",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1757350185
+   },
+   {
+    "problem_id": "2153C",
+    "name": "Symmetrical Polygons",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1757394543
+   },
+   {
+    "problem_id": "404B",
+    "name": "Marathon",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1757420380
+   },
+   {
+    "problem_id": "581D",
+    "name": "Three Logos",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1757465129
+   },
+   {
+    "problem_id": "1100C",
+    "name": "NN and the Optical Illusion",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1757521587
+   },
+   {
+    "problem_id": "1469B",
+    "name": "Red and Blue",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1757549524
+   },
+   {
+    "problem_id": "75B",
+    "name": "Facetook Priority Wall",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1757611257
+   },
+   {
+    "problem_id": "2193F",
+    "name": "Pizza Delivery",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1757640114
+   },
+   {
+    "problem_id": "279B",
+    "name": "Books",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1757690824
+   },
+   {
+    "problem_id": "1749C",
+    "name": "Number Game",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1757738533
+   },
+   {
+    "problem_id": "166E",
+    "name": "Tetrahedron",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1757765147
+   },
+   {
+    "problem_id": "1490F",
+    "name": "Equalize the Array",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_multitest_reset"
+    ],
+    "solved": true,
+    "time": 1757813918
+   },
+   {
+    "problem_id": "1475C",
+    "name": "Ball in Berland",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1757859277
+   },
+   {
+    "problem_id": "1497E1",
+    "name": "Square-Free Division (easy version)",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1757901293
+   },
+   {
+    "problem_id": "359B",
+    "name": "Permutation",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1757953690
+   },
+   {
+    "problem_id": "150B",
+    "name": "Quantity of Strings",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_graph_bfs"
+    ],
+    "solved": true,
+    "time": 1757992608
+   },
+   {
+    "problem_id": "1338A",
+    "name": "Powered Addition",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1758040701
+   },
+   {
+    "problem_id": "1654C",
+    "name": "Alice and the Cake",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1758075771
+   },
+   {
+    "problem_id": "1327A",
+    "name": "Sum of Odd Integers",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1758114736
+   },
+   {
+    "problem_id": "1650D",
+    "name": "Twist the Permutation",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1758156717
+   },
+   {
+    "problem_id": "1520E",
+    "name": "Arranging The Sheep",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1758199925
+   },
+   {
+    "problem_id": "1638C",
+    "name": "Inversion Graph",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_dsu",
+     "sk_graph_bfs"
+    ],
+    "solved": true,
+    "time": 1758256499
+   },
+   {
+    "problem_id": "450B",
+    "name": "Jzzhu and Sequences",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1758285965
+   },
+   {
+    "problem_id": "1385D",
+    "name": "a-Good String",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1758333635
+   },
+   {
+    "problem_id": "862B",
+    "name": "Mahmoud and Ehab and the bipartiteness",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": true,
+    "time": 1758384500
+   },
+   {
+    "problem_id": "582A",
+    "name": "GCD Table",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1758421766
+   },
+   {
+    "problem_id": "1333A",
+    "name": "Little Artem",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1758465339
+   },
+   {
+    "problem_id": "1794C",
+    "name": "Scoring Subsequences",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1758503196
+   },
+   {
+    "problem_id": "414A",
+    "name": "Mashmokh and Numbers",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1758552326
+   },
+   {
+    "problem_id": "1490E",
+    "name": "Accidental Victory",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_prefix_sums",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1758586591
+   },
+   {
+    "problem_id": "475B",
+    "name": "Strongly Connected City",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1758641675
+   },
+   {
+    "problem_id": "665C",
+    "name": "Simple Strings",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1758680535
+   },
+   {
+    "problem_id": "320B",
+    "name": "Ping-Pong (Easy Version)",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1758720217
+   },
+   {
+    "problem_id": "189A",
+    "name": "Cut Ribbon",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_dp_knapsack"
+    ],
+    "solved": false,
+    "time": 1758760738
+   },
+   {
+    "problem_id": "1251A",
+    "name": "Broken Keyboard",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1758806235
+   },
+   {
+    "problem_id": "1472D",
+    "name": "Even-Odd Game",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_overflow_int64",
+     "sk_multitest_reset"
+    ],
+    "solved": true,
+    "time": 1758858482
+   },
+   {
+    "problem_id": "263A",
+    "name": "Beautiful Matrix",
+    "rating": 800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1758895057
+   },
+   {
+    "problem_id": "1373C",
+    "name": "Pluses and Minuses",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1758936531
+   },
+   {
+    "problem_id": "272B",
+    "name": "Dima and Sequence",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1758994238
+   },
+   {
+    "problem_id": "246D",
+    "name": "Colorful Graph",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1759025349
+   },
+   {
+    "problem_id": "50B",
+    "name": "Choosing Symbol Pairs",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1759060847
+   },
+   {
+    "problem_id": "1644D",
+    "name": "Cross Coloring",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1759114801
+   },
+   {
+    "problem_id": "2128C",
+    "name": "Leftmost Below",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1759156382
+   },
+   {
+    "problem_id": "1398C",
+    "name": "Good Subarrays",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_multitest_reset",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1759202870
+   },
+   {
+    "problem_id": "1370C",
+    "name": "Number Game",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1759236966
+   },
+   {
+    "problem_id": "1443B",
+    "name": "Saving the City",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_counterexample",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1759284232
+   },
+   {
+    "problem_id": "14B",
+    "name": "Young Photographer",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1759322432
+   },
+   {
+    "problem_id": "1073D",
+    "name": "Berland Fair",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1759371820
+   },
+   {
+    "problem_id": "520B",
+    "name": "Two Buttons",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": true,
+    "time": 1759406953
+   },
+   {
+    "problem_id": "1984B",
+    "name": "Large Addition",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1759463133
+   },
+   {
+    "problem_id": "1023D",
+    "name": "Array Restoration",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1759509068
+   },
+   {
+    "problem_id": "1201C",
+    "name": "Maximum Median",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1759541857
+   },
+   {
+    "problem_id": "1475B",
+    "name": "New Year's Number",
+    "rating": 900,
+    "micro_skills": [
+     "sk_dp_knapsack"
+    ],
+    "solved": true,
+    "time": 1759588625
+   },
+   {
+    "problem_id": "236B",
+    "name": "Easy Number Challenge",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1759622726
+   },
+   {
+    "problem_id": "2272D",
+    "name": "Connecting the Conflicts",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1759676188
+   },
+   {
+    "problem_id": "334A",
+    "name": "Candy Bags",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1759727547
+   },
+   {
+    "problem_id": "545C",
+    "name": "Woodcutters",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1759758493
+   },
+   {
+    "problem_id": "1367C",
+    "name": "Social Distance",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1759812715
+   },
+   {
+    "problem_id": "158A",
+    "name": "Next Round",
+    "rating": 800,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1759848331
+   },
+   {
+    "problem_id": "2069B",
+    "name": "Set of Strangers",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1759897839
+   },
+   {
+    "problem_id": "1101E",
+    "name": "Polycarp's New Job",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1759940419
+   },
+   {
+    "problem_id": "100I",
+    "name": "Rotation",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1759974377
+   },
+   {
+    "problem_id": "1324D",
+    "name": "Pair of Topics",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1760021823
+   },
+   {
+    "problem_id": "1204A",
+    "name": "BowWow and the Timetable",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760067131
+   },
+   {
+    "problem_id": "1385C",
+    "name": "Make It Good",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1760100052
+   },
+   {
+    "problem_id": "216A",
+    "name": "Tiling with Hexagons",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760145795
+   },
+   {
+    "problem_id": "1409C",
+    "name": "Yet Another Array Restoration",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1760199915
+   },
+   {
+    "problem_id": "242C",
+    "name": "King's Path",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1760228070
+   },
+   {
+    "problem_id": "1360D",
+    "name": "Buying Shovels",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760282333
+   },
+   {
+    "problem_id": "1481C",
+    "name": "Fence Painting",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1760321774
+   },
+   {
+    "problem_id": "1278C",
+    "name": "Berry Jam",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1760358898
+   },
+   {
+    "problem_id": "1862F",
+    "name": "Magic Will Save the World",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_bitmasks"
+    ],
+    "solved": true,
+    "time": 1760415734
+   },
+   {
+    "problem_id": "120E",
+    "name": "Put Knight!",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1760455678
+   },
+   {
+    "problem_id": "1466C",
+    "name": "Canine poetry",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_counterexample"
+    ],
+    "solved": false,
+    "time": 1760500716
+   },
+   {
+    "problem_id": "1341B",
+    "name": "Nastya and Door",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": false,
+    "time": 1760548485
+   },
+   {
+    "problem_id": "150A",
+    "name": "Win or Freeze",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1760588107
+   },
+   {
+    "problem_id": "712C",
+    "name": "Memory and De-Evolution",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1760622211
+   },
+   {
+    "problem_id": "1722E",
+    "name": "Counting Rectangles",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1760664514
+   },
+   {
+    "problem_id": "1095C",
+    "name": "Powers Of Two",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_bitmasks"
+    ],
+    "solved": false,
+    "time": 1760710374
+   },
+   {
+    "problem_id": "799C",
+    "name": "Fountains",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1760755621
+   },
+   {
+    "problem_id": "1119A",
+    "name": "Ilya and a Colorful Walk",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1760796680
+   },
+   {
+    "problem_id": "1A",
+    "name": "Theatre Square",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1760833209
+   },
+   {
+    "problem_id": "1379B",
+    "name": "Dubious Cyrpto",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1760887023
+   },
+   {
+    "problem_id": "1409D",
+    "name": "Decrease the Sum of Digits",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_overflow_int64",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1760936323
+   },
+   {
+    "problem_id": "1670C",
+    "name": "Where is the Pizza?",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_dsu",
+     "sk_graph_bfs"
+    ],
+    "solved": true,
+    "time": 1760978353
+   },
+   {
+    "problem_id": "276B",
+    "name": "Little Girl and Game",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1761016618
+   },
+   {
+    "problem_id": "371C",
+    "name": "Hamburgers",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1761048730
+   },
+   {
+    "problem_id": "120B",
+    "name": "Quiz League",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1761104773
+   },
+   {
+    "problem_id": "4A",
+    "name": "Watermelon",
+    "rating": 800,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1761137283
+   },
+   {
+    "problem_id": "1360E",
+    "name": "Polygon",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1761191084
+   },
+   {
+    "problem_id": "2137E",
+    "name": "Mexification",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1761227755
+   },
+   {
+    "problem_id": "1526B",
+    "name": "I Hate 1111",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_dp_knapsack",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1761275713
+   },
+   {
+    "problem_id": "670E",
+    "name": "Correct Bracket Sequence Editor",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_dsu",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1761317505
+   },
+   {
+    "problem_id": "1292B",
+    "name": "Aroma's Search",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1761353939
+   },
+   {
+    "problem_id": "978C",
+    "name": "Letters",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1761407942
+   },
+   {
+    "problem_id": "1474B",
+    "name": "Different Divisors",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1761442740
+   },
+   {
+    "problem_id": "1362C",
+    "name": "Johnny and Another Rating Drop",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1761498072
+   },
+   {
+    "problem_id": "580C",
+    "name": "Kefa and Park",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1761535214
+   },
+   {
+    "problem_id": "1426C",
+    "name": "Increase and Copy",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1761584628
+   },
+   {
+    "problem_id": "1359B",
+    "name": "New Theatre Square",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_greedy_counterexample"
+    ],
+    "solved": false,
+    "time": 1761617418
+   },
+   {
+    "problem_id": "1520D",
+    "name": "Same Differences",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_combinatorics",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1761656657
+   },
+   {
+    "problem_id": "1140D",
+    "name": "Minimum Triangulation",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1761703941
+   },
+   {
+    "problem_id": "569A",
+    "name": "Music",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1761747674
+   },
+   {
+    "problem_id": "230B",
+    "name": "T-primes",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1761788499
+   },
+   {
+    "problem_id": "780C",
+    "name": "Andryusha and Colored Balloons",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1761842886
+   },
+   {
+    "problem_id": "1490C",
+    "name": "Sum of Cubes",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_overflow_int64",
+     "sk_binary_search_answer"
+    ],
+    "solved": false,
+    "time": 1761880655
+   },
+   {
+    "problem_id": "1238B",
+    "name": "Kill `Em All",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1761927867
+   },
+   {
+    "problem_id": "2236D",
+    "name": "Brand New Tatar TV Show",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1761967796
+   },
+   {
+    "problem_id": "1538C",
+    "name": "Number of Pairs",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1762000614
+   },
+   {
+    "problem_id": "1462E1",
+    "name": "Close Tuples (easy version)",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1762044171
+   },
+   {
+    "problem_id": "659A",
+    "name": "Round House",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1762086039
+   },
+   {
+    "problem_id": "118A",
+    "name": "String Task",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1762145699
+   },
+   {
+    "problem_id": "1547E",
+    "name": "Air Conditioners",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_multitest_reset"
+    ],
+    "solved": false,
+    "time": 1762186596
+   },
+   {
+    "problem_id": "1352D",
+    "name": "Alice, Bob and Candies",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1762214896
+   },
+   {
+    "problem_id": "1561C",
+    "name": "Deep Down Below",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1762265067
+   },
+   {
+    "problem_id": "1062C",
+    "name": "Banh-mi",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1762316161
+   },
+   {
+    "problem_id": "2236C",
+    "name": "Omsk Programmers",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1762347115
+   },
+   {
+    "problem_id": "1352C",
+    "name": "K-th Not Divisible by n",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1762397239
+   },
+   {
+    "problem_id": "2125D",
+    "name": "Segments Covering",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1762440052
+   },
+   {
+    "problem_id": "1364A",
+    "name": "XXXXX",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1762486850
+   },
+   {
+    "problem_id": "1420B",
+    "name": "Rock and Lever",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_combinatorics",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1762535083
+   },
+   {
+    "problem_id": "522A",
+    "name": "Reposts",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1762562357
+   },
+   {
+    "problem_id": "1607E",
+    "name": "Robot on the Board 1",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1762604992
+   },
+   {
+    "problem_id": "1426D",
+    "name": "Non-zero Segments",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_multitest_reset"
+    ],
+    "solved": false,
+    "time": 1762653500
+   },
+   {
+    "problem_id": "1593D1",
+    "name": "All are Same",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1762707488
+   },
+   {
+    "problem_id": "1176D",
+    "name": "Recover it!",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1762750831
+   }
+  ]
+ },
+ "meera_k": {
+  "note": "seeded history (real CF problems, simulated outcomes) used for demo handles",
+  "attempts": [
+   {
+    "problem_id": "723D",
+    "name": "Lakes in Berland",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_dsu",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1755019012
+   },
+   {
+    "problem_id": "1359C",
+    "name": "Mixing Water",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1755047690
+   },
+   {
+    "problem_id": "1428B",
+    "name": "Belted Rooms",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755104846
+   },
+   {
+    "problem_id": "568A",
+    "name": "Primes or Palindromes?",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1755142869
+   },
+   {
+    "problem_id": "830B",
+    "name": "Cards Sorting",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1755173419
+   },
+   {
+    "problem_id": "1360E",
+    "name": "Polygon",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755217189
+   },
+   {
+    "problem_id": "292D",
+    "name": "Connected Components",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_dsu",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1755259838
+   },
+   {
+    "problem_id": "1475C",
+    "name": "Ball in Berland",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1755309918
+   },
+   {
+    "problem_id": "1342C",
+    "name": "Yet Another Counting Problem",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1755355416
+   },
+   {
+    "problem_id": "845C",
+    "name": "Two TVs",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1755406299
+   },
+   {
+    "problem_id": "1593D1",
+    "name": "All are Same",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1755445211
+   },
+   {
+    "problem_id": "732D",
+    "name": "Exams",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1755484428
+   },
+   {
+    "problem_id": "2120C",
+    "name": "Divine Tree",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1755519636
+   },
+   {
+    "problem_id": "279B",
+    "name": "Books",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1755567504
+   },
+   {
+    "problem_id": "1472D",
+    "name": "Even-Odd Game",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_overflow_int64",
+     "sk_multitest_reset"
+    ],
+    "solved": true,
+    "time": 1755622877
+   },
+   {
+    "problem_id": "2075D",
+    "name": "Equalization",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1755660711
+   },
+   {
+    "problem_id": "1490E",
+    "name": "Accidental Victory",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_prefix_sums",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1755699789
+   },
+   {
+    "problem_id": "7C",
+    "name": "Line",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1755750776
+   },
+   {
+    "problem_id": "158A",
+    "name": "Next Round",
+    "rating": 800,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755789275
+   },
+   {
+    "problem_id": "1551B2",
+    "name": "Wonderful Coloring - 2",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_multitest_reset",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1755832915
+   },
+   {
+    "problem_id": "2162E",
+    "name": "Beautiful Palindromes",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1755878984
+   },
+   {
+    "problem_id": "630M",
+    "name": "Turn",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1755912477
+   },
+   {
+    "problem_id": "1520D",
+    "name": "Same Differences",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_combinatorics",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1755952319
+   },
+   {
+    "problem_id": "818B",
+    "name": "Permutation Game",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1755995444
+   },
+   {
+    "problem_id": "1878F",
+    "name": "Vasilije Loves Number Theory",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1756052916
+   },
+   {
+    "problem_id": "1409C",
+    "name": "Yet Another Array Restoration",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756091275
+   },
+   {
+    "problem_id": "1406C",
+    "name": "Link Cut Centroids",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1756132879
+   },
+   {
+    "problem_id": "1352D",
+    "name": "Alice, Bob and Candies",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1756177867
+   },
+   {
+    "problem_id": "1328C",
+    "name": "Ternary XOR",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1756229261
+   },
+   {
+    "problem_id": "115B",
+    "name": "Lawnmower",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1756268582
+   },
+   {
+    "problem_id": "64A",
+    "name": "Factorial",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756303058
+   },
+   {
+    "problem_id": "1710A",
+    "name": "Color the Picture",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1756353771
+   },
+   {
+    "problem_id": "625B",
+    "name": "War of the Corporations",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1756392711
+   },
+   {
+    "problem_id": "1513B",
+    "name": "AND Sequences",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_combinatorics"
+    ],
+    "solved": true,
+    "time": 1756432693
+   },
+   {
+    "problem_id": "877E",
+    "name": "Danil and a Part-time Job",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1756486591
+   },
+   {
+    "problem_id": "1305C",
+    "name": "Kuroni and Impossible Calculation",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1756528122
+   },
+   {
+    "problem_id": "1095C",
+    "name": "Powers Of Two",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_bitmasks"
+    ],
+    "solved": true,
+    "time": 1756573616
+   },
+   {
+    "problem_id": "1360D",
+    "name": "Buying Shovels",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1756617214
+   },
+   {
+    "problem_id": "5B",
+    "name": "Center Alignment",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1756656620
+   },
+   {
+    "problem_id": "1398C",
+    "name": "Good Subarrays",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_multitest_reset",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1756690593
+   },
+   {
+    "problem_id": "1399C",
+    "name": "Boats Competition",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1756729037
+   },
+   {
+    "problem_id": "1352G",
+    "name": "Special Permutation",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1756783188
+   },
+   {
+    "problem_id": "1304E",
+    "name": "1-Trees and Queries",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1756828681
+   },
+   {
+    "problem_id": "827A",
+    "name": "String Reconstruction",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1756867382
+   },
+   {
+    "problem_id": "1547E",
+    "name": "Air Conditioners",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_multitest_reset"
+    ],
+    "solved": true,
+    "time": 1756907812
+   },
+   {
+    "problem_id": "1874A",
+    "name": "Jellyfish and Game",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1756953928
+   },
+   {
+    "problem_id": "386C",
+    "name": "Diverse Substrings",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1756998764
+   },
+   {
+    "problem_id": "1003D",
+    "name": "Coins and Queries",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1757037416
+   },
+   {
+    "problem_id": "1354B",
+    "name": "Ternary String",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1757084337
+   },
+   {
+    "problem_id": "1525C",
+    "name": "Robot Collisions",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1757126837
+   },
+   {
+    "problem_id": "118A",
+    "name": "String Task",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1757163303
+   },
+   {
+    "problem_id": "4A",
+    "name": "Watermelon",
+    "rating": 800,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1757213064
+   },
+   {
+    "problem_id": "1389B",
+    "name": "Array Walk",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1757248555
+   },
+   {
+    "problem_id": "1163B2",
+    "name": "Cat Party (Hard Edition)",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1757300419
+   },
+   {
+    "problem_id": "846F",
+    "name": "Random Query",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1757351750
+   },
+   {
+    "problem_id": "1520E",
+    "name": "Arranging The Sheep",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1757390095
+   },
+   {
+    "problem_id": "1974F",
+    "name": "Cutting Game",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_binary_search_answer"
+    ],
+    "solved": false,
+    "time": 1757431215
+   },
+   {
+    "problem_id": "71A",
+    "name": "Way Too Long Words",
+    "rating": 800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1757463691
+   },
+   {
+    "problem_id": "1341B",
+    "name": "Nastya and Door",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_two_pointers_monotonic"
+    ],
+    "solved": true,
+    "time": 1757523534
+   },
+   {
+    "problem_id": "720A",
+    "name": "Closing ceremony",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1757565653
+   },
+   {
+    "problem_id": "433C",
+    "name": "Ryouko's Memory Note",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1757609894
+   },
+   {
+    "problem_id": "1482D",
+    "name": "Playlist",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_dsu",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1757646589
+   },
+   {
+    "problem_id": "260C",
+    "name": "Balls and Boxes",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1757686496
+   },
+   {
+    "problem_id": "1A",
+    "name": "Theatre Square",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1757721801
+   },
+   {
+    "problem_id": "1979C",
+    "name": "Earning on Bets",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1757781523
+   },
+   {
+    "problem_id": "455A",
+    "name": "Boredom",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1757825415
+   },
+   {
+    "problem_id": "847C",
+    "name": "Sum of Nestings",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1757862818
+   },
+   {
+    "problem_id": "245H",
+    "name": "Queries for Number of Palindromes",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1757903182
+   },
+   {
+    "problem_id": "1385D",
+    "name": "a-Good String",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1757956400
+   },
+   {
+    "problem_id": "100C",
+    "name": "A+B",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1757994643
+   },
+   {
+    "problem_id": "1296C",
+    "name": "Yet Another Walking Robot",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1758025718
+   },
+   {
+    "problem_id": "1043C",
+    "name": "Smallest Word",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1758078003
+   },
+   {
+    "problem_id": "1475B",
+    "name": "New Year's Number",
+    "rating": 900,
+    "micro_skills": [
+     "sk_dp_knapsack"
+    ],
+    "solved": true,
+    "time": 1758123027
+   },
+   {
+    "problem_id": "189A",
+    "name": "Cut Ribbon",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_dp_knapsack"
+    ],
+    "solved": true,
+    "time": 1758159237
+   },
+   {
+    "problem_id": "1974C",
+    "name": "Beautiful Triple Pairs",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1758210771
+   },
+   {
+    "problem_id": "1909D",
+    "name": "Split Plus K",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1758246141
+   },
+   {
+    "problem_id": "2187B",
+    "name": "Shortest Statement Ever",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1758289162
+   },
+   {
+    "problem_id": "177D2",
+    "name": "Encrypting Messages",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1758345972
+   },
+   {
+    "problem_id": "1490F",
+    "name": "Equalize the Array",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_multitest_reset"
+    ],
+    "solved": true,
+    "time": 1758373574
+   },
+   {
+    "problem_id": "1599C",
+    "name": "Bubble Strike",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1758423043
+   },
+   {
+    "problem_id": "1228B",
+    "name": "Filling the Grid",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1758462959
+   },
+   {
+    "problem_id": "263A",
+    "name": "Beautiful Matrix",
+    "rating": 800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1758504081
+   },
+   {
+    "problem_id": "1374D",
+    "name": "Zero Remainder Array",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1758551046
+   },
+   {
+    "problem_id": "461B",
+    "name": "Appleman and Tree",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1758604146
+   },
+   {
+    "problem_id": "1223D",
+    "name": "Sequence Sorting",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1758639791
+   },
+   {
+    "problem_id": "580C",
+    "name": "Kefa and Park",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1758683995
+   },
+   {
+    "problem_id": "1458A",
+    "name": "Row GCD",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1758727193
+   },
+   {
+    "problem_id": "177E1",
+    "name": "Space Voyage",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1758765559
+   },
+   {
+    "problem_id": "2118C",
+    "name": "Make It Beautiful",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1758815111
+   },
+   {
+    "problem_id": "2059D",
+    "name": "Graph and Graph",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1758856900
+   },
+   {
+    "problem_id": "1526B",
+    "name": "I Hate 1111",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_dp_knapsack",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1758893295
+   },
+   {
+    "problem_id": "1475D",
+    "name": "Cleaning the Phone",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1758950464
+   },
+   {
+    "problem_id": "195C",
+    "name": "Try and Catch",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1758991404
+   },
+   {
+    "problem_id": "25D",
+    "name": "Roads not only in Berland",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_dsu"
+    ],
+    "solved": false,
+    "time": 1759018514
+   },
+   {
+    "problem_id": "1335C",
+    "name": "Two Teams Composing",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1759064254
+   },
+   {
+    "problem_id": "254C",
+    "name": "Anagram",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1759116848
+   },
+   {
+    "problem_id": "1420B",
+    "name": "Rock and Lever",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_combinatorics",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1759157004
+   },
+   {
+    "problem_id": "1990D",
+    "name": "Grid Puzzle",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1759205357
+   },
+   {
+    "problem_id": "1283D",
+    "name": "Christmas Trees",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1759251679
+   },
+   {
+    "problem_id": "1339B",
+    "name": "Sorted Adjacent Differences",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_sorting_adjacent",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1759285441
+   },
+   {
+    "problem_id": "1366A",
+    "name": "Shovels and Swords",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_greedy_counterexample"
+    ],
+    "solved": true,
+    "time": 1759333609
+   },
+   {
+    "problem_id": "1201C",
+    "name": "Maximum Median",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1759369071
+   },
+   {
+    "problem_id": "241G",
+    "name": "Challenging Balloons",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1759418977
+   },
+   {
+    "problem_id": "1817B",
+    "name": "Fish Graph",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1759464606
+   },
+   {
+    "problem_id": "474D",
+    "name": "Flowers",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1759510235
+   },
+   {
+    "problem_id": "1373C",
+    "name": "Pluses and Minuses",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1759555092
+   },
+   {
+    "problem_id": "1749D",
+    "name": "Counting Arrays",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_combinatorics"
+    ],
+    "solved": true,
+    "time": 1759592398
+   },
+   {
+    "problem_id": "1893B",
+    "name": "Neutral Tonality",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1759638610
+   },
+   {
+    "problem_id": "1903C",
+    "name": "Theofanis' Nightmare",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1759678097
+   },
+   {
+    "problem_id": "1810C",
+    "name": "Make It Permutation",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1759721742
+   },
+   {
+    "problem_id": "2273B",
+    "name": "Robot Championship",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1759764549
+   },
+   {
+    "problem_id": "978C",
+    "name": "Letters",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1759812024
+   },
+   {
+    "problem_id": "2255B",
+    "name": "A Ribbon for Tomorrow",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1759852847
+   },
+   {
+    "problem_id": "520B",
+    "name": "Two Buttons",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1759894663
+   },
+   {
+    "problem_id": "1324D",
+    "name": "Pair of Topics",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1759935717
+   },
+   {
+    "problem_id": "231A",
+    "name": "Team",
+    "rating": 800,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1759981690
+   },
+   {
+    "problem_id": "1800F",
+    "name": "Dasha and Nightmares",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_prefix_hashmap"
+    ],
+    "solved": false,
+    "time": 1760021235
+   },
+   {
+    "problem_id": "113A",
+    "name": "Grammar Lessons",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1760055254
+   },
+   {
+    "problem_id": "21C",
+    "name": "Stripe 2",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1760112598
+   },
+   {
+    "problem_id": "433B",
+    "name": "Kuriyama Mirai's Stones",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_sorting_adjacent"
+    ],
+    "solved": true,
+    "time": 1760141415
+   },
+   {
+    "problem_id": "1385C",
+    "name": "Make It Good",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1760188276
+   },
+   {
+    "problem_id": "1083B",
+    "name": "The Fair Nut and Strings",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1760240698
+   },
+   {
+    "problem_id": "1883F",
+    "name": "You Are So Beautiful",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_prefix_sums"
+    ],
+    "solved": false,
+    "time": 1760284811
+   },
+   {
+    "problem_id": "1353D",
+    "name": "Constructing the Array",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1760329111
+   },
+   {
+    "problem_id": "1490C",
+    "name": "Sum of Cubes",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_overflow_int64",
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1760375372
+   },
+   {
+    "problem_id": "1538C",
+    "name": "Number of Pairs",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1760412241
+   },
+   {
+    "problem_id": "1352C",
+    "name": "K-th Not Divisible by n",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760456276
+   },
+   {
+    "problem_id": "2096C",
+    "name": "Wonderful City",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_simulation"
+    ],
+    "solved": false,
+    "time": 1760487803
+   },
+   {
+    "problem_id": "1793C",
+    "name": "Dora and Search",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1760546254
+   },
+   {
+    "problem_id": "648D",
+    "name": "\u0421\u043e\u0431\u0430\u0447\u043a\u0438 \u0438 \u043c\u0438\u0441\u043a\u0438",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1760574219
+   },
+   {
+    "problem_id": "1017B",
+    "name": "The Bits",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760622040
+   },
+   {
+    "problem_id": "118E",
+    "name": "Bertown roads",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1760675923
+   },
+   {
+    "problem_id": "466C",
+    "name": "Number of Ways",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_prefix_hashmap"
+    ],
+    "solved": false,
+    "time": 1760711264
+   },
+   {
+    "problem_id": "1343C",
+    "name": "Alternating Subsequence",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_overflow_int64"
+    ],
+    "solved": true,
+    "time": 1760756603
+   },
+   {
+    "problem_id": "483B",
+    "name": "Friends and Presents",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760801206
+   },
+   {
+    "problem_id": "1444B",
+    "name": "Divide and Sum",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1760848714
+   },
+   {
+    "problem_id": "1868B1",
+    "name": "Candy Party (Easy Version)",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_graph_bfs"
+    ],
+    "solved": false,
+    "time": 1760883716
+   },
+   {
+    "problem_id": "1362C",
+    "name": "Johnny and Another Rating Drop",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_overflow_int64"
+    ],
+    "solved": false,
+    "time": 1760923125
+   },
+   {
+    "problem_id": "1474B",
+    "name": "Different Divisors",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1760971698
+   },
+   {
+    "problem_id": "1466C",
+    "name": "Canine poetry",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_counterexample"
+    ],
+    "solved": false,
+    "time": 1761021223
+   },
+   {
+    "problem_id": "761D",
+    "name": "Dasha and Very Difficult Problem",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_binary_search_answer",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1761049058
+   },
+   {
+    "problem_id": "1272D",
+    "name": "Remove One Element",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1761104192
+   },
+   {
+    "problem_id": "2147C",
+    "name": "Rabbits",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1761151013
+   },
+   {
+    "problem_id": "1482C",
+    "name": "Basic Diplomacy",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1761197169
+   },
+   {
+    "problem_id": "1426C",
+    "name": "Increase and Copy",
+    "rating": 1100,
+    "micro_skills": [
+     "sk_binary_search_answer"
+    ],
+    "solved": true,
+    "time": 1761220800
+   },
+   {
+    "problem_id": "1975D",
+    "name": "Paint the Tree",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1761279646
+   },
+   {
+    "problem_id": "2278E",
+    "name": "Swap and Negate",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1761321543
+   },
+   {
+    "problem_id": "1426D",
+    "name": "Non-zero Segments",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_multitest_reset"
+    ],
+    "solved": false,
+    "time": 1761366867
+   },
+   {
+    "problem_id": "1669G",
+    "name": "Fall Down",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1761403569
+   },
+   {
+    "problem_id": "1682C",
+    "name": "LIS or Reverse LIS?",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1761437132
+   },
+   {
+    "problem_id": "625C",
+    "name": "K-special Tables",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1761499288
+   },
+   {
+    "problem_id": "1472E",
+    "name": "Correct Placement",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_sorting_adjacent"
+    ],
+    "solved": false,
+    "time": 1761525661
+   },
+   {
+    "problem_id": "1236B",
+    "name": "Alice and the List of Presents",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1761579313
+   },
+   {
+    "problem_id": "1312C",
+    "name": "Adding Powers",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1761621718
+   },
+   {
+    "problem_id": "1200D",
+    "name": "White Lines",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_dp_1d"
+    ],
+    "solved": false,
+    "time": 1761665262
+   },
+   {
+    "problem_id": "949B",
+    "name": "A Leapfrog in the Array",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_edge_small_n",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1761704675
+   },
+   {
+    "problem_id": "1808C",
+    "name": "Unlucky Numbers",
+    "rating": 1900,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1761753132
+   },
+   {
+    "problem_id": "1334C",
+    "name": "Circle of Monsters",
+    "rating": 1600,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1761790015
+   },
+   {
+    "problem_id": "1379B",
+    "name": "Dubious Cyrpto",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1761833319
+   },
+   {
+    "problem_id": "2259D",
+    "name": "MEX Multiset",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1761876519
+   },
+   {
+    "problem_id": "1294C",
+    "name": "Product of Three Numbers",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1761928004
+   },
+   {
+    "problem_id": "1716C",
+    "name": "Robot in a Hallway",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1761955538
+   },
+   {
+    "problem_id": "1338A",
+    "name": "Powered Addition",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_bitmasks",
+     "sk_greedy_exchange"
+    ],
+    "solved": false,
+    "time": 1762017668
+   },
+   {
+    "problem_id": "166E",
+    "name": "Tetrahedron",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_number_theory"
+    ],
+    "solved": false,
+    "time": 1762052687
+   },
+   {
+    "problem_id": "582A",
+    "name": "GCD Table",
+    "rating": 1700,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1762093769
+   },
+   {
+    "problem_id": "1579C",
+    "name": "Ticks",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1762138616
+   },
+   {
+    "problem_id": "1167C",
+    "name": "News Distribution",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_dsu"
+    ],
+    "solved": false,
+    "time": 1762183988
+   },
+   {
+    "problem_id": "1359B",
+    "name": "New Theatre Square",
+    "rating": 1000,
+    "micro_skills": [
+     "sk_greedy_counterexample"
+    ],
+    "solved": true,
+    "time": 1762225300
+   },
+   {
+    "problem_id": "1462D",
+    "name": "Add to Neighbour and Remove",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_prefix_sums",
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1762264716
+   },
+   {
+    "problem_id": "1767D",
+    "name": "Playoff",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_combinatorics",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1762320403
+   },
+   {
+    "problem_id": "566F",
+    "name": "Clique in the Divisibility Graph",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1762347606
+   },
+   {
+    "problem_id": "1867D",
+    "name": "Cyclic Operations",
+    "rating": 1800,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1762389042
+   },
+   {
+    "problem_id": "230B",
+    "name": "T-primes",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_number_theory"
+    ],
+    "solved": true,
+    "time": 1762436966
+   },
+   {
+    "problem_id": "48B",
+    "name": "Land Lot",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1762483138
+   },
+   {
+    "problem_id": "545C",
+    "name": "Woodcutters",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1762520620
+   },
+   {
+    "problem_id": "1370C",
+    "name": "Number Game",
+    "rating": 1400,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1762576157
+   },
+   {
+    "problem_id": "1409D",
+    "name": "Decrease the Sum of Digits",
+    "rating": 1500,
+    "micro_skills": [
+     "sk_overflow_int64",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1762608037
+   },
+   {
+    "problem_id": "892B",
+    "name": "Wrath",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_greedy_exchange"
+    ],
+    "solved": true,
+    "time": 1762659485
+   },
+   {
+    "problem_id": "1443B",
+    "name": "Saving the City",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_counterexample",
+     "sk_dp_1d"
+    ],
+    "solved": true,
+    "time": 1762698061
+   },
+   {
+    "problem_id": "217A",
+    "name": "Ice Skating",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_dsu"
+    ],
+    "solved": true,
+    "time": 1762736778
+   },
+   {
+    "problem_id": "1951D",
+    "name": "Buying Jewels",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1762792178
+   },
+   {
+    "problem_id": "264A",
+    "name": "Escape from Stones",
+    "rating": 1200,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_prefix_sums"
+    ],
+    "solved": true,
+    "time": 1762829913
+   },
+   {
+    "problem_id": "1367C",
+    "name": "Social Distance",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_edge_small_n"
+    ],
+    "solved": true,
+    "time": 1762863857
+   },
+   {
+    "problem_id": "886D",
+    "name": "Restoration of string",
+    "rating": 2000,
+    "micro_skills": [
+     "sk_graph_bfs",
+     "sk_edge_small_n"
+    ],
+    "solved": false,
+    "time": 1762925163
+   },
+   {
+    "problem_id": "1194C",
+    "name": "From S To T",
+    "rating": 1300,
+    "micro_skills": [
+     "sk_simulation"
+    ],
+    "solved": true,
+    "time": 1762967089
+   }
+  ]
+ }
+}

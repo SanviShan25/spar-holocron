@@ -1,0 +1,263 @@
+{
+ "spar_demo": {
+  "notes": [
+   {
+    "note_id": "note_seed01",
+    "problem_id": "1520D",
+    "problem_title": "Same Differences",
+    "days_ago": 12,
+    "draft": false,
+    "title": "a_j - a_i = j - i means a_i - i is equal",
+    "key_observation": "Rewrite the condition so each side depends on one index: a_i - i = a_j - j. Then it's just counting equal values.",
+    "mistake_fixed": "Counted pairs in an int; with n = 2e5 the pair count is ~2e10.",
+    "complexity": "O(n log n) time, O(n) memory",
+    "skills": [
+     "sk_prefix_hashmap",
+     "sk_overflow_int64"
+    ],
+    "revise_question": "What transformation turns 'pairs with a_j - a_i = j - i' into a counting problem?"
+   },
+   {
+    "note_id": "note_seed02",
+    "problem_id": "279B",
+    "problem_title": "Books",
+    "days_ago": 8,
+    "draft": false,
+    "title": "Window grows right, shrinks left",
+    "key_observation": "All times are positive, so if a window is too long, every longer window starting at the same l is too. Two pointers.",
+    "mistake_fixed": "",
+    "complexity": "O(n) time",
+    "skills": [
+     "sk_two_pointers_monotonic"
+    ],
+    "revise_question": "Which property of the array makes two pointers valid here, and what breaks if it's missing?"
+   },
+   {
+    "note_id": "note_seed03",
+    "problem_id": "1398C",
+    "problem_title": "Good Subarrays",
+    "days_ago": 3,
+    "draft": false,
+    "title": "Subtract 1 from everything first",
+    "key_observation": "sum(l..r) = r - l + 1 becomes sum of (a_i - 1) = 0, i.e. equal prefix sums.",
+    "mistake_fixed": "Forgot to clear the map between test cases; the second test counted pairs from the first.",
+    "complexity": "O(n log n) per test",
+    "skills": [
+     "sk_prefix_hashmap",
+     "sk_multitest_reset"
+    ],
+    "revise_question": "Why does subtracting 1 from every element turn this into 'count equal prefix sums'?"
+   }
+  ],
+  "genome": [
+   {
+    "problem_id": "1520D",
+    "category": "overflow",
+    "description": "Pair count stored in an int, overflowed at n = 2e5.",
+    "days_ago": 14,
+    "line": 13
+   },
+   {
+    "problem_id": "1398C",
+    "category": "reset_multitest",
+    "description": "map<int,int> declared outside the test loop and never cleared.",
+    "days_ago": 13,
+    "line": 9
+   },
+   {
+    "problem_id": "1343C",
+    "category": "overflow",
+    "description": "Sum of chosen elements accumulated in int.",
+    "days_ago": 12,
+    "line": 15
+   },
+   {
+    "problem_id": "1367C",
+    "category": "boundary",
+    "description": "n = 1 with s = \"0\": loop never placed a person.",
+    "days_ago": 11,
+    "line": 6
+   },
+   {
+    "problem_id": "1426D",
+    "category": "reset_multitest",
+    "description": "set of seen prefix sums carried over to the next test.",
+    "days_ago": 10,
+    "line": 11
+   },
+   {
+    "problem_id": "1475C",
+    "category": "overflow",
+    "description": "n*(n-1)/2 computed in int before dividing.",
+    "days_ago": 9,
+    "line": 18
+   },
+   {
+    "problem_id": "1366A",
+    "category": "wrong_greedy",
+    "description": "Always used the bigger pile first; fails on (4, 1).",
+    "days_ago": 8,
+    "line": 7
+   },
+   {
+    "problem_id": "1472D",
+    "category": "io_format",
+    "description": "Printed 'alice' instead of 'Alice'.",
+    "days_ago": 7,
+    "line": 22
+   },
+   {
+    "problem_id": "1201C",
+    "category": "overflow",
+    "description": "Binary search upper bound 2e9 stored in int.",
+    "days_ago": 5,
+    "line": 9
+   },
+   {
+    "problem_id": "1490E",
+    "category": "boundary",
+    "description": "Assumed at least two players.",
+    "days_ago": 4,
+    "line": 5
+   },
+   {
+    "problem_id": "1547E",
+    "category": "reset_multitest",
+    "description": "Global dp array not reset; only the first test was right.",
+    "days_ago": 2,
+    "line": 14
+   },
+   {
+    "problem_id": "1374D",
+    "category": "overflow",
+    "description": "k * cnt computed in int.",
+    "days_ago": 1,
+    "line": 16
+   }
+  ],
+  "quiz_log": [
+   {
+    "question_id": "bank_01",
+    "category": "overflow",
+    "correct": false,
+    "days_ago": 6
+   },
+   {
+    "question_id": "bank_04",
+    "category": "reset_multitest",
+    "correct": true,
+    "days_ago": 6
+   },
+   {
+    "question_id": "bank_10",
+    "category": "wrong_greedy",
+    "correct": true,
+    "days_ago": 2
+   },
+   {
+    "question_id": "bank_03",
+    "category": "overflow",
+    "correct": false,
+    "days_ago": 2
+   },
+   {
+    "question_id": "bank_06",
+    "category": "boundary",
+    "correct": true,
+    "days_ago": 2
+   }
+  ],
+  "revision": {
+   "rev_note_seed01": {
+    "item_id": "rev_note_seed01",
+    "type": "note",
+    "ref_id": "note_seed01",
+    "title": "a_j - a_i = j - i means a_i - i is equal",
+    "ef": 2.5,
+    "interval": 1,
+    "reps": 1,
+    "due_in_days": -1
+   },
+   "rev_note_seed02": {
+    "item_id": "rev_note_seed02",
+    "type": "note",
+    "ref_id": "note_seed02",
+    "title": "Window grows right, shrinks left",
+    "ef": 2.5,
+    "interval": 6,
+    "reps": 2,
+    "due_in_days": 4
+   },
+   "rev_note_seed03": {
+    "item_id": "rev_note_seed03",
+    "type": "note",
+    "ref_id": "note_seed03",
+    "title": "Subtract 1 from everything first",
+    "ef": 2.5,
+    "interval": 1,
+    "reps": 1,
+    "due_in_days": 0
+   },
+   "rev_resolve_1547E": {
+    "item_id": "rev_resolve_1547E",
+    "type": "resolve",
+    "ref_id": "1547E",
+    "title": "Re-solve: Air Conditioners",
+    "ef": 2.5,
+    "interval": 0,
+    "reps": 0,
+    "due_in_days": -0.5
+   },
+   "rev_bank_01": {
+    "item_id": "rev_bank_01",
+    "type": "quiz",
+    "ref_id": "bank_01",
+    "title": "n <= 2*10^5, 0 <= x <= 10^9. Which input breaks this?",
+    "ef": 2.5,
+    "interval": 1,
+    "reps": 1,
+    "due_in_days": -2,
+    "question": {
+     "id": "bank_01",
+     "category": "overflow",
+     "type": "spot_bug",
+     "code": "int n; cin >> n;\nint total = 0;\nfor (int i = 0; i < n; i++) {\n    int x; cin >> x;\n    total += x;\n}\ncout << total;",
+     "question": "n <= 2*10^5, 0 <= x <= 10^9. Which input breaks this?",
+     "options": [
+      "3 numbers, each 10^9",
+      "n = 1, x = 0",
+      "n = 2*10^5, every x = 0",
+      "Any input where x is negative"
+     ],
+     "answer_index": 0,
+     "explanation": "Three values of 10^9 already sum to 3*10^9, past INT_MAX (about 2.147*10^9)."
+    }
+   },
+   "rev_bank_03": {
+    "item_id": "rev_bank_03",
+    "type": "quiz",
+    "ref_id": "bank_03",
+    "title": "What does ans hold?",
+    "ef": 2.5,
+    "interval": 1,
+    "reps": 1,
+    "due_in_days": 0,
+    "question": {
+     "id": "bank_03",
+     "category": "overflow",
+     "type": "spot_bug",
+     "code": "long long ans = 0;\nint a = 100000, b = 100000;\nans = a * b;",
+     "question": "What does ans hold?",
+     "options": [
+      "10^10",
+      "Garbage from an int overflow",
+      "0",
+      "Compile error"
+     ],
+     "answer_index": 1,
+     "explanation": "a * b is computed in int before being stored, so it overflows first."
+    }
+   }
+  }
+ }
+}

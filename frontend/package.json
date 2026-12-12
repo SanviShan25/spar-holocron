@@ -3,32 +3,35 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/copy-monaco.mjs && next dev -p 3000",
+    "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3000",
     "lint": "eslint",
     "postinstall": "node scripts/copy-monaco.mjs",
-    "mock": "node scripts/copy-monaco.mjs && NEXT_PUBLIC_USE_MOCKS=1 next dev -p 3000"
+    "mock": "NEXT_PUBLIC_USE_MOCKS=1 next dev -p 3000"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@monaco-editor/react": "^4.7.0",
-    "monaco-editor": "^0.52.2",
-    "next": "15.5.29",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "katex": "^0.19.1",
+    "monaco-editor": "^0.58.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.11.3",
-    "remark-gfm": "^4.0.1"
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.29",
-    "tailwindcss": "^4",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
 }

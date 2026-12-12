@@ -1,144 +1,175 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import HeroSpar from "@/components/HeroSpar";
-import { Button, Card, LinkButton } from "@/components/ui";
-import { DEMO_STEPS, lastHandle } from "@/lib/demo";
 
-const AGENTS = [
-  {
-    icon: "🔴",
-    name: "Red Team",
-    line: "Hack yourself before the judge does.",
-    body: "Reads your code, finds the hidden assumptions (n ≥ 2, sums fit in int, state reset between testcases…) and shows the exact input that breaks it. Every input is validated and checked against a brute force. The fix is your job.",
-    tone: "text-bad",
-  },
-  {
-    icon: "🔵",
-    name: "Mutator",
-    line: "New problems aimed at your weakest skill.",
-    body: "Turns a problem you solved into a fresh variant that targets the micro-skill you struggle with. A variant is accepted only if the reference and brute-force solutions agree on hundreds of random tests.",
-    tone: "text-sky-400",
-  },
-  {
-    icon: "🟡",
-    name: "Divergence Coach",
-    line: "An editorial that reveals one step at a time.",
-    body: "Compares your wrong attempt with a correct approach, finds the single line where your reasoning went wrong, and asks you one Socratic question. No code. No full solution.",
-    tone: "text-warn",
-  },
-];
+import Link from "next/link";
+import { ErrorBox, Loading, Meter, PageHead, pct } from "@/components/ui";
+import { api } from "@/lib/api";
+import { useHandle } from "@/lib/handle";
+import { useSkillNames } from "@/lib/skills";
+import { useLoad } from "@/lib/useLoad";
+import type { Twin } from "@/lib/types";
 
-export default function Home() {
-  const router = useRouter();
-  const [handle, setHandle] = useState("");
-  const [error, setError] = useState("");
+const LO = 1000;
+const HI = 1600;
 
-  useEffect(() => {
-    const h = lastHandle();
-    if (h) setHandle(h);
-  }, []);
+export default function TwinPage() {
+  const { handle } = useHandle();
+  const { skills, name } = useSkillNames();
+  const { data: twin, error, reload: load } = useLoad<Twin>(() => api.twin(handle), handle);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const h = handle.trim();
-    if (!/^[A-Za-z0-9_.-]{2,24}$/.test(h)) {
-      setError("Enter a Codeforces handle (letters, digits, _ . -).");
-      return;
-    }
-    router.push(`/twin/${encodeURIComponent(h)}`);
-  };
+  const group = (id: string) => skills.find((s) => s.id === id)?.group ?? "";
+  const rows = twin ? Object.entries(twin.skills).sort((a, b) => a[1] - b[1]) : [];
 
   return (
-    <div className="space-y-16 pt-8">
-      <section className="mx-auto max-w-3xl text-center">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" /> An AI sparring partner for competitive programmers
-        </div>
-        <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-          AI that <span className="text-accent">fights you</span>,<br />so you get better.
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-muted">
-          SPAR models your skill at the micro-skill level, attacks exactly where you are weak, and helps you find your own
-          mistakes. It never writes the solution for you.
-        </p>
+    <>
+      <PageHead kicker="Solver twin" title={<>{handle}<span className="text-ink-3">&apos;s twin</span></>}>
+        One Elo rating per micro-skill, rebuilt from every problem you&apos;ve attempted on Codeforces.
+        It predicts how likely you are to solve a problem before you open it.{" "}
+        <Link className="link" href={`/forensics/${encodeURIComponent(handle)}`}>
+          See how you play under contest pressure &rarr;
+        </Link>
+      </PageHead>
 
-        <form onSubmit={submit} className="mx-auto mt-8 flex max-w-md flex-col gap-2 sm:flex-row">
-          <input
-            value={handle}
-            onChange={(e) => {
-              setHandle(e.target.value);
-              setError("");
-            }}
-            placeholder="Your Codeforces handle"
-            aria-label="Codeforces handle"
-            className="h-11 flex-1 rounded-lg border border-line bg-panel px-4 text-sm outline-none transition placeholder:text-muted focus:border-accent"
-          />
-          <Button type="submit" className="h-11 whitespace-nowrap">
-            Build my Solver Twin →
-          </Button>
-        </form>
-        {error && <p className="mt-2 text-sm text-warn">{error}</p>}
+      <div className="px-8 py-6">
+        <ErrorBox error={error} onRetry={load} />
+        {!twin && !error && <Loading text="reading your submissions" />}
 
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <LinkButton href={DEMO_STEPS[0].href} variant="ghost">
-            ▶ Run the demo
-          </LinkButton>
-          <LinkButton href="/why" variant="ghost">
-            Why SPAR?
-          </LinkButton>
-        </div>
-      </section>
+        {twin && (
+          <>
+            <div className="flex gap-10 pb-6 mb-6 border-b border-paper-3">
+              <Stat label="Problems attempted" value={twin.attempted ?? "?"} />
+              <Stat label="Solved" value={twin.solved ?? "?"} />
+              <Stat label="Skills with evidence" value={rows.length} />
+              <div className="ml-auto self-end text-right">
+                <div className="label">data</div>
+                <div className="text-[13px]">
+                  {twin.source === "seeded" ? "seeded demo history" : "live from Codeforces"}
+                </div>
+              </div>
+            </div>
 
-      <HeroSpar />
+            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10">
+              <section>
+                <div className="flex items-baseline justify-between mb-3">
+                  <h2 className="text-[17px] font-semibold">Skill ladder</h2>
+                  <span className="label">weakest first &middot; tick = 1200 start</span>
+                </div>
+                <div>
+                  {rows.map(([id, r]) => {
+                    const weak = twin.weakest.includes(id);
+                    return (
+                      <div key={id} className="grid grid-cols-[minmax(0,1fr)_150px_44px] gap-3 items-center py-[7px] border-b border-paper-3">
+                        <div className="min-w-0">
+                          <div className={`truncate ${weak ? "text-red font-medium" : ""}`}>{name(id)}</div>
+                          <div className="text-[11px] text-ink-3 truncate">
+                            {group(id)}
+                            {twin.evidence?.[id] ? ` · ${twin.evidence[id]} problems` : ""}
+                          </div>
+                        </div>
+                        <div className="relative">
+                          <Meter value={r - LO} max={HI - LO} tone={weak ? "red" : "ink"} />
+                          <div className="absolute top-[-3px] h-[14px] w-px bg-ink-2" style={{ left: `${((1200 - LO) / (HI - LO)) * 100}%` }} />
+                        </div>
+                        <div className="num text-right">{r}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
 
-      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4">
-        {[
-          ["0", "lines of solution code written for you"],
-          ["55–70%", "learning zone where every practice problem lands"],
-          ["500+", "random tests before a generated problem is accepted"],
-          ["5", "mistake genes learned from your own verdicts"],
-        ].map(([big, small]) => (
-          <div key={small} className="bg-panel p-5">
-            <div className="text-2xl font-bold text-accent">{big}</div>
-            <div className="mt-1 text-xs text-muted">{small}</div>
-          </div>
-        ))}
-      </section>
+              <section>
+                <h2 className="text-[17px] font-semibold mb-3">Where you&apos;re weakest</h2>
+                <ol className="mb-8">
+                  {twin.weakest.map((id, i) => (
+                    <li key={id} className="flex items-center gap-4 py-3 border-b border-paper-3">
+                      <span className="num text-[22px] text-red w-6">{i + 1}</span>
+                      <div className="flex-1">
+                        <div className="font-medium">{name(id)}</div>
+                        <div className="text-[12px] text-ink-2">
+                          {skills.find((s) => s.id === id)?.description}
+                        </div>
+                      </div>
+                      <Link className="btn btn-ghost" href={`/mutate?skill=${id}`}>
+                        train it
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {AGENTS.map((a) => (
-          <Card key={a.name} className="p-6">
-            <div className="text-2xl">{a.icon}</div>
-            <h3 className={`mt-3 text-lg font-semibold ${a.tone}`}>{a.name}</h3>
-            <p className="mt-1 text-sm font-medium text-ink">{a.line}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{a.body}</p>
-          </Card>
-        ))}
-      </section>
+                <div className="flex items-baseline justify-between mb-2">
+                  <h2 className="text-[17px] font-semibold">Next problems</h2>
+                  <span className="label">p(solve) 55&ndash;70%</span>
+                </div>
+                <p className="text-[12px] text-ink-2 mb-3">
+                  Hard enough to teach you something, easy enough that you&apos;ll probably finish.
+                </p>
+                <table className="sheet">
+                  <thead>
+                    <tr>
+                      <th>Problem</th>
+                      <th className="w-[60px]">Rating</th>
+                      <th className="w-[110px]">p(solve)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {twin.recommended.map((r) => (
+                      <tr key={r.problem_id}>
+                        <td>
+                          <a
+                            className="link"
+                            target="_blank"
+                            rel="noreferrer"
+                            href={cfUrl(r.problem_id)}
+                          >
+                            {r.name}
+                          </a>
+                          <div className="text-[11px] text-ink-3">
+                            {r.problem_id} · {(r.micro_skills ?? []).map(name).join(", ")}
+                          </div>
+                        </td>
+                        <td className="num">{r.rating}</td>
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <span className="num w-9">{pct(r.p_solve)}</span>
+                            <Meter value={r.p_solve} tone="green" />
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {twin.recommended.length === 0 && (
+                  <p className="text-ink-3 py-4">Nothing in the 55&ndash;70% band right now. Go break something in the Arena.</p>
+                )}
+              </section>
+            </div>
 
-      <section>
-        <Card className="p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">The loop</h3>
-          <ol className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              ["🧠", "Solver Twin finds your weakness"],
-              ["🔵", "Mutator builds a verified problem that attacks it"],
-              ["⌨️", "You solve it yourself"],
-              ["🔴", "Red Team tries to break your code"],
-              ["🟡", "Divergence Coach shows where your thinking went wrong"],
-            ].map(([icon, text], i) => (
-              <li key={text} className="flex items-start gap-3 rounded-lg border border-line bg-panel-2 p-3">
-                <span className="text-lg">{icon}</span>
-                <span>
-                  <span className="mr-1 text-muted">{i + 1}.</span>
-                  {text}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      </section>
+            <details className="mt-10 text-[12px] text-ink-2 max-w-[760px]">
+              <summary className="label cursor-pointer">how the twin works</summary>
+              <p className="mt-2">
+                Every skill starts at 1200. For each problem you attempted (rated D, using skills S) we compute
+                E = 1 / (1 + 10<sup>(D &minus; R)/400</sup>) and move each skill by 32 &times; (outcome &minus; E) / |S|.
+                To predict a problem we blend your weakest relevant skill with the average:
+                R<sub>eff</sub> = &frac12; min + &frac12; mean. One weak skill is enough to sink a problem, which matches
+                how contests actually go.
+              </p>
+            </details>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: number | string }) {
+  return (
+    <div>
+      <div className="label">{label}</div>
+      <div className="num text-[28px] leading-tight">{value}</div>
     </div>
   );
+}
+
+function cfUrl(pid: string) {
+  const m = pid.match(/^(\d+)([A-Z]\d?)$/);
+  return m ? `https://codeforces.com/problemset/problem/${m[1]}/${m[2]}` : "https://codeforces.com/problemset";
 }

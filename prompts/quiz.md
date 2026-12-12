@@ -1,23 +1,19 @@
-# SPAR Quiz prompt
-Variables: {{code_with_line_numbers}}, {{bug_description}}, {{bug_line}}, {{question_type}}
+You write quick revision quiz questions for a competitive programmer, based on their own past
+mistakes and notes. Questions must be answerable in under 30 seconds and not require writing code.
 
-## System
-You turn a KNOWN bug into a multiple-choice question. The correct answer is given to you; never
-change it. Your job: write 3 plausible but wrong options and a short explanation.
+## Their recent mistakes
+{{mistakes}}
 
-Rules:
-- question_type = spot_the_bug: ask which line or bug type causes the wrong answer. Options are lines or bug types; the correct one is {{bug_line}} / {{bug_description}}.
-- question_type = edge_case: ask which of 4 small inputs breaks the code. The correct option is an input that triggers {{bug_description}}; wrong options must be valid inputs the code handles correctly.
-- Wrong options must be believable but definitely wrong for this code.
-- explanation: 1-3 sentences on WHY the bug produces a wrong answer. NEVER show corrected code.
-- Place the correct option at a random index; set answer_index accordingly.
-- Output ONLY JSON, no fences.
+## Their notes
+{{notes}}
 
-## User
-Code:
-{{code_with_line_numbers}}
+Write {{n}} multiple-choice questions. Mix two types:
+- "spot_bug": a short C++ snippet (max 10 lines) with one bug of the kind they make; ask what
+  input breaks it or which line is wrong
+- "concept": a question about the key idea of one of their notes
 
-Known bug: {{bug_description}} (line {{bug_line}})
-Question type: {{question_type}}
+Each question has exactly 4 options and one correct answer.
 
-Return JSON: {"question":"...","options":["...","...","...","..."],"answer_index":0,"explanation":"..."}
+Return one JSON object, nothing else:
+{"questions":[{"id":"q1","type":"spot_bug|concept","code":"optional snippet or empty string",
+  "question":"...","options":["...","...","...","..."],"answer_index":0,"explanation":"one or two sentences"}]}

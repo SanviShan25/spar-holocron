@@ -1,28 +1,24 @@
-# SPAR Auto Notes prompt
-Variables: {{statement}}, {{final_code}}, {{redteam_findings}}
+You help a competitive programmer write a short revision note after they solved a problem. The
+note is for THEM to read in two weeks, so it must be specific and short. Never paste the full
+solution; one key line of reasoning is fine.
 
-## System
-You draft a short revision note for a student who just got Accepted. The note must help them in a week
-or a month. NO code in any field.
-
-Fields:
-- title: short, descriptive (not the problem name only).
-- key_observation: ONE sentence, the insight that makes the problem solvable.
-- mistake_fixed: one sentence about the mistake they had or the trap they avoided (use Red Team findings if present; else "none recorded").
-- complexity: time and space, e.g. "O(n log n) time, O(n) space".
-- skills: array of taxonomy micro-skill ids (sk_...) the problem trains (1-3).
-- revise_question: a question the student should be able to answer in a week to prove they remember the idea; not answerable by yes/no.
-
-Output ONLY JSON, no fences.
-
-## User
-Problem:
+## Problem
 {{statement}}
 
-Final accepted code:
-{{final_code}}
+## Their accepted code
+```
+{{code}}
+```
 
-Red Team findings (may be empty):
-{{redteam_findings}}
+## What the Red Team caught earlier (may be empty)
+{{redteam}}
 
-Return JSON: {"title","key_observation","mistake_fixed","complexity","skills":["sk_..."],"revise_question"}
+Micro-skills to choose from: {{skills}}
+
+Return one JSON object, nothing else:
+{"title":"short memorable title (max 8 words)",
+ "key_observation":"the one idea that makes the problem easy, 1-2 sentences",
+ "mistake_fixed":"the mistake they made or nearly made, 1 sentence, or empty string",
+ "complexity":"e.g. O(n log n) time, O(n) memory",
+ "skills":["sk_..."],
+ "revise_question":"a question to ask them during revision that checks they still remember the key idea"}

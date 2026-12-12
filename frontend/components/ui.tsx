@@ -1,140 +1,55 @@
 "use client";
-import Link from "next/link";
+
 import type { ReactNode } from "react";
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-panel ${className}`}>{children}</div>;
-}
-
-export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
+export function PageHead({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">{children}</h2>
-      {right}
-    </div>
+    <header className="px-8 pt-7 pb-5 border-b-[1.5px] border-ink">
+      <div className="label">{kicker}</div>
+      <h1 className="text-[30px] font-semibold tracking-[-0.02em] leading-tight mt-1">{title}</h1>
+      {children && <div className="mt-2 text-ink-2 max-w-[720px]">{children}</div>}
+    </header>
   );
 }
 
-type Variant = "primary" | "ghost" | "danger" | "coach";
-
-const VARIANTS: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:brightness-110",
-  ghost: "border border-line bg-panel-2 text-ink hover:border-muted",
-  danger: "border border-bad/50 bg-bad/10 text-bad hover:bg-bad/20",
-  coach: "border border-accent/50 bg-accent/10 text-accent hover:bg-accent/20",
-};
-
-export function Button({
-  children,
-  onClick,
-  disabled,
-  loading,
-  variant = "primary",
-  type = "button",
-  className = "",
-  title,
-}: {
-  children: ReactNode;
-  onClick?: () => void;
-  disabled?: boolean;
-  loading?: boolean;
-  variant?: Variant;
-  type?: "button" | "submit";
-  className?: string;
-  title?: string;
-}) {
+export function ErrorBox({ error, onRetry }: { error: string | null; onRetry?: () => void }) {
+  if (!error) return null;
   return (
-    <button
-      type={type}
-      title={title}
-      onClick={onClick}
-      disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
-    >
-      {loading && <Spinner />}
-      {children}
-    </button>
-  );
-}
-
-export function LinkButton({
-  href,
-  children,
-  variant = "primary",
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: Variant;
-  className?: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${VARIANTS[variant]} ${className}`}
-    >
-      {children}
-    </Link>
-  );
-}
-
-export function Spinner({ className = "" }: { className?: string }) {
-  return (
-    <span
-      className={`inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent ${className}`}
-      aria-label="Loading"
-    />
-  );
-}
-
-export function Badge({
-  children,
-  tone = "neutral",
-  className = "",
-}: {
-  children: ReactNode;
-  tone?: "neutral" | "ok" | "bad" | "warn" | "accent";
-  className?: string;
-}) {
-  const tones = {
-    neutral: "border-line bg-panel-2 text-muted",
-    ok: "border-ok/40 bg-ok/10 text-ok",
-    bad: "border-bad/40 bg-bad/10 text-bad",
-    warn: "border-warn/40 bg-warn/10 text-warn",
-    accent: "border-accent/40 bg-accent/10 text-accent",
-  };
-  return (
-    <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold ${tones[tone]} ${className}`}>
-      {children}
-    </span>
-  );
-}
-
-export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
-  return (
-    <div className="flex flex-col items-start gap-3 rounded-xl border border-warn/40 bg-warn/5 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <div className="font-semibold text-warn">That didn&apos;t work this time</div>
-        <div className="mt-1 text-muted">{message}</div>
-      </div>
+    <div className="border-l-4 border-red bg-red-soft px-4 py-3 my-3 flex items-start justify-between gap-4">
+      <div className="whitespace-pre-wrap text-[13px]">{error}</div>
       {onRetry && (
-        <Button variant="ghost" onClick={onRetry}>
-          Try again
-        </Button>
+        <button className="btn btn-ghost" onClick={onRetry}>
+          retry
+        </button>
       )}
     </div>
   );
 }
 
-export function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg bg-panel-2 ${className}`} />;
+export function Loading({ text = "loading" }: { text?: string }) {
+  return <div className="label blink py-6">{text}...</div>;
 }
 
-export function LoadingBlock({ label }: { label: string }) {
+export function Empty({ children }: { children: ReactNode }) {
+  return <div className="text-ink-3 py-6">{children}</div>;
+}
+
+/** Horizontal meter, used for skill ratings and p_solve. No rounded pills. */
+export function Meter({ value, max = 1, tone = "ink" }: { value: number; max?: number; tone?: "ink" | "red" | "green" | "amber" }) {
+  const pct = Math.max(0, Math.min(100, (value / max) * 100));
+  const color = { ink: "bg-ink", red: "bg-red", green: "bg-green", amber: "bg-amber" }[tone];
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-line bg-panel p-5 text-sm text-muted">
-      <Spinner className="text-accent" />
-      {label}
+    <div className="h-[8px] bg-paper-3 w-full">
+      <div className={`h-full ${color}`} style={{ width: `${pct}%` }} />
     </div>
   );
+}
+
+export function Verdict({ v }: { v: string }) {
+  const cls = v === "OK" ? "tag-green" : v === "CE" ? "" : "tag-red";
+  return <span className={`tag ${cls}`}>{v}</span>;
+}
+
+export function pct(p: number) {
+  return `${Math.round(p * 100)}%`;
 }

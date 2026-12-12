@@ -1,67 +1,90 @@
-"""Tiny JSON storage for person C's features. Works on Windows, Mac and Linux (no fcntl)."""
-import json, os, re, threading
-from pathlib import Path
+"""Per-user JSON files in backend/.data/users/<handle>.json.
 
-_LOCK = threading.RLock()
-DEFAULT_USER = {"notes": [], "genome": [], "reviews": []}
+One file per user is plenty for a hackathon: a few hundred notes at most, and it means anyone
+can open the file and see exactly what SPAR remembers about them.
+"""
+import json
+import os
+import re
+import threading
+import time
+import uuid
+from contextlib import contextmanager
 
+from ..paths import BACKEND, DATA
 
-def data_dir() -> Path:
-    env = os.environ.get("SPAR_DATA_DIR")
-    return Path(env) if env else Path(__file__).resolve().parents[2] / ".data"
-
-
-def _safe(handle: str) -> str:
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,40}", handle or ""):
-        raise ValueError("invalid handle")
-    return handle
-
-
-def _read(path: Path, default):
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        return default
+USERS = BACKEND / ".data" / "users"
+_HANDLE = re.compile(r"^[A-Za-z0-9_.\-]{1,24}$")
+_locks: dict[str, threading.Lock] = {}
+_guard = threading.Lock()
 
 
-def _write(path: Path, obj) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)  # atomic on all platforms
+class BadHandle(ValueError):
+    pass
 
 
-def user_path(handle: str) -> Path:
-    return data_dir() / "users" / f"{_safe(handle)}.json"
+def _empty() -> dict:
+    return {"notes": [], "genome": [], "quiz_log": [], "revision": {}}
+
+
+def _path(handle: str):
+    if not _HANDLE.match(handle or ""):
+        raise BadHandle(handle)
+    return USERS / f"{handle.lower()}.json"
+
+
+def _lock(handle: str) -> threading.Lock:
+    with _guard:
+        return _locks.setdefault(handle.lower(), threading.Lock())
 
 
 def load(handle: str) -> dict:
-    with _LOCK:
-        data = _read(user_path(handle), {})
-    for k, v in DEFAULT_USER.items():
-        data.setdefault(k, list(v))
-    return data
+    path = _path(handle)
+    if path.exists():
+        data = json.loads(path.read_text())
+        for k, v in _empty().items():
+            data.setdefault(k, v)
+        return data
+    return _seed(handle)
 
 
-def save(handle: str, data: dict) -> None:
-    with _LOCK:
-        _write(user_path(handle), data)
+def save(handle: str, data: dict):
+    path = _path(handle)
+    USERS.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=1))
+    os.replace(tmp, path)
 
 
-def update(handle: str, fn):
-    """Load -> fn(data) -> save, all under the lock. Returns fn's return value."""
-    with _LOCK:
+@contextmanager
+def edit(handle: str):
+    """with store.edit(h) as d: ... -> loads, lets you mutate, saves. Serialised per user."""
+    with _lock(handle):
         data = load(handle)
-        result = fn(data)
+        yield data
         save(handle, data)
-        return result
 
 
-def load_cache(name: str) -> dict:
-    with _LOCK:
-        return _read(data_dir() / f"{name}_cache.json", {})
+def _seed(handle: str) -> dict:
+    """Demo handles start with two weeks of history so the pages aren't empty on stage."""
+    seed_file = DATA / "demo_growth.json"
+    if seed_file.exists():
+        seeds = json.loads(seed_file.read_text())
+        if handle in seeds:
+            data = {**_empty(), **seeds[handle]}
+            # seed timestamps are "days ago", turn them into real times relative to now
+            now = time.time()
+            for key in ("notes", "genome", "quiz_log"):
+                for row in data[key]:
+                    if "days_ago" in row:
+                        row["created_at"] = now - row.pop("days_ago") * 86400
+            for item in data["revision"].values():
+                if "due_in_days" in item:
+                    item["due"] = now + item.pop("due_in_days") * 86400
+            save(handle, data)
+            return data
+    return _empty()
 
 
-def save_cache(name: str, obj: dict) -> None:
-    with _LOCK:
-        _write(data_dir() / f"{name}_cache.json", obj)
+def new_id(prefix: str) -> str:
+    return f"{prefix}_{uuid.uuid4().hex[:8]}"

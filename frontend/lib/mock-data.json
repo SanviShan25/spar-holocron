@@ -1,0 +1,1077 @@
+{
+ "problems": [
+  {
+   "id": "coins",
+   "title": "Exact Change at the Canteen",
+   "rating": 1400,
+   "micro_skills": [
+    "sk_greedy_counterexample",
+    "sk_dp_knapsack"
+   ]
+  },
+  {
+   "id": "ksum",
+   "title": "Ledger Stretches",
+   "rating": 1500,
+   "micro_skills": [
+    "sk_prefix_hashmap",
+    "sk_overflow_int64",
+    "sk_two_pointers_monotonic"
+   ]
+  },
+  {
+   "id": "pairgap",
+   "title": "Quiet Neighbours",
+   "rating": 900,
+   "micro_skills": [
+    "sk_sorting_adjacent",
+    "sk_edge_small_n"
+   ]
+  },
+  {
+   "id": "stamps",
+   "title": "Lonely Stamps",
+   "rating": 1200,
+   "micro_skills": [
+    "sk_multitest_reset",
+    "sk_edge_small_n"
+   ]
+  },
+  {
+   "id": "sum2",
+   "title": "Sum of Two... Thousand",
+   "rating": 800,
+   "micro_skills": [
+    "sk_overflow_int64"
+   ]
+  }
+ ],
+ "problem": {
+  "coins": {
+   "id": "coins",
+   "title": "Exact Change at the Canteen",
+   "rating": 1400,
+   "micro_skills": [
+    "sk_greedy_counterexample",
+    "sk_dp_knapsack"
+   ],
+   "statement": "# Exact Change at the Canteen\n\nThe canteen till has an unlimited supply of coins of $m$ different values $d_1, \\dots, d_m$ (the\nvalues are made up by the canteen owner and are not necessarily a \"nice\" currency).\n\nPay exactly $S$ using as few coins as possible. If it cannot be done, print $-1$.\n\n## Input\nThe first line contains $m$ and $S$. The second line contains $d_1, \\dots, d_m$.\n\n## Output\nThe minimum number of coins, or $-1$.\n\n## Constraints\n- $1 \\le m \\le 100$\n- $1 \\le S \\le 10^5$\n- $1 \\le d_i \\le 10^5$ (values may repeat)\n\n## Examples\nInput\n```\n3 6\n1 3 4\n```\nOutput\n```\n2\n```\n\nInput\n```\n2 7\n2 4\n```\nOutput\n```\n-1\n```\n"
+  },
+  "ksum": {
+   "id": "ksum",
+   "title": "Ledger Stretches",
+   "rating": 1500,
+   "micro_skills": [
+    "sk_prefix_hashmap",
+    "sk_overflow_int64",
+    "sk_two_pointers_monotonic"
+   ],
+   "statement": "# Ledger Stretches\n\nA shop keeps a ledger of $n$ daily balances changes $a_1, \\dots, a_n$. Deposits are positive,\nrefunds are negative. The auditor wants to know how many *stretches* of consecutive days add up to\nexactly $k$.\n\nCount the pairs $(l, r)$ with $1 \\le l \\le r \\le n$ such that $a_l + a_{l+1} + \\dots + a_r = k$.\n\n## Input\nThe first line contains $n$ and $k$. The second line contains $a_1, \\dots, a_n$.\n\n## Output\nOne integer: the number of stretches with sum exactly $k$.\n\n## Constraints\n- $1 \\le n \\le 2 \\cdot 10^5$\n- $-10^9 \\le a_i \\le 10^9$\n- $-10^{14} \\le k \\le 10^{14}$\n\n## Examples\nInput\n```\n5 3\n1 2 0 3 -3\n```\nOutput\n```\n5\n```\n\nThe five stretches are $[1,2]$, $[1,3]$, $[1,5]$, $[3,4]$ and $[4,4]$.\n"
+  },
+  "pairgap": {
+   "id": "pairgap",
+   "title": "Quiet Neighbours",
+   "rating": 900,
+   "micro_skills": [
+    "sk_sorting_adjacent",
+    "sk_edge_small_n"
+   ],
+   "statement": "# Quiet Neighbours\n\nThe houses on Lantern Street have house numbers $a_1, a_2, \\dots, a_n$ (they are not in order, and\nsome numbers can repeat or be negative, the street is old). Two houses are *quiet neighbours* if the\ndifference of their numbers is as small as possible.\n\nPrint the smallest value of $|a_i - a_j|$ over all pairs $i < j$. If there is no pair at all, print $-1$.\n\n## Input\nThe first line contains $n$. The second line contains $a_1, \\dots, a_n$.\n\n## Output\nOne integer: the smallest difference, or $-1$ if $n = 1$.\n\n## Constraints\n- $1 \\le n \\le 2 \\cdot 10^5$\n- $-10^9 \\le a_i \\le 10^9$\n\n## Examples\nInput\n```\n5\n10 3 17 5 11\n```\nOutput\n```\n1\n```\n\nInput\n```\n1\n42\n```\nOutput\n```\n-1\n```\n"
+  },
+  "stamps": {
+   "id": "stamps",
+   "title": "Lonely Stamps",
+   "rating": 1200,
+   "micro_skills": [
+    "sk_multitest_reset",
+    "sk_edge_small_n"
+   ],
+   "statement": "# Lonely Stamps\n\nMeera sorts stamps for the college philately club. Every stamp has a colour code $c_i$. A stamp is\n*lonely* if no other stamp in the same box has its colour.\n\nYou get $t$ boxes. For each box print how many lonely stamps it contains.\n\n## Input\nThe first line contains $t$. Each box is described by two lines: $n$, then $c_1, \\dots, c_n$.\n\n## Output\nFor each box print one integer on its own line.\n\n## Constraints\n- $1 \\le t \\le 10^4$\n- $1 \\le n \\le 2 \\cdot 10^5$\n- $1 \\le c_i \\le 10^6$\n- the sum of $n$ over all boxes does not exceed $2 \\cdot 10^5$\n\n## Examples\nInput\n```\n2\n5\n3 1 3 2 7\n3\n4 4 4\n```\nOutput\n```\n3\n0\n```\n"
+  },
+  "sum2": {
+   "id": "sum2",
+   "title": "Sum of Two... Thousand",
+   "rating": 800,
+   "micro_skills": [
+    "sk_overflow_int64"
+   ],
+   "statement": "# Sum of Two... Thousand\n\nYou are given $n$ integers. Print their sum.\n\n## Input\nThe first line contains $n$. The second line contains $a_1, a_2, \\dots, a_n$.\n\n## Output\nPrint one integer: $a_1 + a_2 + \\dots + a_n$.\n\n## Constraints\n- $1 \\le n \\le 2 \\cdot 10^5$\n- $-10^9 \\le a_i \\le 10^9$\n\n## Examples\nInput\n```\n3\n1 2 3\n```\nOutput\n```\n6\n```\n"
+  }
+ },
+ "attempts": {
+  "coins": [
+   {
+    "name": "wrong_greedy",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int m, S;\n    cin >> m >> S;\n    vector<int> d(m);\n    for (int i = 0; i < m; i++) cin >> d[i];\n    sort(d.rbegin(), d.rend());\n    int coins = 0;\n    for (int i = 0; i < m; i++) {\n        coins += S / d[i];\n        S %= d[i];\n    }\n    if (S != 0) cout << -1 << endl;\n    else cout << coins << endl;\n}\n"
+   }
+  ],
+  "ksum": [
+   {
+    "name": "buggy_overflow",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, k;\n    cin >> n >> k;\n    map<int, int> cnt;\n    cnt[0] = 1;\n    int pre = 0;\n    long long ans = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        pre += x;\n        if (cnt.count(pre - k)) ans += cnt[pre - k];\n        cnt[pre]++;\n    }\n    cout << ans << \"\\n\";\n}\n"
+   },
+   {
+    "name": "wrong_two_pointers",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    long long k;\n    cin >> n >> k;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    long long ans = 0, sum = 0;\n    int l = 0;\n    for (int r = 0; r < n; r++) {\n        sum += a[r];\n        while (l < r && sum > k) {\n            sum -= a[l];\n            l++;\n        }\n        if (sum == k) {\n            ans++;\n            int j = l;\n            long long t = sum;\n            while (j < r && t - a[j] == k) {\n                t -= a[j];\n                j++;\n                ans++;\n            }\n        }\n    }\n    cout << ans << \"\\n\";\n}\n"
+   }
+  ],
+  "pairgap": [
+   {
+    "name": "buggy_n1",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    sort(a.begin(), a.end());\n    long long best = 2e18;\n    for (int i = 1; i < n; i++) {\n        best = min(best, a[i] - a[i - 1]);\n    }\n    cout << best << \"\\n\";\n}\n"
+   },
+   {
+    "name": "wrong_no_sort",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    if (n == 1) {\n        cout << -1 << \"\\n\";\n        return 0;\n    }\n    long long best = LLONG_MAX;\n    for (int i = 0; i + 1 < n; i++) {\n        best = min(best, llabs(a[i + 1] - a[i]));\n    }\n    cout << best << \"\\n\";\n}\n"
+   }
+  ],
+  "stamps": [
+   {
+    "name": "buggy_quadratic",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> c(n);\n        for (auto &x : c) cin >> x;\n        int lonely = 0;\n        for (int i = 0; i < n; i++) {\n            if (count(c.begin(), c.end(), c[i]) == 1) lonely++;\n        }\n        cout << lonely << \"\\n\";\n    }\n}\n"
+   },
+   {
+    "name": "buggy_reset",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint cnt[1000001];\n\nint main() {\n    int t;\n    scanf(\"%d\", &t);\n    while (t--) {\n        int n;\n        scanf(\"%d\", &n);\n        vector<int> c(n);\n        for (int i = 0; i < n; i++) {\n            scanf(\"%d\", &c[i]);\n            cnt[c[i]]++;\n        }\n        int lonely = 0;\n        for (int i = 0; i < n; i++)\n            if (cnt[c[i]] == 1) lonely++;\n        printf(\"%d\\n\", lonely);\n    }\n}\n"
+   }
+  ],
+  "sum2": [
+   {
+    "name": "buggy_overflow",
+    "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int s = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        s += x;\n    }\n    cout << s << \"\\n\";\n}\n"
+   }
+  ]
+ },
+ "twin": {
+  "handle": "spar_demo",
+  "skills": {
+   "sk_greedy_counterexample": 1155,
+   "sk_dp_knapsack": 1190,
+   "sk_prefix_hashmap": 1201,
+   "sk_prefix_sums": 1205,
+   "sk_multitest_reset": 1209,
+   "sk_overflow_int64": 1224,
+   "sk_combinatorics": 1242,
+   "sk_dp_1d": 1245,
+   "sk_bitmasks": 1247,
+   "sk_binary_search_answer": 1251,
+   "sk_graph_bfs": 1259,
+   "sk_dsu": 1259,
+   "sk_edge_small_n": 1280,
+   "sk_sorting_adjacent": 1287,
+   "sk_number_theory": 1287,
+   "sk_greedy_exchange": 1299,
+   "sk_two_pointers_monotonic": 1303,
+   "sk_simulation": 1307
+  },
+  "weakest": [
+   "sk_greedy_counterexample",
+   "sk_dp_knapsack",
+   "sk_prefix_hashmap"
+  ],
+  "recommended": [
+   {
+    "problem_id": "525A",
+    "name": "Vitaliy and Pie",
+    "rating": 1100,
+    "p_solve": 0.674,
+    "micro_skills": [
+     "sk_prefix_hashmap",
+     "sk_greedy_exchange"
+    ]
+   },
+   {
+    "problem_id": "368B",
+    "name": "Sereja and Suffixes",
+    "rating": 1100,
+    "p_solve": 0.66,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_prefix_sums"
+    ]
+   },
+   {
+    "problem_id": "522B",
+    "name": "Photo to Remember",
+    "rating": 1100,
+    "p_solve": 0.66,
+    "micro_skills": [
+     "sk_dp_1d",
+     "sk_prefix_sums"
+    ]
+   },
+   {
+    "problem_id": "1006B",
+    "name": "Polycarp's Practice",
+    "rating": 1200,
+    "p_solve": 0.626,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ]
+   },
+   {
+    "problem_id": "1185C1",
+    "name": "Exam in BerSU (easy version)",
+    "rating": 1200,
+    "p_solve": 0.626,
+    "micro_skills": [
+     "sk_greedy_exchange",
+     "sk_sorting_adjacent"
+    ]
+   },
+   {
+    "problem_id": "1149A",
+    "name": "Prefix Sum Primes",
+    "rating": 1200,
+    "p_solve": 0.626,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_greedy_exchange"
+    ]
+   },
+   {
+    "problem_id": "1277B",
+    "name": "Make Them Odd",
+    "rating": 1200,
+    "p_solve": 0.626,
+    "micro_skills": [
+     "sk_number_theory",
+     "sk_greedy_exchange"
+    ]
+   },
+   {
+    "problem_id": "1133C",
+    "name": "Balanced Team",
+    "rating": 1200,
+    "p_solve": 0.628,
+    "micro_skills": [
+     "sk_two_pointers_monotonic",
+     "sk_sorting_adjacent"
+    ]
+   }
+  ],
+  "skill_names": {
+   "sk_overflow_int64": "Overflow awareness",
+   "sk_edge_small_n": "Tiny-n edge cases",
+   "sk_multitest_reset": "Multi-test hygiene",
+   "sk_simulation": "Careful simulation",
+   "sk_prefix_sums": "Prefix sums",
+   "sk_prefix_hashmap": "Prefix sum + counting",
+   "sk_two_pointers_monotonic": "Two pointers",
+   "sk_sorting_adjacent": "Sort, then look at neighbours",
+   "sk_greedy_exchange": "Exchange-argument greedy",
+   "sk_greedy_counterexample": "Breaking a greedy",
+   "sk_binary_search_answer": "Binary search on the answer",
+   "sk_bitmasks": "Bit tricks",
+   "sk_dp_1d": "1D DP",
+   "sk_dp_knapsack": "Knapsack-style DP",
+   "sk_graph_bfs": "BFS / shortest steps",
+   "sk_dsu": "Union-find",
+   "sk_number_theory": "Number theory",
+   "sk_combinatorics": "Counting"
+  },
+  "evidence": {
+   "sk_edge_small_n": 19,
+   "sk_simulation": 53,
+   "sk_combinatorics": 10,
+   "sk_dp_1d": 20,
+   "sk_two_pointers_monotonic": 16,
+   "sk_prefix_sums": 12,
+   "sk_number_theory": 38,
+   "sk_overflow_int64": 18,
+   "sk_greedy_exchange": 43,
+   "sk_binary_search_answer": 18,
+   "sk_bitmasks": 11,
+   "sk_sorting_adjacent": 11,
+   "sk_greedy_counterexample": 4,
+   "sk_multitest_reset": 6,
+   "sk_graph_bfs": 15,
+   "sk_dsu": 5,
+   "sk_dp_knapsack": 3,
+   "sk_prefix_hashmap": 4
+  },
+  "attempted": 180,
+  "solved": 93,
+  "source": "seeded"
+ },
+ "skills": [
+  {
+   "id": "sk_overflow_int64",
+   "name": "Overflow awareness",
+   "description": "noticing when sums/products leave 32-bit range and using 64-bit",
+   "group": "Implementation basics"
+  },
+  {
+   "id": "sk_edge_small_n",
+   "name": "Tiny-n edge cases",
+   "description": "handling n = 1, n = 2, empty ranges and other degenerate inputs",
+   "group": "Implementation basics"
+  },
+  {
+   "id": "sk_multitest_reset",
+   "name": "Multi-test hygiene",
+   "description": "resetting global state between test cases without paying O(MAX) per test",
+   "group": "Implementation basics"
+  },
+  {
+   "id": "sk_simulation",
+   "name": "Careful simulation",
+   "description": "turning a long statement into exact step-by-step code",
+   "group": "Implementation basics"
+  },
+  {
+   "id": "sk_prefix_sums",
+   "name": "Prefix sums",
+   "description": "answering range-sum style questions with prefix arrays",
+   "group": "Arrays & ranges"
+  },
+  {
+   "id": "sk_prefix_hashmap",
+   "name": "Prefix sum + counting",
+   "description": "counting subarrays with a property by storing prefix values in a map",
+   "group": "Arrays & ranges"
+  },
+  {
+   "id": "sk_two_pointers_monotonic",
+   "name": "Two pointers",
+   "description": "moving two indices when the condition is monotonic in window size",
+   "group": "Arrays & ranges"
+  },
+  {
+   "id": "sk_sorting_adjacent",
+   "name": "Sort, then look at neighbours",
+   "description": "realising the optimum only involves adjacent elements after sorting",
+   "group": "Arrays & ranges"
+  },
+  {
+   "id": "sk_greedy_exchange",
+   "name": "Exchange-argument greedy",
+   "description": "proving (or disproving) a greedy choice by swapping two elements",
+   "group": "Greedy & proofs"
+  },
+  {
+   "id": "sk_greedy_counterexample",
+   "name": "Breaking a greedy",
+   "description": "finding a small input where the obvious greedy is wrong and switching to DP",
+   "group": "Greedy & proofs"
+  },
+  {
+   "id": "sk_binary_search_answer",
+   "name": "Binary search on the answer",
+   "description": "binary searching over the answer with a monotone check function",
+   "group": "Searching"
+  },
+  {
+   "id": "sk_bitmasks",
+   "name": "Bit tricks",
+   "description": "reasoning per bit, xor properties, subset masks",
+   "group": "Searching"
+  },
+  {
+   "id": "sk_dp_1d",
+   "name": "1D DP",
+   "description": "linear DP over a prefix with a small state",
+   "group": "Dynamic programming"
+  },
+  {
+   "id": "sk_dp_knapsack",
+   "name": "Knapsack-style DP",
+   "description": "DP over (item, capacity) and its unbounded / coin-change variants",
+   "group": "Dynamic programming"
+  },
+  {
+   "id": "sk_graph_bfs",
+   "name": "BFS / shortest steps",
+   "description": "modelling states as a graph and running BFS",
+   "group": "Graphs & math"
+  },
+  {
+   "id": "sk_dsu",
+   "name": "Union-find",
+   "description": "merging components and answering connectivity",
+   "group": "Graphs & math"
+  },
+  {
+   "id": "sk_number_theory",
+   "name": "Number theory",
+   "description": "gcd, divisors, modular arithmetic",
+   "group": "Graphs & math"
+  },
+  {
+   "id": "sk_combinatorics",
+   "name": "Counting",
+   "description": "counting pairs/arrangements without enumerating them",
+   "group": "Graphs & math"
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "note_seed03",
+   "problem_id": "1398C",
+   "problem_title": "Good Subarrays",
+   "draft": false,
+   "title": "Subtract 1 from everything first",
+   "key_observation": "sum(l..r) = r - l + 1 becomes sum of (a_i - 1) = 0, i.e. equal prefix sums.",
+   "mistake_fixed": "Forgot to clear the map between test cases; the second test counted pairs from the first.",
+   "complexity": "O(n log n) per test",
+   "skills": [
+    "sk_prefix_hashmap",
+    "sk_multitest_reset"
+   ],
+   "revise_question": "Why does subtracting 1 from every element turn this into 'count equal prefix sums'?",
+   "created_at": 1796803259.6307101
+  },
+  {
+   "note_id": "note_seed02",
+   "problem_id": "279B",
+   "problem_title": "Books",
+   "draft": false,
+   "title": "Window grows right, shrinks left",
+   "key_observation": "All times are positive, so if a window is too long, every longer window starting at the same l is too. Two pointers.",
+   "mistake_fixed": "",
+   "complexity": "O(n) time",
+   "skills": [
+    "sk_two_pointers_monotonic"
+   ],
+   "revise_question": "Which property of the array makes two pointers valid here, and what breaks if it's missing?",
+   "created_at": 1796371259.6307101
+  },
+  {
+   "note_id": "note_seed01",
+   "problem_id": "1520D",
+   "problem_title": "Same Differences",
+   "draft": false,
+   "title": "a_j - a_i = j - i means a_i - i is equal",
+   "key_observation": "Rewrite the condition so each side depends on one index: a_i - i = a_j - j. Then it's just counting equal values.",
+   "mistake_fixed": "Counted pairs in an int; with n = 2e5 the pair count is ~2e10.",
+   "complexity": "O(n log n) time, O(n) memory",
+   "skills": [
+    "sk_prefix_hashmap",
+    "sk_overflow_int64"
+   ],
+   "revise_question": "What transformation turns 'pairs with a_j - a_i = j - i' into a counting problem?",
+   "created_at": 1796025659.6307101
+  }
+ ],
+ "genome": {
+  "categories": {
+   "boundary": 2,
+   "overflow": 5,
+   "reset_multitest": 3,
+   "off_by_one": 0,
+   "wrong_greedy": 1,
+   "complexity": 0,
+   "uninitialized": 0,
+   "io_format": 1,
+   "other": 0
+  },
+  "labels": {
+   "boundary": "Boundary cases",
+   "overflow": "Integer overflow",
+   "reset_multitest": "State leaking between tests",
+   "off_by_one": "Off by one",
+   "wrong_greedy": "Unproven greedy",
+   "complexity": "Too slow",
+   "uninitialized": "Uninitialised values",
+   "io_format": "I/O and format",
+   "other": "Other"
+  },
+  "recent": [
+   {
+    "problem_id": "1374D",
+    "category": "overflow",
+    "description": "k * cnt computed in int.",
+    "line": 16,
+    "created_at": 1796976059.6307101
+   },
+   {
+    "problem_id": "1547E",
+    "category": "reset_multitest",
+    "description": "Global dp array not reset; only the first test was right.",
+    "line": 14,
+    "created_at": 1796889659.6307101
+   },
+   {
+    "problem_id": "1490E",
+    "category": "boundary",
+    "description": "Assumed at least two players.",
+    "line": 5,
+    "created_at": 1796716859.6307101
+   },
+   {
+    "problem_id": "1201C",
+    "category": "overflow",
+    "description": "Binary search upper bound 2e9 stored in int.",
+    "line": 9,
+    "created_at": 1796630459.6307101
+   },
+   {
+    "problem_id": "1472D",
+    "category": "io_format",
+    "description": "Printed 'alice' instead of 'Alice'.",
+    "line": 22,
+    "created_at": 1796457659.6307101
+   },
+   {
+    "problem_id": "1366A",
+    "category": "wrong_greedy",
+    "description": "Always used the bigger pile first; fails on (4, 1).",
+    "line": 7,
+    "created_at": 1796371259.6307101
+   },
+   {
+    "problem_id": "1475C",
+    "category": "overflow",
+    "description": "n*(n-1)/2 computed in int before dividing.",
+    "line": 18,
+    "created_at": 1796284859.6307101
+   },
+   {
+    "problem_id": "1426D",
+    "category": "reset_multitest",
+    "description": "set of seen prefix sums carried over to the next test.",
+    "line": 11,
+    "created_at": 1796198459.6307101
+   }
+  ],
+  "top_warning": "Integer overflow is your most common bug (5 of 12). SPAR will flag it in new code before you submit."
+ },
+ "quiz": {
+  "questions": [
+   {
+    "id": "bank_01",
+    "category": "overflow",
+    "type": "spot_bug",
+    "code": "int n; cin >> n;\nint total = 0;\nfor (int i = 0; i < n; i++) {\n    int x; cin >> x;\n    total += x;\n}\ncout << total;",
+    "question": "n <= 2*10^5, 0 <= x <= 10^9. Which input breaks this?",
+    "options": [
+     "3 numbers, each 10^9",
+     "n = 1, x = 0",
+     "n = 2*10^5, every x = 0",
+     "Any input where x is negative"
+    ],
+    "answer_index": 0,
+    "explanation": "Three values of 10^9 already sum to 3*10^9, past INT_MAX (about 2.147*10^9)."
+   },
+   {
+    "id": "bank_13",
+    "category": "complexity",
+    "type": "spot_bug",
+    "code": "for (int i = 0; i < n; i++)\n    if (count(a.begin(), a.end(), a[i]) == 1) ans++;",
+    "question": "What is the complexity?",
+    "options": [
+     "O(n)",
+     "O(n log n)",
+     "O(n^2)",
+     "O(1)"
+    ],
+    "answer_index": 2,
+    "explanation": "count() is itself a full scan, so it's a hidden nested loop."
+   },
+   {
+    "id": "bank_06",
+    "category": "boundary",
+    "type": "spot_bug",
+    "code": "sort(a.begin(), a.end());\nint best = a[1] - a[0];\nfor (int i = 2; i < n; i++)\n    best = min(best, a[i] - a[i-1]);",
+    "question": "Which n is not handled?",
+    "options": [
+     "n = 1",
+     "n = 2",
+     "n = 3",
+     "Even n"
+    ],
+    "answer_index": 0,
+    "explanation": "With one element a[1] is out of bounds."
+   },
+   {
+    "id": "bank_07",
+    "category": "boundary",
+    "type": "concept",
+    "code": "",
+    "question": "Your loop is `for (int i = 0; i < n - 1; i++)` with n stored in a size_t. What happens for n = 0?",
+    "options": [
+     "Loops 0 times",
+     "n - 1 wraps around to a huge number",
+     "Compile error",
+     "Loops once"
+    ],
+    "answer_index": 1,
+    "explanation": "Unsigned 0 - 1 wraps to 2^64 - 1."
+   },
+   {
+    "id": "bank_04",
+    "category": "reset_multitest",
+    "type": "spot_bug",
+    "code": "int cnt[100001];\nint main() {\n  int t; cin >> t;\n  while (t--) {\n    int n; cin >> n;\n    for (int i = 0; i < n; i++) { int x; cin >> x; cnt[x]++; }\n    // ... use cnt ...\n  }\n}",
+    "question": "What goes wrong from the second test onwards?",
+    "options": [
+     "cnt still holds counts from earlier tests",
+     "cnt is too small",
+     "t is read wrongly",
+     "Nothing, globals start at 0"
+    ],
+    "answer_index": 0,
+    "explanation": "Globals are zero only once, at program start. Each test adds on top of the previous ones."
+   }
+  ],
+  "source": "bank"
+ },
+ "today": {
+  "items": [
+   {
+    "item_id": "rev_bank_01",
+    "type": "quiz",
+    "ref_id": "bank_01",
+    "title": "n <= 2*10^5, 0 <= x <= 10^9. Which input breaks this?",
+    "question": {
+     "id": "bank_01",
+     "category": "overflow",
+     "type": "spot_bug",
+     "code": "int n; cin >> n;\nint total = 0;\nfor (int i = 0; i < n; i++) {\n    int x; cin >> x;\n    total += x;\n}\ncout << total;",
+     "question": "n <= 2*10^5, 0 <= x <= 10^9. Which input breaks this?",
+     "options": [
+      "3 numbers, each 10^9",
+      "n = 1, x = 0",
+      "n = 2*10^5, every x = 0",
+      "Any input where x is negative"
+     ],
+     "answer_index": 0,
+     "explanation": "Three values of 10^9 already sum to 3*10^9, past INT_MAX (about 2.147*10^9)."
+    }
+   },
+   {
+    "item_id": "rev_note_seed01",
+    "type": "note",
+    "ref_id": "note_seed01",
+    "title": "a_j - a_i = j - i means a_i - i is equal",
+    "prompt": "What transformation turns 'pairs with a_j - a_i = j - i' into a counting problem?",
+    "answer": "Rewrite the condition so each side depends on one index: a_i - i = a_j - j. Then it's just counting equal values."
+   },
+   {
+    "item_id": "rev_resolve_1547E",
+    "type": "resolve",
+    "ref_id": "1547E",
+    "title": "Re-solve: Air Conditioners",
+    "prompt": "Solve it again from scratch, without looking at your old code."
+   },
+   {
+    "item_id": "rev_note_seed03",
+    "type": "note",
+    "ref_id": "note_seed03",
+    "title": "Subtract 1 from everything first",
+    "prompt": "Why does subtracting 1 from every element turn this into 'count equal prefix sums'?",
+    "answer": "sum(l..r) = r - l + 1 becomes sum of (a_i - 1) = 0, i.e. equal prefix sums."
+   },
+   {
+    "item_id": "rev_bank_03",
+    "type": "quiz",
+    "ref_id": "bank_03",
+    "title": "What does ans hold?",
+    "question": {
+     "id": "bank_03",
+     "category": "overflow",
+     "type": "spot_bug",
+     "code": "long long ans = 0;\nint a = 100000, b = 100000;\nans = a * b;",
+     "question": "What does ans hold?",
+     "options": [
+      "10^10",
+      "Garbage from an int overflow",
+      "0",
+      "Compile error"
+     ],
+     "answer_index": 1,
+     "explanation": "a * b is computed in int before being stored, so it overflows first."
+    }
+   }
+  ],
+  "due_count": 5,
+  "next_due": 1797408059.6307101
+ },
+ "weekly": {
+  "summary": "4 bugs logged this week (vs 7 the week before), 1 note written, quiz accuracy 60%.",
+  "improved": [
+   "State leaking between tests: 2 last week, 1 this week",
+   "Unproven greedy: 1 last week, 0 this week",
+   "I/O and format: 1 last week, 0 this week"
+  ],
+  "still_weak": [
+   "Integer overflow: 2 this week",
+   "Boundary cases: 1 this week",
+   "State leaking between tests: 1 this week"
+  ],
+  "plan": [
+   "Run the Mutator on Breaking a greedy: two fresh variants, no hints.",
+   "Before every submit, read the personal lint warnings; integer overflow is still your top bug.",
+   "Clear 6 revision cards this week, 10 minutes a day is enough."
+  ],
+  "stats": {
+   "bugs_this_week": 4,
+   "bugs_last_week": 7,
+   "notes_this_week": 1,
+   "quiz_accuracy": 60
+  }
+ },
+ "company": {
+  "org": "KIIT Competitive Programming Club",
+  "cohort_size": 142,
+  "period": "Oct to Dec 2026",
+  "note": "Seeded, anonymised aggregate for the demo. No individual data.",
+  "categories": [
+   "boundary",
+   "overflow",
+   "reset_multitest",
+   "off_by_one",
+   "wrong_greedy",
+   "complexity",
+   "uninitialized",
+   "io_format",
+   "other"
+  ],
+  "skills": [
+   "sk_overflow_int64",
+   "sk_edge_small_n",
+   "sk_multitest_reset",
+   "sk_prefix_sums",
+   "sk_two_pointers_monotonic",
+   "sk_greedy_counterexample",
+   "sk_binary_search_answer",
+   "sk_dp_1d",
+   "sk_dp_knapsack",
+   "sk_graph_bfs"
+  ],
+  "heatmap": {
+   "boundary": {
+    "sk_overflow_int64": 3,
+    "sk_edge_small_n": 38,
+    "sk_multitest_reset": 6,
+    "sk_prefix_sums": 2,
+    "sk_two_pointers_monotonic": 2,
+    "sk_greedy_counterexample": 2,
+    "sk_binary_search_answer": 5,
+    "sk_dp_1d": 2,
+    "sk_dp_knapsack": 7,
+    "sk_graph_bfs": 15
+   },
+   "overflow": {
+    "sk_overflow_int64": 25,
+    "sk_edge_small_n": 1,
+    "sk_multitest_reset": 6,
+    "sk_prefix_sums": 22,
+    "sk_two_pointers_monotonic": 6,
+    "sk_greedy_counterexample": 4,
+    "sk_binary_search_answer": 6,
+    "sk_dp_1d": 3,
+    "sk_dp_knapsack": 21,
+    "sk_graph_bfs": 9
+   },
+   "reset_multitest": {
+    "sk_overflow_int64": 4,
+    "sk_edge_small_n": 2,
+    "sk_multitest_reset": 40,
+    "sk_prefix_sums": 4,
+    "sk_two_pointers_monotonic": 2,
+    "sk_greedy_counterexample": 4,
+    "sk_binary_search_answer": 4,
+    "sk_dp_1d": 5,
+    "sk_dp_knapsack": 6,
+    "sk_graph_bfs": 2
+   },
+   "off_by_one": {
+    "sk_overflow_int64": 2,
+    "sk_edge_small_n": 2,
+    "sk_multitest_reset": 1,
+    "sk_prefix_sums": 28,
+    "sk_two_pointers_monotonic": 3,
+    "sk_greedy_counterexample": 1,
+    "sk_binary_search_answer": 39,
+    "sk_dp_1d": 2,
+    "sk_dp_knapsack": 6,
+    "sk_graph_bfs": 0
+   },
+   "wrong_greedy": {
+    "sk_overflow_int64": 3,
+    "sk_edge_small_n": 0,
+    "sk_multitest_reset": 3,
+    "sk_prefix_sums": 5,
+    "sk_two_pointers_monotonic": 2,
+    "sk_greedy_counterexample": 53,
+    "sk_binary_search_answer": 3,
+    "sk_dp_1d": 6,
+    "sk_dp_knapsack": 6,
+    "sk_graph_bfs": 0
+   },
+   "complexity": {
+    "sk_overflow_int64": 0,
+    "sk_edge_small_n": 0,
+    "sk_multitest_reset": 2,
+    "sk_prefix_sums": 0,
+    "sk_two_pointers_monotonic": 22,
+    "sk_greedy_counterexample": 4,
+    "sk_binary_search_answer": 0,
+    "sk_dp_1d": 8,
+    "sk_dp_knapsack": 4,
+    "sk_graph_bfs": 2
+   },
+   "uninitialized": {
+    "sk_overflow_int64": 2,
+    "sk_edge_small_n": 0,
+    "sk_multitest_reset": 3,
+    "sk_prefix_sums": 2,
+    "sk_two_pointers_monotonic": 1,
+    "sk_greedy_counterexample": 3,
+    "sk_binary_search_answer": 2,
+    "sk_dp_1d": 2,
+    "sk_dp_knapsack": 0,
+    "sk_graph_bfs": 2
+   },
+   "io_format": {
+    "sk_overflow_int64": 1,
+    "sk_edge_small_n": 0,
+    "sk_multitest_reset": 2,
+    "sk_prefix_sums": 2,
+    "sk_two_pointers_monotonic": 0,
+    "sk_greedy_counterexample": 2,
+    "sk_binary_search_answer": 0,
+    "sk_dp_1d": 2,
+    "sk_dp_knapsack": 2,
+    "sk_graph_bfs": 2
+   },
+   "other": {
+    "sk_overflow_int64": 0,
+    "sk_edge_small_n": 1,
+    "sk_multitest_reset": 1,
+    "sk_prefix_sums": 1,
+    "sk_two_pointers_monotonic": 1,
+    "sk_greedy_counterexample": 1,
+    "sk_binary_search_answer": 0,
+    "sk_dp_1d": 0,
+    "sk_dp_knapsack": 1,
+    "sk_graph_bfs": 1
+   }
+  },
+  "weekly": [
+   {
+    "week": "W1",
+    "boundary": 13,
+    "overflow": 18,
+    "reset_multitest": 13,
+    "off_by_one": 14,
+    "wrong_greedy": 13,
+    "complexity": 10,
+    "uninitialized": 1,
+    "io_format": 1,
+    "other": 1
+   },
+   {
+    "week": "W2",
+    "boundary": 13,
+    "overflow": 16,
+    "reset_multitest": 12,
+    "off_by_one": 11,
+    "wrong_greedy": 8,
+    "complexity": 4,
+    "uninitialized": 5,
+    "io_format": 5,
+    "other": 3
+   },
+   {
+    "week": "W3",
+    "boundary": 7,
+    "overflow": 13,
+    "reset_multitest": 11,
+    "off_by_one": 13,
+    "wrong_greedy": 13,
+    "complexity": 2,
+    "uninitialized": 5,
+    "io_format": 0,
+    "other": 0
+   },
+   {
+    "week": "W4",
+    "boundary": 15,
+    "overflow": 16,
+    "reset_multitest": 8,
+    "off_by_one": 14,
+    "wrong_greedy": 8,
+    "complexity": 7,
+    "uninitialized": 0,
+    "io_format": 0,
+    "other": 4
+   },
+   {
+    "week": "W5",
+    "boundary": 11,
+    "overflow": 16,
+    "reset_multitest": 7,
+    "off_by_one": 11,
+    "wrong_greedy": 10,
+    "complexity": 7,
+    "uninitialized": 6,
+    "io_format": 3,
+    "other": 3
+   },
+   {
+    "week": "W6",
+    "boundary": 6,
+    "overflow": 11,
+    "reset_multitest": 12,
+    "off_by_one": 10,
+    "wrong_greedy": 11,
+    "complexity": 1,
+    "uninitialized": 5,
+    "io_format": 0,
+    "other": 0
+   },
+   {
+    "week": "W7",
+    "boundary": 10,
+    "overflow": 14,
+    "reset_multitest": 4,
+    "off_by_one": 7,
+    "wrong_greedy": 6,
+    "complexity": 0,
+    "uninitialized": 1,
+    "io_format": 2,
+    "other": 1
+   },
+   {
+    "week": "W8",
+    "boundary": 13,
+    "overflow": 12,
+    "reset_multitest": 7,
+    "off_by_one": 9,
+    "wrong_greedy": 5,
+    "complexity": 1,
+    "uninitialized": 0,
+    "io_format": 1,
+    "other": 3
+   }
+  ],
+  "top_insights": [
+   "Overflow on prefix sums is the single most common wrong answer in the cohort, mostly in 1200-1500 problems.",
+   "Multi-test reset bugs spike in Div. 3 rounds, where t can reach 10^4.",
+   "Greedy-without-proof failures drop sharply after students do two Mutator variants on the skill."
+  ]
+ },
+ "precheck": {
+  "warnings": [
+   {
+    "category": "overflow",
+    "message": "`pre` is an int that keeps growing. What is the largest value it can reach? (You've been caught by integer overflow 5 times.)",
+    "line": 11,
+    "history": 5
+   }
+  ]
+ },
+ "run": {
+  "stdout": "5\n",
+  "time_ms": 4,
+  "verdict": "OK"
+ },
+ "redteam": {
+  "assumptions": [
+   {
+    "id": "a1",
+    "description": "Assumes the running prefix sum stays inside a 32-bit int.",
+    "line": 11,
+    "category": "overflow",
+    "confirmed": true
+   },
+   {
+    "id": "a2",
+    "description": "Assumes k itself fits in an int, but |k| can be 10^14.",
+    "line": 7,
+    "category": "overflow",
+    "confirmed": false
+   },
+   {
+    "id": "a3",
+    "description": "Assumes a stretch can't start at day 1 unless prefix 0 is counted.",
+    "line": 9,
+    "category": "boundary",
+    "confirmed": false
+   }
+  ],
+  "tests": [
+   {
+    "assumption_id": "a1",
+    "input": "3 3000000000\n1000000000 1000000000 1000000000\n",
+    "expected": "1",
+    "got": "0",
+    "verdict": "WA",
+    "broke": true,
+    "source": "llm"
+   },
+   {
+    "assumption_id": "stress",
+    "input": "8 -2254800551\n-237559458 136936118 -797709844 -303136720 -431738734 -979018117 -540906980 -478877268\n",
+    "expected": "1",
+    "got": "0",
+    "verdict": "WA",
+    "broke": true,
+    "source": "stress"
+   },
+   {
+    "assumption_id": "a2",
+    "input": "2 2000000000\n1000000000 1000000000\n",
+    "expected": "1",
+    "got": "1",
+    "verdict": "OK",
+    "broke": false,
+    "source": "llm"
+   },
+   {
+    "assumption_id": "a3",
+    "input": "1 5\n5\n",
+    "expected": "1",
+    "got": "1",
+    "verdict": "OK",
+    "broke": false,
+    "source": "llm"
+   },
+   {
+    "assumption_id": "edge",
+    "input": "1 2\n2\n",
+    "expected": "1",
+    "got": "1",
+    "verdict": "OK",
+    "broke": false,
+    "source": "edge"
+   },
+   {
+    "assumption_id": "edge",
+    "input": "1 0\n0\n",
+    "expected": "1",
+    "got": "1",
+    "verdict": "OK",
+    "broke": false,
+    "source": "edge"
+   }
+  ],
+  "summary": {
+   "total": 6,
+   "broken": 2,
+   "invalid_dropped": 0,
+   "stress_tests_run": 96
+  },
+  "warnings": []
+ },
+ "divergence": {
+  "divergence_line": 7,
+  "wrong_decision": "Stores the running total and the target in the same type as a single day's change, as if adding many days could never be bigger than one day.",
+  "question": "On the input with three days of 10^9 each, what value does your running total hold after the third day?",
+  "failing_input": "3 3000000000\n1000000000 1000000000 1000000000\n"
+ },
+ "mutate": {
+  "variant_id": "ksum_overflow_int64_a1b2c3",
+  "title": "Battery Swaps",
+  "skill_targeted": "sk_overflow_int64",
+  "statement": "# Battery Swaps\n\nA delivery drone does $n$ hops. Hop $i$ drains $a_i$ units of charge and the drone can only swap batteries between hops. Every swap costs the number of hops since the previous swap multiplied by the charge used in them.\n\n## Input\nThe first line contains $n$. The second line contains $a_1, \\dots, a_n$.\n\n## Output\nThe minimum total cost.\n\n## Constraints\n- $1 \\le n \\le 2 \\cdot 10^5$\n- $1 \\le a_i \\le 10^9$\n\n## Examples\nInput\n```\n3\n1 2 3\n```\nOutput\n```\n6\n```",
+  "verified": {
+   "tests_run": 1000,
+   "passed": 1000
+  },
+  "status": "verified"
+ }
+}

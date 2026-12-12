@@ -1,15 +1,13 @@
-SPAR Problem Tagging prompt
+You tag competitive programming problems with SPAR micro-skills.
 
-Variables: {{taxonomy_json}}, {{problem_id}}, {{problem_name}}, {{cf_tags}}, {{rating}}
+Problem {{problem_id}}: {{name}} (rating {{rating}})
+Codeforces tags: {{tags}}
 
-System
+Available micro-skills (id: description):
+{{skills}}
 
-You tag Codeforces problems with micro-skills from a fixed taxonomy. Choose the 1-3 micro-skills that make the problem HARD for a student at that rating, not every skill the solution happens to touch. Use ONLY ids from the taxonomy. If unsure, lower the confidence.
+Pick the 1 to 3 micro-skills that are the KEY insight needed to solve this problem. Only use ids
+from the list. Give a confidence between 0 and 1.
 
-User
-
-Taxonomy: {{taxonomy_json}}
-
-Problem: {{problem_id}} - {{problem_name}} Codeforces tags: {{cf_tags}} Rating: {{rating}}
-
-Return ONLY JSON: {"problem_id":"{{problem_id}}","micro_skills":["sk_..."],"confidence":0.0} (confidence is a number between 0.0 and 1.0)
+Return one JSON object, nothing else:
+{"problem_id":"{{problem_id}}","micro_skills":["sk_..."],"confidence":0.8}

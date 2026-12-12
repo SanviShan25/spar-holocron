@@ -1,236 +1,201 @@
 "use client";
+
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Markdown from "@/components/Markdown";
-import { Badge, Button, Card, ErrorBox, LinkButton, SectionTitle, Skeleton, Spinner } from "@/components/ui";
-import * as api from "@/lib/api";
-import { lastWeakest } from "@/lib/demo";
-import { FALLBACK_SKILLS, skillInfo } from "@/lib/skills";
-import type { MutateResponse, ProblemSummary } from "@/lib/types";
+import { ErrorBox, PageHead } from "@/components/ui";
+import { api } from "@/lib/api";
+import { useHandle } from "@/lib/handle";
+import { useSkillNames } from "@/lib/skills";
+import type { MutateResult, ProblemSummary } from "@/lib/types";
 
-type StageState = "todo" | "active" | "done" | "failed";
+const STEPS = [
+  "writing a new statement aimed at the skill",
+  "writing ref, brute force, generator and validator",
+  "compiling ref and brute",
+  "ref vs brute on 1000 random small inputs",
+  "timing ref on max-size inputs",
+];
 
-function Stage({ state, label, detail }: { state: StageState; label: string; detail?: string }) {
+export default function MutatePage() {
   return (
-    <li className="flex items-center gap-3 text-sm">
-      <span className="grid h-6 w-6 place-items-center">
-        {state === "active" && <Spinner className="text-accent" />}
-        {state === "done" && <span className="text-ok">✓</span>}
-        {state === "failed" && <span className="text-bad">✗</span>}
-        {state === "todo" && <span className="h-2 w-2 rounded-full bg-line" />}
-      </span>
-      <span className={state === "todo" ? "text-muted" : "text-ink"}>{label}</span>
-      {detail && <span className={`font-mono text-xs ${state === "failed" ? "text-bad" : "text-ok"}`}>{detail}</span>}
-    </li>
+    <Suspense>
+      <Mutator />
+    </Suspense>
   );
 }
 
 function Mutator() {
-  const search = useSearchParams();
-  const [problems, setProblems] = useState<ProblemSummary[] | null>(null);
-  const [listError, setListError] = useState<string | null>(null);
-  const [base, setBase] = useState(search.get("problem") ?? "");
-  const [skill, setSkill] = useState(search.get("skill") ?? "");
-  const [weak, setWeak] = useState<string[]>([]);
-  const [phase, setPhase] = useState(-1); // -1 idle, 0 generating, 1 compiling, 2 verifying, 3 finished
-  const [result, setResult] = useState<MutateResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const params = useSearchParams();
+  const { handle } = useHandle();
+  const { skills, name } = useSkillNames();
 
-  const loadProblems = async () => {
-    setListError(null);
-    try {
-      const ps = await api.problems();
-      setProblems(ps);
-      setBase((b) => b || ps[0]?.id || "");
-    } catch (e) {
-      setListError(api.errorMessage(e));
-    }
-  };
+  const [problems, setProblems] = useState<ProblemSummary[]>([]);
+  const [base, setBase] = useState("");
+  const [skill, setSkill] = useState(params.get("skill") ?? "");
+  const [weakest, setWeakest] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [result, setResult] = useState<MutateResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    loadProblems();
-    setWeak(lastWeakest());
-    return () => timers.current.forEach(clearTimeout);
+    api.problems().then((ps) => {
+      setProblems(ps);
+      const wanted = params.get("skill");
+      setBase((b) => b || ps.find((p) => wanted && p.micro_skills.includes(wanted))?.id || ps[0]?.id || "");
+    }).catch((e) => setError(e.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const baseProblem = problems?.find((p) => p.id === base);
-  const skillOptions = useMemo(() => {
-    const ids = new Set<string>([...weak, ...(skill ? [skill] : []), ...(baseProblem?.micro_skills ?? []), ...Object.keys(FALLBACK_SKILLS)]);
-    return [...ids];
-  }, [weak, skill, baseProblem]);
-
   useEffect(() => {
-    if (!skill && skillOptions.length) setSkill(weak[0] ?? skillOptions[0]);
-  }, [skill, skillOptions, weak]);
+    api.twin(handle).then((t) => {
+      setWeakest(t.weakest);
+      setSkill((s) => s || t.weakest[0] || "");
+    }).catch(() => {});
+  }, [handle]);
+
+  // pick a base problem that already exercises the skill, if there is one
+  const chooseSkill = (s: string) => {
+    setSkill(s);
+    const match = problems.find((p) => p.micro_skills.includes(s));
+    if (match) setBase(match.id);
+  };
+
+  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
 
   const generate = async () => {
-    if (!base || !skill) return;
-    timers.current.forEach(clearTimeout);
+    setBusy(true);
     setResult(null);
     setError(null);
-    setPhase(0);
-    // Stage labels advance while the single /mutate request runs.
-    timers.current = [setTimeout(() => setPhase(1), 2500), setTimeout(() => setPhase(2), 5000)];
+    setElapsed(0);
+    const t0 = Date.now();
+    timer.current = setInterval(() => setElapsed((Date.now() - t0) / 1000), 200);
     try {
-      const r = await api.mutate(base, skill);
-      timers.current.forEach(clearTimeout);
-      setResult(r);
-      setPhase(3);
+      setResult(await api.mutate(base, skill));
     } catch (e) {
-      timers.current.forEach(clearTimeout);
-      setError(api.errorMessage(e));
-      setPhase(-1);
+      setError((e as Error).message);
+    } finally {
+      if (timer.current) clearInterval(timer.current);
+      setBusy(false);
     }
   };
 
-  const running = phase >= 0 && phase < 3;
-  const verified = result?.status === "verified";
-  const st = (i: number): StageState => {
-    if (phase === 3) return i < 2 ? "done" : verified ? "done" : "failed";
-    if (phase < 0) return "todo";
-    return i < phase ? "done" : i === phase ? "active" : "todo";
-  };
+  // rough guess of where we are; the backend doesn't stream, so this is only a hint
+  const step = Math.min(STEPS.length - 1, Math.floor(elapsed / 6));
 
   return (
-    <div className="space-y-6">
-      <div>
-        <div className="text-sm text-muted">🔵 Mutator</div>
-        <h1 className="mt-1 text-3xl font-bold">Generate a problem that attacks a weak skill</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted">
-          A new variant is generated together with a reference solution, a brute force, a test generator and a validator.
-          It is accepted only if the reference and the brute force agree on every random test.
-        </p>
-      </div>
+    <>
+      <PageHead kicker="Mutator" title="A problem built for your weak spot">
+        The AI writes a brand new problem around one skill, together with a reference solution, a brute force,
+        a test generator and a validator. It only reaches you if ref and brute agree on 1000 random inputs.
+      </PageHead>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <Card className="h-fit space-y-5 p-5">
-          {listError ? (
-            <ErrorBox message={listError} onRetry={loadProblems} />
-          ) : (
-            <label className="block">
-              <div className="mb-1.5 text-xs uppercase tracking-wider text-muted">Base problem</div>
-              {problems ? (
-                <select
-                  value={base}
-                  onChange={(e) => setBase(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-line bg-panel-2 px-3 text-sm outline-none focus:border-accent"
-                >
-                  {problems.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.title} ({p.rating})
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <Skeleton className="h-10" />
-              )}
-            </label>
-          )}
+      <div className="px-8 py-6 grid grid-cols-1 xl:grid-cols-[320px_minmax(0,1fr)] gap-10">
+        <aside>
+          <label className="label block mb-1">Skill to train</label>
+          <select className="input w-full mb-1" value={skill} onChange={(e) => chooseSkill(e.target.value)}>
+            <option value="">choose...</option>
+            {skills.map((s) => (
+              <option key={s.id} value={s.id}>
+                {weakest.includes(s.id) ? "● " : ""}{s.name}
+              </option>
+            ))}
+          </select>
+          <div className="text-[11px] text-ink-3 mb-4">● = one of your three weakest, from your twin</div>
 
-          <label className="block">
-            <div className="mb-1.5 text-xs uppercase tracking-wider text-muted">Weak skill to attack</div>
-            <select
-              value={skill}
-              onChange={(e) => setSkill(e.target.value)}
-              className="h-10 w-full rounded-lg border border-line bg-panel-2 px-3 text-sm outline-none focus:border-accent"
-            >
-              {skillOptions.map((id) => (
-                <option key={id} value={id}>
-                  {weak.includes(id) ? "⚠ " : ""}
-                  {skillInfo(id).name}
-                </option>
-              ))}
-            </select>
-            {weak.length > 0 && <p className="mt-1.5 text-xs text-muted">⚠ = one of your weakest skills (from your Solver Twin)</p>}
-          </label>
+          <label className="label block mb-1">Base problem (sets the difficulty)</label>
+          <select className="input w-full mb-5" value={base} onChange={(e) => setBase(e.target.value)}>
+            {problems.map((p) => (
+              <option key={p.id} value={p.id}>{p.title} ({p.rating})</option>
+            ))}
+          </select>
 
-          <Button onClick={generate} loading={running} disabled={!base || !skill} className="w-full">
-            Generate
-          </Button>
+          <button className="btn w-full" disabled={busy || !skill || !base} onClick={generate}>
+            {busy ? "working..." : "Generate variant"}
+          </button>
 
-          {(phase >= 0 || result) && (
-            <ol className="space-y-2 border-t border-line pt-4">
-              <Stage state={st(0)} label="Generating variant" />
-              <Stage state={st(1)} label="Compiling ref, brute, generator, validator" />
-              <Stage
-                state={st(2)}
-                label="Verifying ref vs brute"
-                detail={result ? `${result.verified.passed}/${result.verified.tests_run} ${verified ? "✓" : "✗"}` : undefined}
-              />
-              {phase === 3 && (
-                <li className="pt-2">
-                  {verified ? (
-                    <Badge tone="ok" className="text-sm">Verified</Badge>
-                  ) : (
-                    <Badge tone="bad" className="text-sm">Rejected</Badge>
-                  )}
+          {busy && (
+            <ol className="mt-6">
+              {STEPS.map((s, i) => (
+                <li key={s} className={`flex gap-3 py-[5px] text-[13px] ${i > step ? "text-ink-3" : ""}`}>
+                  <span className="num w-5">{i < step ? "✓" : i === step ? <span className="blink">&rsaquo;</span> : ""}</span>
+                  {s}
                 </li>
-              )}
+              ))}
+              <li className="num text-[11px] text-ink-3 mt-2">{elapsed.toFixed(1)} s</li>
             </ol>
           )}
-          {error && <ErrorBox message={error} onRetry={generate} />}
-        </Card>
+        </aside>
 
-        <Card className="min-h-[320px] p-5">
-          {!result && !running && (
-            <div className="grid h-full min-h-[280px] place-items-center text-center text-sm text-muted">
-              <div>
-                <div className="text-3xl">🔵</div>
-                <p className="mt-3 max-w-sm">Pick a base problem and a weak skill, then press Generate.</p>
-              </div>
+        <section className="min-w-0">
+          <ErrorBox error={error} />
+          {!result && !busy && !error && (
+            <div className="text-ink-3 border-[1.5px] border-dashed border-paper-3 p-10 text-center">
+              Nothing generated yet. Usually takes 20 to 60 seconds with a live model, instant from the demo cache.
             </div>
           )}
-          {running && (
-            <div className="space-y-3">
-              <Skeleton className="h-7 w-2/3" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-11/12" />
-              <Skeleton className="h-4 w-4/5" />
-              <Skeleton className="h-28 w-full" />
-            </div>
-          )}
-          {result && verified && (
-            <div>
-              <SectionTitle right={<LinkButton href={`/problem/${encodeURIComponent(result.variant_id)}`}>Solve this →</LinkButton>}>
-                New problem
-              </SectionTitle>
-              <h2 className="text-2xl font-bold">{result.title}</h2>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Badge tone="accent">targets: {skillInfo(result.skill_targeted).name}</Badge>
-                <Badge tone="ok">
-                  ref = brute on {result.verified.passed}/{result.verified.tests_run} tests
-                </Badge>
-              </div>
-              <div className="mt-4">
-                <Markdown>{result.statement}</Markdown>
-              </div>
-            </div>
-          )}
-          {result && !verified && (
-            <div className="space-y-3">
-              <h2 className="text-xl font-semibold text-bad">Variant rejected</h2>
-              <p className="text-sm text-muted">
-                The reference and the brute force disagreed on {result.verified.tests_run - result.verified.passed} of{" "}
-                {result.verified.tests_run} tests, so this problem may be wrong and was thrown away. Nothing unverified is
-                ever shown to you.
-                {result.reason ? ` (${result.reason})` : ""}
-              </p>
-              <Button variant="ghost" onClick={generate}>
-                Generate another
-              </Button>
-            </div>
-          )}
-        </Card>
+          {result && <Variant r={result} name={name} />}
+        </section>
       </div>
+    </>
+  );
+}
+
+function Variant({ r, name }: { r: MutateResult; name: (id: string) => string }) {
+  const ok = r.status === "verified";
+  return (
+    <div>
+      <div className={`flex items-center gap-6 border-[1.5px] ${ok ? "border-green" : "border-red"} p-4 mb-6`}>
+        <TestGrid total={ok ? r.verified.tests_run : 100} passed={ok ? r.verified.passed : 0} failed={!ok} />
+        <div className="flex-1">
+          <div className={`num text-[26px] leading-none ${ok ? "text-green" : "text-red"}`}>
+            {ok ? `${r.verified.passed}/${r.verified.tests_run}` : "rejected"}
+          </div>
+          <div className="text-[13px] mt-1">
+            {ok
+              ? "ref and brute force agree on every random input. Safe to practise on."
+              : "The generated solutions disagreed even after one repair round, so we threw it away."}
+          </div>
+          {r.reason && <pre className="io mt-2 text-[11px]">{r.reason}</pre>}
+          <div className="text-[12px] text-ink-2 mt-1">targets {name(r.skill_targeted)}</div>
+        </div>
+        {ok && (
+          <Link className="btn" href={`/arena/${r.variant_id}`}>
+            Solve it &rarr;
+          </Link>
+        )}
+      </div>
+      {ok && (
+        <div className="max-w-[760px]">
+          <Markdown>{r.statement}</Markdown>
+        </div>
+      )}
     </div>
   );
 }
 
-export default function MutatePage() {
+/** 100 cells, each one is 1% of the differential tests. Fills in once the result arrives. */
+function TestGrid({ total, passed, failed }: { total: number; passed: number; failed: boolean }) {
+  const [shown, setShown] = useState(0);
+  const cells = 100;
+  const filled = total ? Math.round((passed / total) * cells) : 0;
+  useEffect(() => {
+    let i = 0;
+    const t = setInterval(() => {
+      i += 4;
+      setShown(Math.min(i, failed ? cells : filled));
+      if (i >= cells) clearInterval(t);
+    }, 20);
+    return () => clearInterval(t);
+  }, [filled, failed]);
   return (
-    <Suspense fallback={<Skeleton className="h-96" />}>
-      <Mutator />
-    </Suspense>
+    <div className="grid grid-cols-[repeat(20,6px)] gap-[2px] shrink-0">
+      {Array.from({ length: cells }, (_, i) => (
+        <div key={i} className={`h-[6px] ${i < shown ? (failed ? "bg-red" : "bg-green") : "bg-paper-3"}`} />
+      ))}
+    </div>
   );
 }

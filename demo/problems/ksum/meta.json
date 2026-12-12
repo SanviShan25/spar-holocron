@@ -1,0 +1,13 @@
+{
+ "id": "ksum",
+ "title": "Ledger Stretches",
+ "rating": 1500,
+ "micro_skills": [
+  "sk_prefix_hashmap",
+  "sk_overflow_int64",
+  "sk_two_pointers_monotonic"
+ ],
+ "time_limit_ms": 2000,
+ "key_idea": "A stretch l..r sums to k exactly when pre[r] - pre[l-1] = k, so count earlier prefixes equal to pre[r] - k.",
+ "revise_question": "Why does a sliding window fail here when it works for 'all a_i positive'?"
+}

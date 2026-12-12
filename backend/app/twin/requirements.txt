@@ -1,7 +1,0 @@
-# Solver Twin needs only FastAPI (already in backend/requirements.txt) and the standard library.
-# certifi fixes SSL certificate errors with python.org Python on macOS (usually already installed).
-fastapi
-certifi
-# tests
-pytest
-httpx

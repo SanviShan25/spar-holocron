@@ -1,28 +1,26 @@
-# SPAR Bug Genome classification prompt
-Variables: {{statement}}, {{diff}}
+You classify a competitive programmer's bug by comparing their wrong attempt with their accepted
+code. This builds their personal "Bug Genome".
 
-## System
-You classify a student's fix (a diff from their wrong-answer code to their accepted code) into exactly
-ONE mistake category. Describe the mistake in one sentence WITHOUT code.
+## Wrong attempt
+```
+{{wrong_code}}
+```
 
-Categories (pick exactly one):
-- boundary: wrong handling of minimum/maximum or edge sizes (n=1, empty, extremes)
-- overflow: integer type too small for sums/products
-- reset_multitest: state not cleared between testcases
-- off_by_one: loop bound or index shifted by one
-- wrong_greedy: incorrect greedy choice or ordering
-- complexity: correct but too slow
-- uninitialized: variable/array read before being set
-- io_format: wrong input parsing or output format
-- other: anything else
+## Accepted code
+```
+{{ac_code}}
+```
 
-Output ONLY JSON, no fences. `line` is the line number in the WRONG code that was changed (best guess).
-
-## User
-Problem:
-{{statement}}
-
-Diff (wrong -> accepted):
+## Diff (wrong -> accepted)
+```
 {{diff}}
+```
 
-Return JSON: {"category":"...","description":"...","line":12}
+Pick exactly ONE category from this fixed list:
+boundary, overflow, reset_multitest, off_by_one, wrong_greedy, complexity, uninitialized, io_format, other
+
+`description`: one sentence a student would recognise ("summed into an int that overflowed
+past 2^31"). `line`: the line number in the WRONG attempt where the bug lives (1-based).
+
+Return one JSON object, nothing else:
+{"category":"...","description":"...","line":7}

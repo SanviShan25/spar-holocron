@@ -1,0 +1,91 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { USE_MOCKS } from "@/lib/api";
+import { useHandle } from "@/lib/handle";
+
+const NAV = [
+  { href: "/", label: "Twin", hint: "your skill model" },
+  { href: "/forensics", label: "Forensics", hint: "how you play contests" },
+  { href: "/arena", label: "Arena", hint: "get your code broken" },
+  { href: "/mutate", label: "Mutator", hint: "a problem for your weak spot" },
+  { href: "/genome", label: "Bug genome", hint: "what you keep getting wrong" },
+  { href: "/notes", label: "Notes", hint: "" },
+  { href: "/quiz", label: "Quiz", hint: "" },
+  { href: "/revise", label: "Revise", hint: "" },
+  { href: "/company", label: "Club view", hint: "" },
+];
+
+export default function Shell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  const { handle, setHandle } = useHandle();
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+  return (
+    <div className="min-h-screen flex">
+      <aside className="w-[212px] shrink-0 border-r-[1.5px] border-ink flex flex-col sticky top-0 h-screen">
+        <Link href="/" className="block px-5 pt-5 pb-4 border-b-[1.5px] border-ink">
+          <div className="font-mono text-[26px] font-medium tracking-tight leading-none">
+            SPAR<span className="text-red">.</span>
+          </div>
+          <div className="text-[12px] text-ink-2 mt-2 leading-snug">
+            fights you,<br />so you get better
+          </div>
+        </Link>
+
+        <nav className="flex-1 py-3">
+          {NAV.map((n, i) => (
+            <Link
+              key={n.href}
+              href={n.href === "/forensics" ? `/forensics/${encodeURIComponent(handle)}` : n.href}
+              className={`group flex items-baseline gap-3 px-5 py-[7px] ${
+                active(n.href) ? "bg-ink text-paper" : "hover:bg-paper-2"
+              }`}
+            >
+              <span className={`num text-[11px] ${active(n.href) ? "text-paper/60" : "text-ink-3"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>
+                <span className="block text-[14px]">{n.label}</span>
+                {n.hint && (
+                  <span className={`block text-[11px] leading-tight ${active(n.href) ? "text-paper/60" : "text-ink-3"}`}>
+                    {n.hint}
+                  </span>
+                )}
+              </span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="border-t-[1.5px] border-ink px-5 py-4">
+          <div className="label mb-1">Codeforces handle</div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (draft !== null) setHandle(draft);
+              setDraft(null);
+            }}
+          >
+            <input
+              className="input w-full"
+              value={draft ?? handle}
+              onChange={(e) => setDraft(e.target.value)}
+              onBlur={() => {
+                if (draft !== null) setHandle(draft);
+                setDraft(null);
+              }}
+              spellCheck={false}
+            />
+          </form>
+          {USE_MOCKS && <div className="mt-2 tag tag-red">mock data</div>}
+        </div>
+      </aside>
+
+      <main className="flex-1 min-w-0">{children}</main>
+    </div>
+  );
+}

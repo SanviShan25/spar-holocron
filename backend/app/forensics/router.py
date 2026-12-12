@@ -1,32 +1,30 @@
-"""Contest forensics endpoint.
+"""Contest forensics: GET /forensics/{handle}.
 
-GET /forensics/{handle} -> per-contest breakdown, rating-bucket rates, time pressure,
-                           last-10-contest trend and plain-English evidence.
-Pure computation over Codeforces user.status + contest.list (cached, 1 request / 2 s).
+Per-contest breakdown, rating-bucket rates, time pressure, last-10-contest trend and
+plain-English evidence. Pure computation over Codeforces user.status + contest.list
+(cached in .cache/cf/, 1 request / 2 s, via twin.cf_client).
 """
+import re
+
 from fastapi import APIRouter, HTTPException
 
-from app.twin import cf_client
-
+from ..twin import cf_client
 from .analysis import forensics
 
-router = APIRouter(prefix="/forensics", tags=["forensics"])
+router = APIRouter(prefix="/forensics")
+
+_HANDLE = re.compile(r"^[A-Za-z0-9_.\-]{1,24}$")
 
 
 @router.get("/{handle}")
-def get_forensics(handle: str) -> dict:
-    if not cf_client.HANDLE_RE.match(handle):
-        raise HTTPException(status_code=400, detail="That doesn't look like a Codeforces handle.")
+def get_forensics(handle: str):
+    if not _HANDLE.match(handle):
+        raise HTTPException(400, "that doesn't look like a Codeforces handle")
     try:
-        subs, src_subs = cf_client.user_status(handle)
-        contests, src_contests = cf_client.contest_list()
-    except cf_client.HandleNotFound as e:
-        raise HTTPException(status_code=404, detail=f"No Codeforces user named '{handle}'. Check the spelling.") from e
-    except cf_client.CFError as e:
-        raise HTTPException(
-            status_code=503,
-            detail="Codeforces can't be reached right now and this handle isn't cached yet. Try again in a minute.",
-        ) from e
-    out = forensics(handle, subs, contests)
-    out["source"] = {"user_status": src_subs, "contest_list": src_contests}
-    return out
+        subs = cf_client.user_status(handle)
+        contests = cf_client.contest_list()
+    except cf_client.UnknownHandle:
+        raise HTTPException(404, f"Codeforces has no user '{handle}'")
+    except cf_client.CFUnavailable:
+        raise HTTPException(503, "Codeforces is unreachable and this handle isn't cached. Try again in a minute.")
+    return forensics(handle, subs, contests)

@@ -1,120 +1,137 @@
-"""Solver Twin model: Elo per micro-skill (pure functions, no I/O).
+"""Solver Twin: one Elo rating per micro-skill, exactly as described in CLAUDE.md.
 
-For each problem the user attempted, with rating D, skill set S and
-first-attempt outcome o (1 if eventually AC, 0 if never AC):
-    E   = 1 / (1 + 10^((D - R_s) / 400))
-    R_s += K * (o - E) / |S|                  (K = 32, R_s starts at 1200)
-Prediction for a problem P:
-    R_eff   = 0.5 * min(R_s) + 0.5 * mean(R_s)   over P's skills
+    E = 1 / (1 + 10^((D - R_s) / 400))
+    R_s += K * (outcome - E) / |S|            for every skill s of the problem, K = 32
+    R_eff = 0.5 * min(R_s) + 0.5 * mean(R_s)  over the problem's skills
     p_solve = 1 / (1 + 10^((D - R_eff) / 400))
+
+min + mean on purpose: one weak skill sinks a problem even if the rest are easy for you.
 """
-from __future__ import annotations
+import json
+from dataclasses import dataclass, field
 
-from dataclasses import dataclass
-from typing import Callable, Iterable, Mapping, Sequence
+from ..paths import DATA
 
-START_RATING = 1200.0
-K = 32.0
-
-
-@dataclass(frozen=True)
-class Attempt:
-    problem_id: str      # e.g. "1520D"
-    name: str
-    rating: int          # problem difficulty D
-    tags: tuple[str, ...]
-    outcome: int         # 1 if eventually AC, 0 if never AC
-    first_time: int      # creationTimeSeconds of the first submission
+START = 1200.0
+K = 32
+REC_LOW, REC_HIGH = 0.55, 0.70
 
 
-def expected(skill_rating: float, difficulty: float) -> float:
-    return 1.0 / (1.0 + 10.0 ** ((difficulty - skill_rating) / 400.0))
+def taxonomy() -> list[dict]:
+    tax = json.loads((DATA / "taxonomy.json").read_text())
+    return [{**s, "group": g["name"]} for g in tax["groups"] for s in g["skills"]]
 
 
-def update(
-    ratings: Mapping[str, float], skills: Sequence[str], difficulty: float, outcome: int, k: float = K
-) -> dict[str, float]:
-    """Returns new ratings after one attempt. Each skill moves by K*(o-E)/|S|."""
-    new = dict(ratings)
-    if not skills:
-        return new
-    share = k / len(skills)
-    for s in skills:
-        r = ratings.get(s, START_RATING)
-        new[s] = r + share * (outcome - expected(r, difficulty))
-    return new
+# CF tag -> the micro-skill it most often means, most specific tags first. "math" and
+# "implementation" are on almost every problem, so they only count when nothing better is there.
+TAG_SKILL = [
+    ("dsu", "sk_dsu"),
+    ("two pointers", "sk_two_pointers_monotonic"),
+    ("binary search", "sk_binary_search_answer"),
+    ("bitmasks", "sk_bitmasks"),
+    ("number theory", "sk_number_theory"),
+    ("combinatorics", "sk_combinatorics"),
+    ("hashing", "sk_prefix_hashmap"),
+    ("shortest paths", "sk_graph_bfs"),
+    ("graphs", "sk_graph_bfs"),
+    ("dfs and similar", "sk_graph_bfs"),
+    ("trees", "sk_graph_bfs"),
+    ("dp", "sk_dp_1d"),
+    ("greedy", "sk_greedy_exchange"),
+    ("sortings", "sk_sorting_adjacent"),
+    ("data structures", "sk_prefix_sums"),
+    ("constructive algorithms", "sk_edge_small_n"),
+    ("brute force", "sk_simulation"),
+    ("strings", "sk_simulation"),
+    ("implementation", "sk_simulation"),
+    ("math", "sk_number_theory"),
+]
 
 
-def effective_rating(ratings: Mapping[str, float], skills: Sequence[str]) -> float:
-    vals = [ratings.get(s, START_RATING) for s in skills] or [START_RATING]
-    return 0.5 * min(vals) + 0.5 * (sum(vals) / len(vals))
-
-
-def p_solve(ratings: Mapping[str, float], skills: Sequence[str], difficulty: float) -> float:
-    return expected(effective_rating(ratings, skills), difficulty)
-
-
-def problem_key(problem: Mapping) -> str | None:
-    cid, idx = problem.get("contestId"), problem.get("index")
-    if cid is None or idx is None:
-        return None
-    return f"{cid}{idx}"
-
-
-def first_attempt_outcomes(submissions: Iterable[Mapping]) -> list[Attempt]:
-    """One Attempt per problem, oldest first. Unrated problems are skipped."""
-    first: dict[str, dict] = {}
-    solved: set[str] = set()
-    for sub in submissions:
-        prob = sub.get("problem") or {}
-        key = problem_key(prob)
-        if key is None:
-            continue
-        t = int(sub.get("creationTimeSeconds") or 0)
-        if key not in first or t < first[key]["t"]:
-            first[key] = {"t": t, "problem": prob}
-        if sub.get("verdict") == "OK":
-            solved.add(key)
+def skills_for(problem: dict) -> list[str]:
+    """Hand tags if we have them, otherwise the two most specific skills its CF tags point at."""
+    if problem.get("micro_skills"):
+        return list(problem["micro_skills"])
+    tags = set(problem.get("tags", []))
     out = []
-    for key, info in first.items():
-        prob = info["problem"]
-        rating = prob.get("rating")
-        if not rating:
-            continue
-        out.append(
-            Attempt(
-                problem_id=key,
-                name=str(prob.get("name", key)),
-                rating=int(rating),
-                tags=tuple(prob.get("tags") or ()),
-                outcome=1 if key in solved else 0,
-                first_time=info["t"],
-            )
-        )
-    out.sort(key=lambda a: (a.first_time, a.problem_id))
-    return out
+    for tag, sid in TAG_SKILL:
+        if tag in tags and sid not in out:
+            out.append(sid)
+    return out[:2]
 
 
-def build_ratings(
-    attempts: Iterable[Attempt],
-    skills_of: Callable[[Attempt], Sequence[str]],
-    all_skills: Iterable[str] = (),
-) -> tuple[dict[str, float], dict[str, int]]:
-    """Replays attempts in time order. Returns (ratings, problems counted per skill)."""
-    ratings = {s: START_RATING for s in all_skills}
-    counts = {s: 0 for s in ratings}
+def expected(d: float, r: float) -> float:
+    return 1 / (1 + 10 ** ((d - r) / 400))
+
+
+@dataclass
+class Twin:
+    ratings: dict = field(default_factory=dict)
+    seen: dict = field(default_factory=dict)  # skill -> number of problems that touched it
+
+    def r(self, skill: str) -> float:
+        return self.ratings.get(skill, START)
+
+    def update(self, rating: float, skills: list[str], solved: bool):
+        if not skills:
+            return
+        outcome = 1.0 if solved else 0.0
+        # use the ratings from before this problem for every skill, so order inside S doesn't matter
+        before = {s: self.r(s) for s in skills}
+        for s in skills:
+            self.ratings[s] = before[s] + K * (outcome - expected(rating, before[s])) / len(skills)
+            self.seen[s] = self.seen.get(s, 0) + 1
+
+    def p_solve(self, rating: float, skills: list[str]) -> float:
+        if not skills:
+            return expected(rating, START)
+        rs = [self.r(s) for s in skills]
+        r_eff = 0.5 * min(rs) + 0.5 * sum(rs) / len(rs)
+        return expected(rating, r_eff)
+
+    def weakest(self, n: int = 3) -> list[str]:
+        # skills we have actually seen evidence for; an untouched skill isn't "weak", it's unknown
+        touched = [s for s in self.ratings if self.seen.get(s, 0) >= 2]
+        return sorted(touched, key=self.r)[:n]
+
+
+def build(attempts: list[dict], catalog: dict) -> Twin:
+    twin = Twin()
     for a in attempts:
-        sks = list(skills_of(a))
-        if not sks:
+        # seeded demo attempts carry their own rating/skills so they work offline
+        p = a if a.get("rating") else catalog.get(a["problem_id"])
+        if not p or not p.get("rating"):
             continue
-        ratings = update(ratings, sks, a.rating, a.outcome)
-        for s in sks:
-            counts[s] = counts.get(s, 0) + 1
-    return ratings, counts
+        twin.update(p["rating"], skills_for(p), a["solved"])
+    return twin
 
 
-def weakest(ratings: Mapping[str, float], counts: Mapping[str, int], n: int = 5) -> list[str]:
-    """Lowest-rated skills, preferring skills we actually have evidence for."""
-    seen = sorted((s for s in ratings if counts.get(s, 0) > 0), key=lambda s: (ratings[s], s))
-    unseen = sorted((s for s in ratings if counts.get(s, 0) == 0), key=lambda s: s)
-    return (seen + unseen)[:n]
+def recommend(twin: Twin, attempts: list[dict], catalog: dict, n: int = 8) -> list[dict]:
+    tried = {a["problem_id"] for a in attempts}
+    weak = twin.weakest(5)
+    rank = {s: i for i, s in enumerate(weak)}
+    picks = []
+    for pid, p in catalog.items():
+        if pid in tried or not p.get("rating"):
+            continue
+        skills = skills_for(p)
+        if not skills:
+            continue
+        ps = twin.p_solve(p["rating"], skills)
+        if not REC_LOW <= ps <= REC_HIGH:
+            continue
+        weak_hit = min((rank[s] for s in skills if s in rank), default=99)
+        picks.append((weak_hit, abs(ps - 0.625), pid, p, skills, ps))
+    picks.sort(key=lambda x: x[:3])
+    # at most two per lead skill, otherwise the list is eight copies of the same idea
+    out, per_skill = [], {}
+    for _, _, pid, p, skills, ps in picks:
+        lead = min(skills, key=lambda s: rank.get(s, 99))
+        if per_skill.get(lead, 0) >= 2:
+            continue
+        per_skill[lead] = per_skill.get(lead, 0) + 1
+        out.append({"problem_id": pid, "name": p.get("name", pid), "rating": p["rating"],
+                    "p_solve": round(ps, 3), "micro_skills": skills})
+        if len(out) == n:
+            break
+    return out

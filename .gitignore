@@ -1,1 +1,16 @@
+.cache/
+.env
+.venv/
+__pycache__/
+*.pyc
+.data/
+node_modules/
+.next/
+.DS_Store
+
+# Next.js writes this on `next dev`; not ours
+frontend/AGENTS.md
+frontend/CLAUDE.md
+*.tsbuildinfo
 .pytest_cache/
+backend/.cache/
