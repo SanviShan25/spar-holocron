@@ -28,6 +28,7 @@ AUTH_DIR = BACKEND / ".data" / "auth"
 TOKEN_TTL_S = 7 * 24 * 3600
 PBKDF2_ROUNDS = 200_000
 DEMO_USER = {"username": "demo", "handle": "spar_demo", "name": "Demo account"}
+DEMO_PASSWORD = "spar-demo-2026"  # public on purpose: shown on the login page for evaluators
 
 _USERNAME_RE = re.compile(r"^[A-Za-z0-9_.\-]{3,32}$")
 _lock = threading.Lock()
@@ -118,6 +119,30 @@ def set_handle(req: HandleReq, authorization: str = Header("")):
         users[username]["handle"] = req.handle.strip()
         _save(users)
     return _public(users[username])
+
+
+def ensure_demo_account() -> bool:
+    """Create (or repair) the stored demo account so demo / spar-demo-2026 works with the normal login.
+
+    Called on every startup: Render's free tier wipes backend/.data on each deploy.
+    Returns True if it had to write the account.
+    """
+    name = DEMO_USER["username"]
+    with _lock:
+        users = _load()
+        u = users.get(name)
+        if u and u.get("handle") == DEMO_USER["handle"] and u.get("salt") and \
+                hmac.compare_digest(_hash(DEMO_PASSWORD, u["salt"]), u.get("hash", "")):
+            return False
+        salt = secrets.token_hex(16)
+        users[name] = {
+            **DEMO_USER,
+            "salt": salt,
+            "hash": _hash(DEMO_PASSWORD, salt),
+            "created_at": (u or {}).get("created_at", int(time.time())),
+        }
+        _save(users)
+    return True
 
 
 # tokens

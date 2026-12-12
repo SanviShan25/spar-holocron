@@ -35,9 +35,11 @@ app.add_middleware(
 
 app.include_router(engine_router)
 
+from .auth import ensure_demo_account  # noqa: E402
 from .auth import router as auth_router  # noqa: E402
 
 app.include_router(auth_router)
+ensure_demo_account()  # demo / spar-demo-2026, recreated on every start (the disk is wiped on deploy)
 
 # Twin + forensics (B) and growth (C) routers are mounted if they exist. Keeps main.py from breaking
 # whenever someone's branch hasn't been merged yet.

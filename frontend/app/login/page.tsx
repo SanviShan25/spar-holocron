@@ -10,6 +10,9 @@ import { ErrorBox } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
+// public on purpose: the hosted demo is judged by evaluators who need a working login
+const DEMO_LOGIN = { username: "demo", password: "spar-demo-2026" };
+
 const LINES = [
   "finds the input that breaks your code",
   "never hands you the fix",
@@ -59,6 +62,13 @@ function Login() {
       setError((e as Error).message);
       setBusy(false);
     }
+  };
+
+  const useDemo = () => {
+    setMode("login");
+    setUsername(DEMO_LOGIN.username);
+    setPassword(DEMO_LOGIN.password);
+    run(() => login(DEMO_LOGIN.username, DEMO_LOGIN.password));
   };
 
   const submit = (e: React.FormEvent) => {
@@ -116,6 +126,16 @@ function Login() {
             <BorderBeam size={120} duration={7} colorFrom="#c4351f" colorTo="#a86b12" borderWidth={2} />
             <div className="lg:hidden font-mono text-[28px] font-medium mb-4">
               SPAR<span className="text-red">.</span>
+            </div>
+
+            <div className="mb-5 border-l-4 border-red bg-red-soft px-4 py-3">
+              <div className="text-[13px]">
+                <span className="font-semibold">Evaluator?</span> Log in with{" "}
+                <span className="font-mono">demo</span> / <span className="font-mono">spar-demo-2026</span>
+              </div>
+              <button type="button" className="btn btn-red w-full mt-2" disabled={busy} onClick={useDemo}>
+                Use demo account
+              </button>
             </div>
 
             <div className="flex mb-6 border-b-[1.5px] border-ink">

@@ -1,5 +1,37 @@
 # SPAR
 
+**Live demo: https://spar-holocron.vercel.app**
+
+**Demo login:** username `demo`, password `spar-demo-2026` (or press **Use demo account** on the login page).
+The backend runs on a free tier: the first request after a quiet spell can take up to a minute while it wakes up.
+
+### 3-minute tour
+
+1. **Twin**: the skill model for the seeded `spar_demo` history.
+2. **Arena → ksum → buggy_overflow → Red Team It**: the hidden assumptions and the inputs that break the code.
+3. **Ask Coach**: the one line where the reasoning went wrong, and one question about it.
+4. **Setter mode on ksum**: which tests kill which wrong solutions.
+5. **Forensics for tourist**: success by rating, time pressure, last-10-contest trend.
+6. **Bug genome**: the mistakes `spar_demo` keeps making.
+
+### PS4: test effectiveness
+
+| Capability | What SPAR does |
+| --- | --- |
+| Red Team assumptions | Reads the code and lists what it silently assumes (n >= 2, the sum fits in `int`, reset between test cases...) |
+| Assumption-targeted tests | Writes inputs aimed at each assumption |
+| Validator | Drops any input that breaks the constraints, so it never reports a fake break |
+| Brute-force differential validation | Every expected answer comes from a brute force; a test the reference disagrees with is flagged, not counted |
+| Shrunk counterexamples | Failing random inputs are shrunk to the smallest case that still fails |
+| Setter kill matrix | Tests × candidate solutions: kill rate, first kill, unique kills and the coverage gap |
+| Stress testing | Random small tests from the problem's generator, per wrong candidate |
+
+Also covers PS2 (contest forensics) and PS1.
+
+**Team:** Sanvi Shan, Harshit Mishra, Shreya Bose
+
+---
+
 **AI that fights you, so you get better.** A sparring partner for competitive programmers, built
 for HOL0CRON at KIIT.
 

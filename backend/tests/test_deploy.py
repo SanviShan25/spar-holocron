@@ -84,3 +84,21 @@ def test_demo_mode_mutator_without_variant(sandbox, monkeypatch):  # noqa: F811
     monkeypatch.setenv("DEMO_MODE", "1")
     r = client.post("/mutate", json={"problem_id": "sum2", "weak_skill": "sk_test"})
     assert r.status_code == 409 and "run SPAR locally" in r.json()["error"] and calls == []
+
+
+def test_demo_account_survives_a_wiped_disk(monkeypatch, tmp_path):
+    from app import auth
+    monkeypatch.setattr(auth, "AUTH_DIR", tmp_path / "auth")  # empty, like a fresh Render deploy
+    assert auth.ensure_demo_account() is True
+    assert auth.ensure_demo_account() is False  # already fine: not rewritten
+    r = client.post("/auth/login", json={"username": "demo", "password": "spar-demo-2026"})
+    assert r.status_code == 200 and r.json()["user"]["handle"] == "spar_demo"
+    me = client.get("/auth/me", headers={"Authorization": f"Bearer {r.json()['token']}"})
+    assert me.json()["username"] == "demo"
+    assert client.post("/auth/login", json={"username": "demo", "password": "wrong"}).status_code == 401
+    # someone tampered with the stored account: startup repairs it
+    users = json.loads((tmp_path / "auth" / "users.json").read_text())
+    users["demo"]["hash"] = "0" * 64
+    (tmp_path / "auth" / "users.json").write_text(json.dumps(users))
+    assert auth.ensure_demo_account() is True
+    assert client.post("/auth/login", json={"username": "demo", "password": "spar-demo-2026"}).status_code == 200
