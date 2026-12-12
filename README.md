@@ -75,6 +75,7 @@ Backend on Render (Docker), frontend on Vercel.
    | --- | --- |
    | `OPENAI_API_KEY` | your key (optional: without it the AI features fall back to rules) |
    | `OPENAI_MODEL` | the model name |
+   | `OPENAI_BASE_URL` | optional, for an OpenAI-compatible API, e.g. `https://generativelanguage.googleapis.com/v1beta/openai/` for Gemini |
    | `DEMO_MODE` | `0` (preset) |
    | `ALLOWED_ORIGINS` | your frontend URL(s), comma-separated, no trailing slash. `*.vercel.app` is always allowed |
 

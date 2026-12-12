@@ -12,6 +12,9 @@ services:
         sync: false
       - key: OPENAI_MODEL
         sync: false
+      - key: OPENAI_BASE_URL
+        # optional: an OpenAI-compatible endpoint, e.g. Gemini's
+        sync: false
       - key: DEMO_MODE
         value: "0"
       - key: ALLOWED_ORIGINS
