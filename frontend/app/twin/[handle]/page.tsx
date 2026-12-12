@@ -129,6 +129,9 @@ export default function TwinPage() {
         <div>
           <div className="text-sm text-muted">Solver Twin</div>
           <h1 className="mt-1 text-3xl font-bold">{data.handle}</h1>
+          <Link href={`/forensics/${encodeURIComponent(data.handle)}`} className="mt-1 inline-block text-sm text-accent hover:underline">
+            Contest forensics: how you perform under contest pressure →
+          </Link>
         </div>
         <PredictBox handle={data.handle} />
       </div>

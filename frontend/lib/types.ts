@@ -162,3 +162,100 @@ export interface GenomeResponse {
   timeline: GenomeMonth[];
   persistence: { problems: number; avg_attempts_to_ac: number | null; gave_up_rate: number | null };
 }
+
+// ------------------------------------------------------------------ forensics
+
+export interface ForensicsProblem {
+  index: string;
+  name?: string;
+  rating: number | null;
+  bucket: string | null;
+  solved: boolean;
+  time_to_ac_s: number | null;
+  time_to_ac_min: number | null;
+  wrong_before_ac: number | null;
+  wrong_attempts: number;
+  first_attempt_min: number;
+  attempts: number;
+  solve_rank?: number;
+}
+
+export interface ForensicsContest {
+  contest_id: number;
+  name: string;
+  start_time: number;
+  duration_s: number;
+  solve_order: string[];
+  solved: number;
+  attempted: number;
+  abandoned: string[];
+  attempts: number;
+  wrong_attempts: number;
+  wa_rate: number | null;
+  avg_time_to_ac_min: number | null;
+  problems: ForensicsProblem[];
+}
+
+export interface ForensicsBucket {
+  bucket: string;
+  problems_attempted: number;
+  problems_solved: number;
+  success_rate: number | null;
+  attempts: number;
+  wrong_attempts: number;
+  wa_rate: number | null;
+}
+
+export interface ForensicsSide {
+  attempts: number;
+  wrong: number;
+  wa_rate: number | null;
+}
+
+export interface ForensicsTrendPoint {
+  contest_id: number;
+  name: string;
+  start_time: number;
+  solved: number;
+  attempted: number;
+  abandoned: number;
+  wa_rate: number | null;
+  avg_time_to_ac_min: number | null;
+}
+
+export interface ForensicsEvidence {
+  id: string;
+  text: string;
+  numbers: Record<string, number | string | null>;
+}
+
+export interface ForensicsResponse {
+  handle: string;
+  summary: {
+    contests: number;
+    problems_attempted: number;
+    problems_solved: number;
+    success_rate: number | null;
+    attempts: number;
+    wrong_attempts: number;
+    wa_rate: number | null;
+    abandoned: number;
+  };
+  by_bucket: ForensicsBucket[];
+  time_pressure: {
+    cutoff_fraction: number;
+    early: ForensicsSide;
+    late: ForensicsSide;
+    late_share_of_wrong: number | null;
+    late_share_of_attempts: number | null;
+  };
+  trend: {
+    contests: ForensicsTrendPoint[];
+    first_half: { solved: number | null; wa_rate: number | null };
+    second_half: { solved: number | null; wa_rate: number | null };
+  };
+  evidence: ForensicsEvidence[];
+  contests: ForensicsContest[];
+  definitions: Record<string, string>;
+  source?: Record<string, string>;
+}

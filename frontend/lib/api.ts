@@ -5,6 +5,7 @@ import type {
   CompanyInsights,
   DemoCode,
   DivergenceResponse,
+  ForensicsResponse,
   GenomeResponse,
   MutateResponse,
   PredictResponse,
@@ -141,6 +142,13 @@ export function predict(handle: string, problem_id: string): Promise<PredictResp
 export function genome(handle: string): Promise<GenomeResponse> {
   if (USE_MOCKS) return mock(() => M.mockGenome(handle), 700);
   return withFallback(request<GenomeResponse>(`/twin/${encodeURIComponent(handle)}/genome`, { timeoutMs: 90_000 }), () => M.mockGenome(handle), "Bug Genome");
+}
+
+// ------------------------------------------------------------------ forensics
+
+/** Contest forensics: pure computation on the backend, no mock data. */
+export function forensics(handle: string): Promise<ForensicsResponse> {
+  return request<ForensicsResponse>(`/forensics/${encodeURIComponent(handle)}`, { timeoutMs: 90_000 });
 }
 
 // ------------------------------------------------------------------ problems

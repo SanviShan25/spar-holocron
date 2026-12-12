@@ -12,6 +12,7 @@ export default function NavBar() {
 
   const links = [
     { href: handle ? `/twin/${encodeURIComponent(handle)}` : "/", label: "Solver Twin", match: "/twin" },
+    { href: handle ? `/forensics/${encodeURIComponent(handle)}` : "/", label: "Forensics", match: "/forensics" },
     { href: `/problem/${DEMO_REDTEAM_PROBLEM}`, label: "Workspace", match: "/problem" },
     { href: "/mutate", label: "Mutator", match: "/mutate" },
     { href: "/company", label: "Company", match: "/company" },

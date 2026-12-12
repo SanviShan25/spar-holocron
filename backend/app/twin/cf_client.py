@@ -1,4 +1,4 @@
-"""Minimal Codeforces API client: user.status and problemset.problems.
+"""Minimal Codeforces API client: user.status, contest.list and problemset.problems.
 
 * Every response is cached as JSON in backend/.cache/cf/.
 * Requests are rate-limited to 1 per 2 seconds (Codeforces asks for this).
@@ -25,6 +25,7 @@ MIN_INTERVAL_S = 2.0
 TIMEOUT_S = 20
 USER_TTL_S = 15 * 60
 PROBLEMSET_TTL_S = 24 * 60 * 60
+CONTEST_LIST_TTL_S = 24 * 60 * 60
 
 HANDLE_RE = re.compile(r"^[A-Za-z0-9_.\-]{2,24}$")
 
@@ -133,6 +134,11 @@ def user_status(handle: str) -> tuple[list[dict], str]:
     if not HANDLE_RE.match(handle):
         raise HandleNotFound(f"Invalid handle: {handle}")
     return _get("user.status", {"handle": handle}, f"user_status_{handle.lower()}", USER_TTL_S)
+
+
+def contest_list() -> tuple[list[dict], str]:
+    """All non-gym contests: id, name, durationSeconds, startTimeSeconds, phase, ..."""
+    return _get("contest.list", {"gym": "false"}, "contest_list", CONTEST_LIST_TTL_S)
 
 
 def problemset() -> tuple[dict, str]:
