@@ -4,8 +4,12 @@
 - every run has a wall-clock timeout and an output cap
 - compiled binaries are cached by the SHA-256 of the source, so re-running the same ref.cpp
   a thousand times during a stress test costs one compile
+- on Linux (the public server) every program also runs under rlimits: address space, CPU time,
+  file size and process count. macOS skips the limits it doesn't support.
+- source longer than 64 KB is rejected before g++ ever sees it
 """
 import hashlib
+import math
 import os
 import subprocess
 import sys
@@ -14,6 +18,8 @@ import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from fastapi import HTTPException
 
 from .paths import BIN_CACHE
 
@@ -24,6 +30,13 @@ if sys.platform == "darwin":
     CXXFLAGS += ["-Wl,-stack_size,0x10000000"]
 
 COMPILE_TIMEOUT_S = 30
+MAX_SOURCE_BYTES = 64 * 1024
+
+# Resource limits for every program we run (user code, ref/brute, gen.py, validator.py).
+LIMIT_AS = 512 << 20        # address space
+LIMIT_STACK = 256 << 20     # same 256 MB stack the macOS link flag gives, for deep recursion
+LIMIT_FSIZE = 16 << 20      # largest file a program may write
+LIMIT_NPROC = 64            # no fork bombs
 OUTPUT_CAP = 1 << 20  # 1 MB
 MAX_COMPILE_MSG = 2000
 
@@ -60,7 +73,16 @@ def _lock_for(key: str) -> threading.Lock:
         return _compile_locks.setdefault(key, threading.Lock())
 
 
+def check_source_size(source: str) -> None:
+    size = len(source.encode())
+    if size > MAX_SOURCE_BYTES:
+        raise HTTPException(
+            400, f"Code is too long: {size // 1024} KB. The limit is {MAX_SOURCE_BYTES // 1024} KB."
+        )
+
+
 def compile_cpp(source: str) -> Compiled:
+    check_source_size(source)
     key = hashlib.sha256((source + "\0" + " ".join(CXXFLAGS)).encode()).hexdigest()
     BIN_CACHE.mkdir(parents=True, exist_ok=True)
     binary = BIN_CACHE / key
@@ -140,6 +162,40 @@ def run_cpp(source: str, stdin: str = "", timeout_s: float = 2.0) -> RunResult:
     return run_binary(c.binary, stdin, timeout_s)
 
 
+def _limits(timeout_s: float):
+    """preexec_fn that applies rlimits in the child, just before exec. None where we skip them."""
+    try:
+        import resource
+    except ImportError:  # Windows
+        return None
+    linux = sys.platform.startswith("linux")
+    cpu_s = math.ceil(timeout_s) + 1  # backstop only; the wall-clock timeout still decides TLE
+
+    wanted = [
+        ("RLIMIT_CPU", cpu_s),
+        ("RLIMIT_FSIZE", LIMIT_FSIZE),
+    ]
+    if linux:  # macOS ignores or rejects these
+        wanted += [
+            ("RLIMIT_AS", LIMIT_AS),
+            ("RLIMIT_STACK", LIMIT_STACK),
+            ("RLIMIT_NPROC", LIMIT_NPROC),
+        ]
+    limits = [(getattr(resource, name), value) for name, value in wanted if hasattr(resource, name)]
+
+    def apply():
+        for res, value in limits:
+            try:
+                soft, hard = resource.getrlimit(res)
+                if hard != resource.RLIM_INFINITY:
+                    value = min(value, hard)
+                resource.setrlimit(res, (value, value if hard == resource.RLIM_INFINITY else hard))
+            except (ValueError, OSError):
+                pass  # a limit the OS won't take is skipped, never fatal
+
+    return apply
+
+
 def _run(cmd: list, stdin: str, timeout_s: float, cap: int, cwd: Path | None = None) -> RunResult:
     try:
         proc = subprocess.Popen(
@@ -148,6 +204,7 @@ def _run(cmd: list, stdin: str, timeout_s: float, cap: int, cwd: Path | None = N
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             cwd=cwd,
+            preexec_fn=_limits(timeout_s),
         )
     except OSError as e:
         return RunResult(RE, "", stderr=str(e))

@@ -1,0 +1,19 @@
+# Render Blueprint: New > Blueprint, pick this repo. Builds ./Dockerfile from the repo root.
+services:
+  - type: web
+    name: spar-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: DEMO_MODE
+        value: "0"
+      - key: ALLOWED_ORIGINS
+        # comma-separated, no trailing slash; *.vercel.app is already allowed
+        sync: false

@@ -62,6 +62,38 @@ With `DEMO_MODE=1` every cached answer is served from disk, so venue wifi doesn'
 cd backend && .venv/bin/python -m pytest -q tests     # ~30 s, no API key needed
 ```
 
+## Deployment
+
+Backend on Render (Docker), frontend on Vercel.
+
+**Backend (Render)**
+1. Render → New → Blueprint → pick this repo. `render.yaml` creates one web service that builds the
+   `Dockerfile` at the repo root (Python 3.12 + g++) and checks `/health`.
+2. Set the env vars when Render asks:
+
+   | Variable | Value |
+   | --- | --- |
+   | `OPENAI_API_KEY` | your key (optional: without it the AI features fall back to rules) |
+   | `OPENAI_MODEL` | the model name |
+   | `DEMO_MODE` | `0` (preset) |
+   | `ALLOWED_ORIGINS` | your frontend URL(s), comma-separated, no trailing slash. `*.vercel.app` is always allowed |
+
+3. Note the service URL, e.g. `https://spar-backend.onrender.com`.
+
+User C++ runs with a 64 KB source limit and, on Linux, rlimits (512 MB memory, CPU time, 16 MB files,
+64 processes) as an unprivileged user. Render's disk is ephemeral, so `.cache/` and saved notes reset
+on every deploy.
+
+**Frontend (Vercel)**
+1. Vercel → Add New → Project → import this repo, set **Root Directory** to `frontend`
+   (framework: Next.js, default build settings).
+2. Env vars: `NEXT_PUBLIC_API_URL` = the Render URL (no trailing slash), `NEXT_PUBLIC_USE_MOCKS` = `0`.
+   They are baked in at build time, so redeploy after changing them.
+3. `npm install` runs `scripts/copy-monaco.mjs`, which copies the editor into `public/monaco`; nothing
+   else to set up.
+
+To test the image locally: `docker build -t spar . && docker run -p 8000:8000 -e PORT=8000 spar`.
+
 ## Demo problems
 
 | Problem | Skill | Attempts that break |

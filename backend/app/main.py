@@ -1,4 +1,5 @@
 import logging
+import os
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
@@ -18,9 +19,13 @@ log = logging.getLogger("spar")
 
 app = FastAPI(title="SPAR", version="0.1.0")
 
+# Local dev, plus deployed frontends: ALLOWED_ORIGINS="https://a.com,https://b.com" and any *.vercel.app
+_extra_origins = [o.strip().rstrip("/") for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", *_extra_origins],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
