@@ -35,6 +35,10 @@ app.add_middleware(
 
 app.include_router(engine_router)
 
+from .auth import router as auth_router  # noqa: E402
+
+app.include_router(auth_router)
+
 # Twin + forensics (B) and growth (C) routers are mounted if they exist. Keeps main.py from breaking
 # whenever someone's branch hasn't been merged yet.
 try:

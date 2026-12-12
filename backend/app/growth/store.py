@@ -51,7 +51,8 @@ def load(handle: str) -> dict:
 def save(handle: str, data: dict):
     path = _path(handle)
     USERS.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
+    # unique per write: parallel requests seeding the same user used to collide on one .tmp file
+    tmp = path.with_suffix(f".{uuid.uuid4().hex[:8]}.tmp")
     tmp.write_text(json.dumps(data, indent=1))
     os.replace(tmp, path)
 

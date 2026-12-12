@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import Shell from "@/components/Shell";
+import { AuthProvider } from "@/lib/auth";
 import { HandleProvider } from "@/lib/handle";
 
 export const metadata: Metadata = {
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="antialiased">
         <HandleProvider>
-          <Shell>{children}</Shell>
+          <AuthProvider>
+            <Shell>{children}</Shell>
+          </AuthProvider>
         </HandleProvider>
       </body>
     </html>

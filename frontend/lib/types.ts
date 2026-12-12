@@ -135,3 +135,7 @@ export type ForensicsResponse = {
   contests: ForensicsContest[];
   definitions: Record<string, string>;
 };
+
+// accounts: POST /auth/signup|login|demo, GET /auth/me
+export type User = { username: string; name: string; handle: string };
+export type Session = { token: string; user: User };

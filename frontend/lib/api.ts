@@ -1,7 +1,7 @@
 import * as mock from "./mocks";
 import type {
   Attempt, CompanyInsights, DivergenceResult, ForensicsResponse, Genome, LintWarning, MutateResult, Note, Problem,
-  ProblemSummary, QuizQuestion, RedTeamResult, RunResult, SetterResult, Skill, Today, Twin, Weekly,
+  ProblemSummary, QuizQuestion, RedTeamResult, RunResult, Session, SetterResult, Skill, Today, Twin, User, Weekly,
 } from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -107,6 +107,29 @@ const put = <T>(path: string, data: unknown) => req<T>(path, { method: "PUT", bo
 // pretend the network exists so loading states still show up in mock mode
 const later = <T>(v: T, ms = 400): Promise<T> => new Promise((r) => setTimeout(() => r(structuredClone(v)), ms));
 const enc = encodeURIComponent;
+
+// mock mode has no backend, so accounts are faked in the browser (good enough to click through)
+const mockSession = (username: string, handle = "spar_demo"): Session => ({
+  token: `mock.${username}`,
+  user: { username, name: username === "demo" ? "Demo account" : username, handle },
+});
+const bearer = (token: string) => ({ headers: { Authorization: `Bearer ${token}` } });
+
+export const auth = {
+  login: (username: string, password: string) =>
+    USE_MOCKS ? later(mockSession(username.toLowerCase())) : post<Session>("/auth/login", { username, password }),
+  signup: (username: string, password: string, handle: string, name: string) =>
+    USE_MOCKS
+      ? later(mockSession(username.toLowerCase(), handle || "spar_demo"))
+      : post<Session>("/auth/signup", { username, password, handle, name }),
+  demo: () => (USE_MOCKS ? later(mockSession("demo"), 200) : post<Session>("/auth/demo", {})),
+  me: (token: string) =>
+    USE_MOCKS ? later(mockSession(token.replace(/^mock\./, "")).user, 50) : req<User>("/auth/me", bearer(token)),
+  setHandle: (token: string, handle: string) =>
+    USE_MOCKS
+      ? later({ ...mockSession(token.replace(/^mock\./, "")).user, handle }, 50)
+      : req<User>("/auth/me/handle", { method: "PUT", body: JSON.stringify({ handle }), ...bearer(token) }),
+};
 
 export const api = {
   problems: () => (USE_MOCKS ? later(mock.problems) : req<ProblemSummary[]>("/problems")),
