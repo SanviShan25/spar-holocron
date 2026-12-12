@@ -1,0 +1,197 @@
+{
+ "problem_id": "sum2",
+ "title": "Sum of Two... Thousand",
+ "candidates": [
+  {
+   "name": "buggy_overflow",
+   "is_ref": false
+  },
+  {
+   "name": "ref",
+   "is_ref": true
+  }
+ ],
+ "tests": [
+  {
+   "id": "t1",
+   "source": "llm",
+   "targets": "Assumes the running total remains within the range of a 32-bit signed integer (-2^31 to 2^31 - 1).",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "3\n1000000000 1000000000 1000000000\n",
+   "input_size": 4,
+   "expected": "3000000000",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t2",
+   "source": "llm",
+   "targets": "Assumes the running total remains within the range of a 32-bit signed integer (-2^31 to 2^31 - 1).",
+   "category": "overflow",
+   "found_on": "buggy_overflow",
+   "input": "3\n-1000000000 -1000000000 -1000000000\n",
+   "input_size": 4,
+   "expected": "-3000000000",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t3",
+   "source": "edge",
+   "targets": "Assumes the input is never at its smallest (n = 1 or n = 2)",
+   "category": "boundary",
+   "found_on": null,
+   "input": "1\n-2\n",
+   "input_size": 2,
+   "expected": "-2",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t4",
+   "source": "edge",
+   "targets": "Assumes the input is never at its smallest (n = 1 or n = 2)",
+   "category": "boundary",
+   "found_on": null,
+   "input": "1\n-8\n",
+   "input_size": 2,
+   "expected": "-8",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t5",
+   "source": "edge",
+   "targets": "Assumes the input is never at its smallest (n = 1 or n = 2)",
+   "category": "boundary",
+   "found_on": null,
+   "input": "1\n-243\n",
+   "input_size": 2,
+   "expected": "-243",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "OK",
+     "killed": false
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 0,
+   "suspect": false,
+   "unique_kills": []
+  },
+  {
+   "id": "t6",
+   "source": "stress",
+   "targets": "Assumes the answer matches the brute force on every small random input (shrunk to the smallest failure)",
+   "category": "other",
+   "found_on": "buggy_overflow",
+   "input": "5\n707665179 482723311 807131032 588920084 400227407\n",
+   "input_size": 6,
+   "expected": "2986667013",
+   "results": {
+    "buggy_overflow": {
+     "verdict": "WA",
+     "killed": true
+    },
+    "ref": {
+     "verdict": "OK",
+     "killed": false
+    }
+   },
+   "kills": 1,
+   "suspect": false,
+   "unique_kills": []
+  }
+ ],
+ "per_candidate": [
+  {
+   "name": "buggy_overflow",
+   "is_ref": false,
+   "killed": true,
+   "killed_by": 3,
+   "first_kill": {
+    "test_id": "t1",
+    "source": "llm",
+    "targets": "Assumes the running total remains within the range of a 32-bit signed integer (-2^31 to 2^31 - 1)."
+   },
+   "counterexample": {
+    "test_id": "t1",
+    "input": "3\n1000000000 1000000000 1000000000\n",
+    "expected": "3000000000",
+    "got": "-1294967296",
+    "verdict": "WA"
+   }
+  },
+  {
+   "name": "ref",
+   "is_ref": true,
+   "killed": false,
+   "killed_by": 0
+  }
+ ],
+ "kill_rate": 1.0,
+ "killed": 1,
+ "wrong_total": 1,
+ "coverage_gap": [],
+ "summary": {
+  "tests": 6,
+  "by_source": {
+   "llm": 2,
+   "edge": 3,
+   "stress": 1
+  },
+  "useless_tests": 3,
+  "suspect_tests": 0,
+  "invalid_dropped": 0
+ },
+ "warnings": [],
+ "cached": false
+}
